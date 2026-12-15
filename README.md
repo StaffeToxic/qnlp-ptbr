@@ -85,6 +85,9 @@ flowchart LR
 | Backend | Job ID | n | Acurácia bal. | Pós-seleção |
 |---|---|---:|---:|---:|
 | `aer_noisy:fake_manila` | `local-noisy-2026-12-15-noisy` | 8 | 1.000 | 0.201 |
+| `ibm_fez` | `dcgn180o52fc73849gf0` | 8 | 0.875 | 0.212 |
+| `aer_noisy:fake_manila` | `local-noisy-2026-12-15-noisy-v2` | 40 | 1.000 | 0.234 |
+| `ibm_kingston` | `dcgngmoo52fc7384a5n0` | 40 | 1.000 | 0.250 |
 
 Tabela completa por semente (com IC 95% e pós-seleção por família): [docs/resultados.md](docs/resultados.md).
 

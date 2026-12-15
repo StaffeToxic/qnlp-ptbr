@@ -257,6 +257,9 @@ Para o resumo agregado por modelo e split, consulte o [README.md](../README.md).
 | Backend | Job ID | Origem | Shots | n | Acurácia bal. | Acurácia par | Pós-seleção |
 |---|---|---|---:|---:|---:|---:|---:|
 | `aer_noisy:fake_manila` | `local-noisy-2026-12-15-noisy` | `ruidoso` | 4096 | 8 | 1.000 | 1.000 | 0.201 |
+| `ibm_fez` | `dcgn180o52fc73849gf0` | `hardware` | 4096 | 8 | 0.875 | 0.750 | 0.212 |
+| `aer_noisy:fake_manila` | `local-noisy-2026-12-15-noisy-v2` | `ruidoso` | 4096 | 40 | 1.000 | 1.000 | 0.234 |
+| `ibm_kingston` | `dcgngmoo52fc7384a5n0` | `hardware` | 4096 | 40 | 1.000 | 1.000 | 0.250 |
 
 ## Taxa média de pós-seleção por família
 
