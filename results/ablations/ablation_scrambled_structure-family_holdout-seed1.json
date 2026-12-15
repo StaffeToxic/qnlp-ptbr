@@ -1,0 +1,107 @@
+{
+  "backend": "lambeq-pytorch-exact-scrambled_structure",
+  "data": "2026-12-15T09:32:03Z",
+  "experiment": "ablations",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.6125,
+      "lower": 0.5125,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 1,
+      "upper": 0.7125
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.35,
+      "lower": 0.2,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 1,
+      "upper": 0.5
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "ablation": "scrambled_structure",
+    "max_qubits": 10,
+    "n_params": 109,
+    "paired_diff_vs_quantum_exact": {
+      "balanced_accuracy_diff": {
+        "confidence": 0.95,
+        "estimate": 0.03749999999999998,
+        "lower": -0.10000000000000009,
+        "n_blocks": 40,
+        "n_resamples": 5000,
+        "seed": 1,
+        "upper": 0.1625000000000001
+      },
+      "model_a": "quantum_exact",
+      "model_b": "ablation_scrambled_structure",
+      "pair_accuracy_diff": {
+        "confidence": 0.95,
+        "estimate": 0.10000000000000003,
+        "lower": -0.07500000000000001,
+        "n_blocks": 40,
+        "n_resamples": 5000,
+        "seed": 1,
+        "upper": 0.275
+      }
+    },
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo+negacao": 0.0203449601241538,
+      "locativo+negacao": 0.012225306389229943
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.6125,
+    "f1_macro": 0.6119543107494915,
+    "log_loss": 0.8235498024575676,
+    "pair_accuracy": 0.35
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.575,
+      "f1_macro": 0.5725958516656191,
+      "log_loss": 0.7750559126651776,
+      "n": 40,
+      "pair_accuracy": 0.3
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.65,
+      "f1_macro": 0.6419437340153453,
+      "log_loss": 0.872043692249958,
+      "n": 40,
+      "pair_accuracy": 0.4
+    }
+  },
+  "modelo": "ablation_scrambled_structure",
+  "n": 80,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 1,
+  "shots": null,
+  "split": "family_holdout",
+  "taxa_pos_selecao": 0.016285133256691876,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

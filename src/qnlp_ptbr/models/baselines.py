@@ -15,6 +15,7 @@ import torch
 from torch import nn
 
 from qnlp_ptbr.dataset.generate import DatasetItem
+from qnlp_ptbr.evaluate import balanced_accuracy, binary_log_loss
 from qnlp_ptbr.grammar import Lexicon, ParseRejection, load_lexicon, parse_sentence, to_diagram
 
 BASELINE_NAMES: tuple[str, ...] = (
@@ -40,6 +41,8 @@ class BaselineEvaluation:
     post_selection_rate: float | None
     post_selection_by_family: dict[str, float]
     n_params: int
+    train_balanced_accuracy: float | None = None
+    train_loss: float | None = None
 
 
 def _seed_everything(seed: int) -> None:
@@ -67,6 +70,11 @@ def _run_tfidf_logistic(
     clf = LogisticRegression(max_iter=1000, random_state=seed)
     clf.fit(x_train, y_train)
 
+    tr_probs = clf.predict_proba(x_train)[:, 1]
+    tr_preds = [1 if float(p) >= 0.5 else 0 for p in tr_probs]
+    tr_bacc = balanced_accuracy(y_train.tolist(), tr_preds)
+    tr_loss = binary_log_loss(y_train.tolist(), [float(p) for p in tr_probs])
+
     x_test = vectorizer.transform([item.frase for item in test_items])
     probs = clf.predict_proba(x_test)[:, 1]
     preds = [1 if float(p) >= 0.5 else 0 for p in probs]
@@ -84,6 +92,8 @@ def _run_tfidf_logistic(
         post_selection_rate=None,
         post_selection_by_family={},
         n_params=n_params,
+        train_balanced_accuracy=float(tr_bacc),
+        train_loss=float(tr_loss),
     )
 
 
@@ -163,6 +173,13 @@ def _run_discocat_tensor(
 
     model.eval()
     with torch.no_grad():
+        tr_logits = model(train_diags)
+        tr_y_t = torch.tensor(train_y, dtype=torch.long)
+        tr_loss = float(criterion(tr_logits, tr_y_t).item())
+        tr_p1 = torch.softmax(tr_logits, dim=-1)[:, 1].detach().cpu().numpy()
+        tr_preds = [1 if float(p) >= 0.5 else 0 for p in tr_p1]
+        tr_bacc = balanced_accuracy(train_y, tr_preds)
+
         test_logits = model(test_diags)
         probs = torch.softmax(test_logits, dim=-1)[:, 1].detach().cpu().numpy()
 
@@ -181,6 +198,8 @@ def _run_discocat_tensor(
         post_selection_rate=None,
         post_selection_by_family={},
         n_params=int(n_params),
+        train_balanced_accuracy=float(tr_bacc),
+        train_loss=tr_loss,
     )
 
 
@@ -274,9 +293,18 @@ def _run_bigru(
     if best_state is not None:
         model.load_state_dict(best_state)
 
+    train_x, train_len = _encode_batch(train_items, vocab)
+    train_y_list = [int(item.rotulo) for item in train_items]
+    train_y_t = torch.tensor(train_y_list, dtype=torch.long)
     test_x, test_len = _encode_batch(test_items, vocab)
     model.eval()
     with torch.no_grad():
+        tr_logits = model(train_x, train_len)
+        tr_loss = float(criterion(tr_logits, train_y_t).item())
+        tr_p1 = torch.softmax(tr_logits, dim=-1)[:, 1].detach().cpu().numpy()
+        tr_preds = [1 if float(p) >= 0.5 else 0 for p in tr_p1]
+        tr_bacc = balanced_accuracy(train_y_list, tr_preds)
+
         probs = torch.softmax(model(test_x, test_len), dim=-1)[:, 1].detach().cpu().numpy()
 
     preds = [1 if float(p) >= 0.5 else 0 for p in probs]
@@ -294,6 +322,8 @@ def _run_bigru(
         post_selection_rate=None,
         post_selection_by_family={},
         n_params=int(n_params),
+        train_balanced_accuracy=float(tr_bacc),
+        train_loss=tr_loss,
     )
 
 

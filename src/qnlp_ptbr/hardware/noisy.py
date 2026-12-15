@@ -156,6 +156,7 @@ def save_hardware_run_artifacts(
     surv_by_item: dict[str, dict[str, Any]] = {}
     all_surv: list[float] = []
     inconclusive_count = 0
+    partition_buckets: dict[str, list[int]] = defaultdict(list)
 
     for entry, tqc, raw_counts in zip(
         entries, transpiled_circuits, raw_counts_list, strict=True
@@ -192,6 +193,7 @@ def save_hardware_run_artifacts(
         if ps_eval["inconclusive"]:
             inconclusive_count += 1
 
+        idx = len(y_true)
         y_true.append(int(entry["rotulo"]))
         y_pred.append(int(ps_eval["predicted_label"]))
         y_prob.append(float(ps_eval["p1"]))
@@ -199,25 +201,30 @@ def save_hardware_run_artifacts(
         families.append(str(entry["familia"]))
         all_surv.append(float(ps_eval["post_selection_rate"]))
         surv_by_family[str(entry["familia"])].append(float(ps_eval["post_selection_rate"]))
-        surv_by_item[item_id] = {
+        surv_entry: dict[str, Any] = {
             "valid_shots": ps_eval["valid_shots"],
             "shots": ps_eval["shots"],
             "post_selection_rate": ps_eval["post_selection_rate"],
             "p1": ps_eval["p1"],
             "inconclusive": ps_eval["inconclusive"],
         }
+        item_record: dict[str, Any] = {
+            "item_id": item_id,
+            "par_id": str(entry["par_id"]),
+            "frase": str(entry["frase"]),
+            "familia": str(entry["familia"]),
+            "rotulo": int(entry["rotulo"]),
+            "raw_counts": counts_sorted,
+            "post_selection_summary": ps_eval,
+        }
+        if "particao" in entry and entry["particao"] is not None:
+            part_name = str(entry["particao"])
+            partition_buckets[part_name].append(idx)
+            surv_entry["particao"] = part_name
+            item_record["particao"] = part_name
 
-        item_records.append(
-            {
-                "item_id": item_id,
-                "par_id": str(entry["par_id"]),
-                "frase": str(entry["frase"]),
-                "familia": str(entry["familia"]),
-                "rotulo": int(entry["rotulo"]),
-                "raw_counts": counts_sorted,
-                "post_selection_summary": ps_eval,
-            }
-        )
+        surv_by_item[item_id] = surv_entry
+        item_records.append(item_record)
 
     glob = compute_metrics(y_true, y_pred, y_prob=y_prob, par_ids=par_ids)
     by_family = compute_metrics_by_family(
@@ -247,6 +254,54 @@ def save_hardware_run_artifacts(
     }
     mean_ps_rate = float(np.mean(all_surv))
 
+    metrics_by_partition: dict[str, dict[str, Any]] = {}
+    if partition_buckets:
+        canonical_order = [p for p in ("train", "val", "test") if p in partition_buckets]
+        extra_parts = sorted(p for p in partition_buckets if p not in canonical_order)
+        for part_name in [*canonical_order, *extra_parts]:
+            idxs = partition_buckets[part_name]
+            p_y_true = [y_true[i] for i in idxs]
+            p_y_pred = [y_pred[i] for i in idxs]
+            p_y_prob = [y_prob[i] for i in idxs]
+            p_par_ids = [par_ids[i] for i in idxs]
+            p_surv = [all_surv[i] for i in idxs]
+            p_inconclusive = sum(
+                1 for i in idxs if item_records[i]["post_selection_summary"]["inconclusive"]
+            )
+            p_glob = compute_metrics(p_y_true, p_y_pred, y_prob=p_y_prob, par_ids=p_par_ids)
+            p_ci_bacc = block_bootstrap_ci(
+                p_y_true,
+                p_y_pred,
+                p_par_ids,
+                metric_fn=balanced_accuracy,
+                n_resamples=bootstrap_resamples,
+                confidence=bootstrap_confidence,
+                seed=seed,
+            )
+            p_ci_pair = block_bootstrap_ci(
+                p_y_true,
+                p_y_pred,
+                p_par_ids,
+                metric_fn=pair_accuracy,
+                n_resamples=bootstrap_resamples,
+                confidence=bootstrap_confidence,
+                seed=seed,
+            )
+            metrics_by_partition[part_name] = {
+                "n": int(p_glob["n"]),
+                "n_pairs": len(set(p_par_ids)),
+                "balanced_accuracy": p_glob["balanced_accuracy"],
+                "pair_accuracy": p_glob["pair_accuracy"],
+                "f1_macro": p_glob["f1_macro"],
+                "log_loss": p_glob["log_loss"],
+                "taxa_pos_selecao": float(np.mean(p_surv)),
+                "inconclusive_count": int(p_inconclusive),
+                "ic": {
+                    "balanced_accuracy": p_ci_bacc.to_dict(),
+                    "pair_accuracy": p_ci_pair.to_dict(),
+                },
+            }
+
     metadata: dict[str, Any] = {
         "run_id": run_id,
         "frozen_manifest_sha256": manifest_sha,
@@ -260,6 +315,8 @@ def save_hardware_run_artifacts(
         "taxa_pos_selecao_por_familia": ps_by_family,
         "taxa_pos_selecao_por_item": surv_by_item,
     }
+    if metrics_by_partition:
+        metadata["metricas_por_particao"] = metrics_by_partition
     if extra_metadata:
         metadata.update(dict(extra_metadata))
 

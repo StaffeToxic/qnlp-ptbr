@@ -397,6 +397,15 @@ def train_ablated_quantum_model(
     if best_state is not None:
         model.load_state_dict(best_state)
 
+    model.eval()
+    with torch.no_grad():
+        tr_probs = model(train_circuits)
+        tr_y_t = torch.tensor(train_labels, dtype=torch.float64)
+        final_tr_loss = float(_binary_ce_from_probs(tr_probs, tr_y_t).item())
+        tr_p1 = tr_probs[:, 1].detach().cpu().numpy()
+        tr_preds = [1 if float(p) >= 0.5 else 0 for p in tr_p1]
+        tr_bacc = balanced_accuracy([int(y) for y in train_labels], tr_preds)
+
     n_params = sum(p.numel() for p in model.parameters())
     return TrainedQuantumModel(
         model=model,
@@ -406,6 +415,8 @@ def train_ablated_quantum_model(
         n_params=int(n_params),
         qubits_by_construction=qubits_summary,
         excluded_train=excluded_train,
+        train_balanced_accuracy=float(tr_bacc),
+        final_train_loss=final_tr_loss,
     )
 
 
@@ -579,7 +590,12 @@ def run_ablation_suite(
             seed=cfg.seed,
             bootstrap_resamples=bootstrap_resamples,
             bootstrap_confidence=bootstrap_confidence,
-            extra_metadata={**common_meta, "n_params": full_trained.n_params},
+            extra_metadata={
+                **common_meta,
+                "n_params": full_trained.n_params,
+                "train_balanced_accuracy": full_trained.train_balanced_accuracy,
+                "train_loss": full_trained.final_train_loss,
+            },
         )
     }
     paired_diffs: dict[str, dict[str, Any]] = {}
@@ -609,6 +625,8 @@ def run_ablation_suite(
                 **common_meta,
                 "ablation": ablation,
                 "n_params": ab_trained.n_params,
+                "train_balanced_accuracy": ab_trained.train_balanced_accuracy,
+                "train_loss": ab_trained.final_train_loss,
             },
         )
         paired_diffs[ablation_model_name] = compare_model_vs_ablation(

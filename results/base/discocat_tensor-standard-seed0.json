@@ -1,0 +1,104 @@
+{
+  "backend": "lambeq-tensor-dim2-cpu",
+  "data": "2026-12-15T09:13:58Z",
+  "experiment": "base",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5,
+      "lower": 0.41666666666666663,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 0,
+      "upper": 0.5833333333333333
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.08333333333333333,
+      "lower": 0.0,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 0,
+      "upper": 0.20833333333333334
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 190,
+    "split_metadata": {
+      "seed": 42,
+      "train_ratio": 0.6,
+      "val_ratio": 0.2
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5,
+    "f1_macro": 0.4991304347826087,
+    "log_loss": 0.7120231307840995,
+    "pair_accuracy": 0.08333333333333333
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 0.7161311215220334,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 0.7103091293867285,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 0.7894192647811313,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.5636363636363637,
+      "log_loss": 0.711184747382689,
+      "n": 8,
+      "pair_accuracy": 0.25
+    },
+    "negacao": {
+      "balanced_accuracy": 0.375,
+      "f1_macro": 0.36507936507936506,
+      "log_loss": 0.6820761763121954,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "svo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 0.66301834531982,
+      "n": 8,
+      "pair_accuracy": 0.25
+    }
+  },
+  "modelo": "discocat_tensor",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 0,
+  "shots": null,
+  "split": "standard",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

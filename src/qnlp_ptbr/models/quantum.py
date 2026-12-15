@@ -68,6 +68,8 @@ class TrainedQuantumModel:
     n_params: int
     qubits_by_construction: dict[str, dict[str, int]]
     excluded_train: int
+    train_balanced_accuracy: float = 0.0
+    final_train_loss: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -230,6 +232,15 @@ def train_quantum_model(
     if best_state is not None:
         model.load_state_dict(best_state)
 
+    model.eval()
+    with torch.no_grad():
+        tr_probs = model(train_circuits)
+        tr_y_t = torch.tensor(train_labels, dtype=torch.float64)
+        final_tr_loss = float(_binary_ce_from_probs(tr_probs, tr_y_t).item())
+        tr_p1 = tr_probs[:, 1].detach().cpu().numpy()
+        tr_preds = [1 if float(p) >= 0.5 else 0 for p in tr_p1]
+        tr_bacc = balanced_accuracy([int(y) for y in train_labels], tr_preds)
+
     n_params = sum(p.numel() for p in model.parameters())
     return TrainedQuantumModel(
         model=model,
@@ -239,6 +250,8 @@ def train_quantum_model(
         n_params=int(n_params),
         qubits_by_construction=qubits_summary,
         excluded_train=excluded_train,
+        train_balanced_accuracy=float(tr_bacc),
+        final_train_loss=final_tr_loss,
     )
 
 
@@ -438,6 +451,10 @@ def build_result_payload(
     )
 
     metadata: dict[str, Any] = dict(extra_metadata or {})
+    if getattr(evaluation, "train_balanced_accuracy", None) is not None and "train_balanced_accuracy" not in metadata:
+        metadata["train_balanced_accuracy"] = float(evaluation.train_balanced_accuracy)
+    if getattr(evaluation, "train_loss", None) is not None and "train_loss" not in metadata:
+        metadata["train_loss"] = float(evaluation.train_loss)
     if getattr(evaluation, "post_selection_by_family", None):
         metadata["taxa_pos_selecao_por_familia"] = dict(evaluation.post_selection_by_family)
     if getattr(evaluation, "inconclusive_count", 0):

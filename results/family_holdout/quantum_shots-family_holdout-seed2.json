@@ -1,0 +1,86 @@
+{
+  "backend": "qiskit-aer-shots",
+  "data": "2026-12-15T09:32:56Z",
+  "experiment": "family_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.4375,
+      "lower": 0.3375,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 2,
+      "upper": 0.5375
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.15,
+      "lower": 0.05,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 2,
+      "upper": 0.275
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "inconclusive_count": 20,
+    "max_qubits": 10,
+    "n_layers": 1,
+    "n_params": 109,
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo+negacao": 0.009423828125,
+      "locativo+negacao": 0.003076171875
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.4375,
+    "f1_macro": 0.4222436206066442,
+    "log_loss": 6.152508059564861,
+    "pair_accuracy": 0.15
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.47500000000000003,
+      "f1_macro": 0.47203016970458833,
+      "log_loss": 6.513810680979089,
+      "n": 40,
+      "pair_accuracy": 0.2
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.36,
+      "log_loss": 5.791205438150633,
+      "n": 40,
+      "pair_accuracy": 0.1
+    }
+  },
+  "modelo": "quantum_shots",
+  "n": 80,
+  "origem": "shots",
+  "schema_version": 1,
+  "semente": 2,
+  "shots": 1024,
+  "split": "family_holdout",
+  "taxa_pos_selecao": 0.00625,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

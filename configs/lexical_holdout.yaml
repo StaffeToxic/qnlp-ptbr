@@ -1,0 +1,52 @@
+schema_version: 1
+experiment: lexical_holdout
+dataset: data/dataset.jsonl
+lexicon: data/lexicon.yaml
+results_dir: results
+
+split:
+  kind: lexical_holdout
+  seed: 42
+  val_ratio: 0.25
+  held_out_words:
+    - engenheiro
+    - engenheira
+    - robô
+
+circuit:
+  n_qubits_n: 1
+  n_qubits_s: 1
+  n_layers: 1
+  n_single_qubit_params: 3
+  max_qubits: 10
+
+training:
+  epochs: 40
+  lr: 0.1
+  baseline_lr: 0.1
+  batch_size: 16
+  shots: 1024
+
+bootstrap:
+  n_resamples: 5000
+  confidence: 0.95
+
+seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+
+models:
+  - quantum_exact
+  - quantum_shots
+  - bow_unigram
+  - ngram_12
+  - discocat_tensor
+  - bigru

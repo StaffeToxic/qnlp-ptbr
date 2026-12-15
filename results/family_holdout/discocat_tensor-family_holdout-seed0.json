@@ -1,0 +1,79 @@
+{
+  "backend": "lambeq-tensor-dim2-cpu",
+  "data": "2026-12-15T09:31:08Z",
+  "experiment": "family_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5,
+      "lower": 0.4125,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 0,
+      "upper": 0.5874999999999999
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.15,
+      "lower": 0.05,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 0,
+      "upper": 0.275
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 190,
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5,
+    "f1_macro": 0.4996873045653534,
+    "log_loss": 0.7206178859668113,
+    "pair_accuracy": 0.15
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.42500000000000004,
+      "f1_macro": 0.42464040025015637,
+      "log_loss": 0.7680485994855657,
+      "n": 40,
+      "pair_accuracy": 0.05
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.575,
+      "f1_macro": 0.5747342088805503,
+      "log_loss": 0.6731871724480568,
+      "n": 40,
+      "pair_accuracy": 0.25
+    }
+  },
+  "modelo": "discocat_tensor",
+  "n": 80,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 0,
+  "shots": null,
+  "split": "family_holdout",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

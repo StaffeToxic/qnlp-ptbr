@@ -1,0 +1,86 @@
+{
+  "backend": "qiskit-aer-shots",
+  "data": "2026-12-15T09:34:16Z",
+  "experiment": "family_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.47500000000000003,
+      "lower": 0.36250000000000004,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 3,
+      "upper": 0.5875
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.25,
+      "lower": 0.125,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 3,
+      "upper": 0.4
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "inconclusive_count": 4,
+    "max_qubits": 10,
+    "n_layers": 1,
+    "n_params": 109,
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo+negacao": 0.0118896484375,
+      "locativo+negacao": 0.005859375
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.47500000000000003,
+    "f1_macro": 0.47203016970458833,
+    "log_loss": 4.435905275800036,
+    "pair_accuracy": 0.25
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.4,
+      "log_loss": 4.937781553327188,
+      "n": 40,
+      "pair_accuracy": 0.2
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.55,
+      "f1_macro": 0.5396419437340154,
+      "log_loss": 3.934028998272885,
+      "n": 40,
+      "pair_accuracy": 0.3
+    }
+  },
+  "modelo": "quantum_shots",
+  "n": 80,
+  "origem": "shots",
+  "schema_version": 1,
+  "semente": 3,
+  "shots": 1024,
+  "split": "family_holdout",
+  "taxa_pos_selecao": 0.00887451171875,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
