@@ -76,6 +76,13 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
   só em modo `--dry-run` com backend falso; sem `QISKIT_IBM_TOKEN` sai com mensagem clara. **Envio real é
   `critical`: não executar; só o mantenedor libera.**
 
+- [ ] Q009b [US4] Segunda rodada em hardware em `hardware/frozen-v2/`, `hardware/runs/`. blockedBy=[Q010];
+  conflictKeys=[hardware]; risco=médio. Congelar as 40 frases SVO (3 qubits) com os parâmetros do modelo
+  final da Q010 (split padrão, semente 0, `configs/selected_hparams.yaml`), marcando no manifesto quais
+  itens eram de treino e quais de teste; manifesto commitado antes de qualquer execução; simulação ruidosa
+  do mesmo pacote; envio real feito pelo mantenedor (`critical`). Relatório separa teste e treino, com IC.
+  A rodada v1 (`hardware/runs/2026-12-15-hardware`) permanece registrada.
+
 ## Fase 7 — Experimentos e acabamento
 
 - [ ] Q010 [US2] [US3] Experimentos completos em `configs/`, `results/`. blockedBy=[Q007,Q008];
