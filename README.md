@@ -2,51 +2,63 @@
 
 ## Resumo
 
-> **Status:** em construção (Fase 1 — setup). Os resultados numéricos e figuras serão preenchidos automaticamente por script nas próximas etapas.
+O projeto transforma frases curtas em português em circuitos quânticos para testar se a gramática ajuda um modelo a identificar **quem fez o quê**. Cada frase recebe um rótulo de verdadeiro ou falso pelas regras de um mundo fictício.
 
-Este projeto implementa uma microgramática de **pregroup** e um conjunto controlado de pares contrastivos em **português brasileiro** para **Processamento de Linguagem Natural Quântico composicional (DisCoCat / `lambeq`)**. Cada frase curta é convertida em um diagrama gramatical e, em seguida, em um circuito quântico parametrizado (`IQPAnsatz`), treinado em simulador local de CPU e comparado de forma honesta com baselines clássicos e ablações estruturais — além de uma demonstração congelada de circuitos rasos em simulador ruidoso e hardware da IBM (quando houver cota). **Nenhuma alegação de vantagem quântica é feita.**
+Remover ou embaralhar a estrutura gramatical derruba o desempenho do modelo quântico para perto do acaso. Na divisão padrão, o modelo quântico em simulador exato e a BiGRU, uma rede neural clássica, empatam na prática: a diferença entre as médias é menor que a variação entre sementes de treino. Com famílias de construção inteiras fora do treino, os dois modelos que usam gramática superam a BiGRU na média. O DisCoCat clássico fica acima do quântico, com alta variação entre sementes nessa divisão. Quando o teste traz palavras que ficaram fora do treino, todos os modelos ficam perto do acaso.
 
 ### English Summary
 
-**qnlp-ptbr** builds a controlled **pregroup microgrammar** and a rule-labeled contrastive dataset in **Brazilian Portuguese** for compositional Quantum Natural Language Processing (DisCoCat with `lambeq 0.5.0`). Short Portuguese sentences are deterministically mapped to string diagrams and parameterized `IQPAnsatz` quantum circuits, trained on a local CPU simulator, and evaluated on identical splits against classical baselines (TF-IDF logistic regression, classical DisCoCat tensor networks, and a small order-sensitive neural model) plus structural ablations. No quantum advantage is claimed; every reported metric states its execution origin (exact simulator, shot-based, noisy simulator, or real IBM QPU) and post-selection rate.
+qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. Removing or shuffling that structure brings quantum performance down to chance level. On the standard split, the exact-simulator quantum model and the classical BiGRU are effectively tied: the difference between their means is smaller than the variation across training seeds. On held-out construction families, both grammar-based models outperform the BiGRU on average, with classical DisCoCat ahead of the quantum model and high variability across seeds. All tested models perform near chance when the test contains words held out from training.
 
 ## A pergunta
 
-Se transformarmos a gramática de frases em português em circuitos quânticos — ligando palavras de acordo com seus papéis sintáticos —, **essa estrutura ajuda o modelo a distinguir papéis e generalizar para novas construções**, quando comparada a modelos que ignoram a ordem ou embaralham a fiação do circuito?
+Ligar as palavras de acordo com seus papéis gramaticais ajuda o modelo a distinguir quem faz a ação de quem a recebe? A estrutura também ajuda quando o teste traz construções ou palavras que ficaram de fora do treino?
 
 ## A ideia em linguagem simples
 
-Em vez de tratar uma frase como um "saco de palavras" sem ordem, o modelo composicional (**DisCoCat**) trata cada palavra como uma pequena peça com conectores definidos pela gramática. A frase vira um diagrama de conexões, e esse diagrama vira um circuito quântico pequeno (2 a 5 qubits no MVP). Os parâmetros treináveis ficam nas palavras, mas o jeito como eles se ligam depende da gramática. Para uma explicação passo a passo voltada a leigos, veja [docs/conceitos.md](docs/conceitos.md).
+Pense em cada palavra como um bloco com pontos de ligação. O verbo *ajuda* tem uma ligação para quem ajuda e outra para quem recebe a ajuda. A gramática indica onde encaixar cada nome. O modelo aprende ajustes para os blocos durante o treino e os reaproveita quando as palavras aparecem em outras frases.
 
 ## O exemplo do par
 
-Considere o par mínimo:
+- **Ana ajuda Bia.** Ana faz a ação e Bia recebe a ajuda. A frase é verdadeira no mundo fictício do projeto.
+- **Bia ajuda Ana.** Bia faz a ação e Ana recebe a ajuda. A frase é falsa pelas regras desse mundo.
 
-- **"Ana ajuda Bia"** — sujeito: *Ana* · verbo: *ajuda* · objeto: *Bia*
-- **"Bia ajuda Ana"** — sujeito: *Bia* · verbo: *ajuda* · objeto: *Ana*
+As palavras são as mesmas. Um modelo que apenas conta palavras recebe a mesma informação nas duas frases. No circuito, os blocos de Ana e Bia trocam de ligação com o verbo, pois as duas trocaram de papel.
 
-As duas frases têm **exatamente as mesmas palavras**, mas papéis invertidos. Um classificador *bag-of-words* vê o mesmo vetor para ambas; no modelo composicional, os mesmos blocos de parâmetros são conectados em posições diferentes, gerando circuitos distintos.
+![Ana ajuda Bia e Bia ajuda Ana, com sujeito em azul, verbo em laranja e objeto em verde.](docs/figures/fig1_par_exemplo.svg)
 
-![Par mínimo contrastivo "Ana ajuda Bia" versus "Bia ajuda Ana" com papéis gramaticais coloridos na paleta Okabe-Ito: sujeito em azul, verbo em laranja e objeto em verde.](docs/figures/fig1_par_exemplo.svg)
-
-*Par mínimo "Ana ajuda Bia" vs. "Bia ajuda Ana". Observe que as palavras são idênticas, mas os papéis de sujeito (azul) e objeto (verde) trocam de posição.*
+*Repare que o azul acompanha quem ajuda e o verde acompanha quem recebe a ajuda.*
 
 ## Como a frase vira circuito
 
+1. O programa consulta um vocabulário e usa regras para identificar o sujeito, o verbo e o objeto.
+2. Ele desenha as ligações entre esses papéis. Uma saída representa a frase inteira.
+3. O programa simplifica o diagrama e o traduz em operações sobre qubits, as unidades de informação de um circuito quântico. Os ajustes das operações de cada palavra são aprendidos em um simulador.
+4. A saída do circuito estima a classe da frase. Em execuções por amostragem, o circuito é repetido e a estimativa vem das medições aceitas.
+
 ```mermaid
 flowchart LR
-    F["Frase em PT-BR<br/>Ex.: Ana ajuda Bia"] --> P["Análise de pregroup<br/>Ana(n) ajuda(n.r s n.l) Bia(n)"]
-    P --> D["Diagrama de strings<br/>Conexões (cups) entre papéis"]
-    D --> R["Reescrita<br/>RemoveCupsRewriter"]
-    R --> C["Circuito quântico (IQP)<br/>Parâmetros por palavra"]
-    C --> M["Medição do fio s<br/>Probabilidade de classe"]
+    F["Ana ajuda Bia"] --> D["Diagrama com sujeito, verbo e objeto"]
+    D --> C["Circuito com operações para as palavras"]
+    C --> M["Saída para classificar a frase"]
 ```
 
-![Painel lado a lado mostrando o diagrama de pregroup de "Ana ajuda Bia" (sujeito em azul, verbo em laranja, objeto em verde) e o circuito quântico IQP compilado (3 qubits e 8 parâmetros) com pós-seleção.](docs/figures/fig2_diagrama_circuito.svg)
+![Diagrama gramatical de Ana ajuda Bia ao lado do circuito, com as mesmas cores para sujeito, verbo e objeto.](docs/figures/fig2_diagrama_circuito.svg)
 
-*Conversão de "Ana ajuda Bia" em circuito IQP (3 qubits, 8 parâmetros). Observe que as cores dos papéis gramaticais (Okabe-Ito) correspondem aos blocos de portas nos fios do circuito.*
+*Compare as cores das palavras à esquerda com os blocos de operações à direita.* Para acompanhar a conversão em mais detalhe, veja o [guia de conceitos](docs/conceitos.md).
 
 ## Resultados
+
+Os modelos foram comparados nas mesmas divisões de dados. A **acurácia balanceada** dá o mesmo peso às taxas de acerto das frases verdadeiras e falsas. A **acurácia por par** só conta um par como correto quando o modelo acerta as duas frases. O gráfico por família separa as origens das medições e mostra a incerteza.
+
+**Pós-seleção** é a fração de repetições cujas medições atendem aos critérios do circuito e entram no cálculo da previsão.
+
+Em 15 de dezembro de 2026, a IBM executou duas amostras de frases com sujeito, verbo e objeto (SVO), com circuitos de 3 qubits por frase antes da adaptação ao processador.
+
+- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases com parâmetros congelados antes do treino final. A classificação ficou acima do acaso. [Acurácia balanceada e pós-seleção da v1](hardware/runs/2026-12-15-hardware/result.json).
+- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases com o modelo final, semente 0: 24 de treino, 8 de validação e 8 de teste. O modelo acertou todas as frases em cada partição. Cerca de um quarto das repetições passou pela pós-seleção. [Métricas globais e por partição da v2](hardware/runs/hw-v2/result.json).
+
+As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram a execução desses circuitos em hardware.
 
 <!-- results:start -->
 ![Gráfico de barras de acurácia balanceada global e por família comparando 8 séries de modelos (exato, shots) com intervalos de confiança e linha de acaso em 0,50.](docs/figures/fig3_resultados.svg)
@@ -96,26 +108,29 @@ Gerado automaticamente por `qnlp report` a partir de 240 resultado(s) principal(
 
 ## Como reproduzir
 
-Pré-requisitos: **Python 3.12** e [`uv`](https://docs.astral.sh/uv/). Todos os testes e experimentos de simulação rodam em **CPU local**, sem necessidade de GPU ou acesso à internet após a instalação.
+Com Python 3.12 e `uv`, rode a partir da raiz do repositório:
 
 ```bash
-uv sync --python 3.12
+uv sync --locked --python 3.12
 uv run pytest
-uv run qnlp report --check --allow-empty-results
-uv run qnlp --help
+uv run qnlp report
 ```
 
-Para o grupo opcional de envio a hardware IBM (uso exclusivo do mantenedor, exigindo `QISKIT_IBM_TOKEN` fora do repositório):
-
-```bash
-uv sync --python 3.12 --extra hardware
-```
+O último comando recria o gráfico e a tabela a partir dos resultados versionados. Ele roda em CPU, sem reservar tempo no computador quântico. Para rodar os experimentos em simulador, veja o [guia de avaliação](docs/avaliacao.md).
 
 ## Limites
 
-- **Escopo gramatical controlado:** cobre 5 construções explícitas do português brasileiro (SVO transitivo, SV intransitivo, negação pré-verbal com *"não"*, adjetivo pós-nominal e locativo pós-verbal); não é um parser de cobertura ampla do português.
-- **Sem vantagem quântica:** o projeto avalia composição gramatical em circuitos pequenos (≤ 5 qubits); resultados em que baselines clássicos vencem são publicados com o mesmo destaque.
-- **Hardware real limitado:** a execução em QPU da IBM usa um conjunto pequeno e congelado de circuitos rasos (≤ 3 qubits), sujeito à cota do plano gratuito (Open Plan) e à taxa de pós-seleção, sempre reportada com denominador explícito.
+- **Dados controlados.** O vocabulário é pequeno e os rótulos seguem regras explícitas de um mundo fictício. Com palavras reservadas para o teste, nenhum modelo se afasta claramente do acaso.
+- **Famílias inéditas.** Os resultados variam bastante entre sementes. O modelo de n-gramas fica abaixo do acaso nessa divisão porque o conjunto foi construído para que contar palavras e sequências curtas não revele de forma confiável quem fez a ação. As comparações não sustentam uma alegação de vantagem quântica.
+- **Hardware como demonstração.** As duas rodadas da IBM na tabela avaliaram amostras pequenas de frases com sujeito, verbo e objeto. A Q009c, com circuitos de quatro a nove qubits por frase, está em andamento.
+
+### Perguntas de compreensão
+
+1. O que o projeto tenta descobrir ao transformar frases em circuitos?
+2. Por que “Ana ajuda Bia” e “Bia ajuda Ana” viram circuitos diferentes?
+3. O que aconteceu quando a estrutura gramatical foi removida ou embaralhada, e qual foi o alcance das execuções na IBM?
+
+**SC-007 — UNVERIFIED.** Falta aplicar as perguntas a duas pessoas leigas que tenham lido apenas este README.
 
 ## Como citar
 
