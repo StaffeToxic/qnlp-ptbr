@@ -25,6 +25,7 @@ def local_run(tmp_path):
     hardware = tmp_path / "hardware"
     run_dir = hardware / "runs" / RUN_ID
     copytree(ROOT / "hardware" / "runs" / RUN_ID, run_dir)
+    (run_dir / "ibm_job_metadata.json").unlink(missing_ok=True)
     copytree(ROOT / "hardware" / "frozen", hardware / "frozen")
     return run_dir
 
