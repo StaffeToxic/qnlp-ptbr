@@ -101,6 +101,8 @@ As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram 
 | `aer_noisy:fake_manila` | `local-noisy-2026-12-15-noisy-v2` | 40 | 1.000 | 0.234 |
 | `ibm_kingston` | `dcgngmoo52fc7384a5n0` | 40 | 1.000 | 0.250 |
 | `aer_noisy:fake_guadalupe` | `local-noisy-2026-12-15-noisy-v3` | 100 | 0.990 | 0.044 |
+| `ibm_fez` | `dcgnreo51mas73dhs4bg` | 100 | 0.980 | 0.049 |
+| `ibm_kingston` | `dcgo2jg51mas73dhscgg` | 100 | 0.970 | 0.048 |
 
 Tabela completa por semente (com IC 95% e pós-seleção por família): [docs/resultados.md](docs/resultados.md).
 

@@ -261,6 +261,8 @@ Para o resumo agregado por modelo e split, consulte o [README.md](../README.md).
 | `aer_noisy:fake_manila` | `local-noisy-2026-12-15-noisy-v2` | `ruidoso` | 4096 | 40 | 1.000 | 1.000 | 0.234 |
 | `ibm_kingston` | `dcgngmoo52fc7384a5n0` | `hardware` | 4096 | 40 | 1.000 | 1.000 | 0.250 |
 | `aer_noisy:fake_guadalupe` | `local-noisy-2026-12-15-noisy-v3` | `ruidoso` | 4096 | 100 | 0.990 | 0.980 | 0.044 |
+| `ibm_fez` | `dcgnreo51mas73dhs4bg` | `hardware` | 4096 | 100 | 0.980 | 0.960 | 0.049 |
+| `ibm_kingston` | `dcgo2jg51mas73dhscgg` | `hardware` | 4096 | 100 | 0.970 | 0.940 | 0.048 |
 
 ## Taxa média de pós-seleção por família
 
