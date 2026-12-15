@@ -23,7 +23,9 @@ from typing import Any
 import matplotlib
 
 matplotlib.use("Agg")
+from matplotlib.patches import Patch  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 
 from qnlp_ptbr.results import read_result
 
@@ -55,15 +57,21 @@ class QubitPoint:
     familia: str
     n: int
     n_pairs: int
+    shots: int
     balanced_accuracy: float
     ci_lower: float
     ci_upper: float
     pair_accuracy: float | None
     post_selection_rate: float
+    mean_valid_shots: float
     inconclusive_count: int
     run_id: str
     origem: str
     backend: str
+
+    @property
+    def is_majority_inconclusive(self) -> bool:
+        return self.inconclusive_count > (self.n / 2.0)
 
 
 @dataclass(frozen=True)
@@ -118,6 +126,7 @@ def _extract_qubit_points(result: Mapping[str, Any], run_id: str) -> list[QubitP
     meta = result.get("metadata") or {}
     detalhes = meta.get("detalhes_por_familia")
     ps_by_fam = meta.get("taxa_pos_selecao_por_familia") or {}
+    shots = int(result.get("shots") or 0)
     points: list[QubitPoint] = []
 
     if isinstance(detalhes, Mapping) and detalhes:
@@ -128,12 +137,15 @@ def _extract_qubit_points(result: Mapping[str, Any], run_id: str) -> list[QubitP
             n_qubits = int(q) if q is not None else FAMILY_QUBITS.get(fam, 0)
             ci_b = (fdata.get("ic") or {}).get("balanced_accuracy") or {}
             bacc = float(fdata["balanced_accuracy"])
+            ps_rate = float(fdata["taxa_pos_selecao"])
+            mean_valid = float(ps_rate * shots) if shots > 0 else 0.0
             points.append(
                 QubitPoint(
                     n_qubits=n_qubits,
                     familia=str(fam),
                     n=int(fdata["n"]),
                     n_pairs=int(fdata.get("n_pairs", max(1, int(fdata["n"]) // 2))),
+                    shots=shots,
                     balanced_accuracy=bacc,
                     ci_lower=float(ci_b.get("lower", bacc)),
                     ci_upper=float(ci_b.get("upper", bacc)),
@@ -142,7 +154,8 @@ def _extract_qubit_points(result: Mapping[str, Any], run_id: str) -> list[QubitP
                         if fdata.get("pair_accuracy") is not None
                         else None
                     ),
-                    post_selection_rate=float(fdata["taxa_pos_selecao"]),
+                    post_selection_rate=ps_rate,
+                    mean_valid_shots=mean_valid,
                     inconclusive_count=int(fdata.get("inconclusive_count", 0)),
                     run_id=run_id,
                     origem=str(result["origem"]),
@@ -159,12 +172,15 @@ def _extract_qubit_points(result: Mapping[str, Any], run_id: str) -> list[QubitP
         n_qubits = FAMILY_QUBITS.get(str(fam), 3)
         bacc = float(fdata["balanced_accuracy"])
         use_global_ci = len(mpf) == 1
+        ps_rate = float(ps_by_fam.get(fam, result.get("taxa_pos_selecao", 0.0)))
+        mean_valid = float(ps_rate * shots) if shots > 0 else 0.0
         points.append(
             QubitPoint(
                 n_qubits=n_qubits,
                 familia=str(fam),
                 n=int(fdata["n"]),
                 n_pairs=max(1, int(fdata["n"]) // 2),
+                shots=shots,
                 balanced_accuracy=bacc,
                 ci_lower=float(global_ci.get("lower", bacc)) if use_global_ci else bacc,
                 ci_upper=float(global_ci.get("upper", bacc)) if use_global_ci else bacc,
@@ -173,9 +189,8 @@ def _extract_qubit_points(result: Mapping[str, Any], run_id: str) -> list[QubitP
                     if fdata.get("pair_accuracy") is not None
                     else None
                 ),
-                post_selection_rate=float(
-                    ps_by_fam.get(fam, result.get("taxa_pos_selecao", 0.0))
-                ),
+                post_selection_rate=ps_rate,
+                mean_valid_shots=mean_valid,
                 inconclusive_count=inconc_total if len(mpf) == 1 else 0,
                 run_id=run_id,
                 origem=str(result["origem"]),
@@ -189,69 +204,129 @@ def _render_fig_hardware_qubits(
     series_map: Mapping[str, list[QubitPoint]],
     out_path: Path,
 ) -> tuple[str, str]:
-    """Render two-panel SVG (accuracy & post-selection vs. qubits) with Okabe-Ito palette."""
+    """Render two-panel SVG (hatched accuracy bars & log-scale post-selection vs. qubits)."""
     plt.rcParams["svg.hashsalt"] = "qnlp-ptbr-fig-hardware-qubits"
-    fig, (ax_acc, ax_ps) = plt.subplots(1, 2, figsize=(11.2, 4.6), dpi=120)
+    fig, (ax_acc, ax_ps) = plt.subplots(1, 2, figsize=(12.2, 5.0), dpi=120)
 
     all_qubits = sorted({pt.n_qubits for pts in series_map.values() for pt in pts})
-    n_series = len(series_map)
+    q_to_pos = {q: i for i, q in enumerate(all_qubits)}
+    n_series = max(1, len(series_map))
+    bar_width = min(0.36, 0.76 / n_series)
+    any_inconclusive = any(
+        pt.is_majority_inconclusive for pts in series_map.values() for pt in pts
+    )
 
+    acc_handles: list[Any] = []
     for idx, (label, pts) in enumerate(series_map.items()):
         color, marker, linestyle = SERIES_STYLES[idx % len(SERIES_STYLES)]
         ordered = sorted(pts, key=lambda p: p.n_qubits)
-        # Small horizontal offset to avoid overlapping error bars across backends.
-        offset = (idx - (n_series - 1) / 2.0) * 0.08 if n_series > 1 else 0.0
-        xs = [p.n_qubits + offset for p in ordered]
-        ys_acc = [p.balanced_accuracy for p in ordered]
-        yerr_lo = [max(0.0, p.balanced_accuracy - p.ci_lower) for p in ordered]
-        yerr_hi = [max(0.0, p.ci_upper - p.balanced_accuracy) for p in ordered]
-        ys_ps = [p.post_selection_rate for p in ordered]
+        offset = (idx - (n_series - 1) / 2.0) * bar_width
+        acc_handles.append(Patch(facecolor=color, edgecolor=color, alpha=0.85, label=label))
 
-        ax_acc.errorbar(
-            xs,
-            ys_acc,
-            yerr=[yerr_lo, yerr_hi],
-            label=label,
-            color=color,
-            marker=marker,
-            linestyle=linestyle,
-            linewidth=1.8,
-            markersize=6.5,
-            capsize=3.5,
-        )
-        ax_ps.plot(
-            xs,
-            ys_ps,
-            label=label,
-            color=color,
-            marker=marker,
-            linestyle=linestyle,
-            linewidth=1.8,
-            markersize=6.5,
-        )
-        for x_val, pt in zip(xs, ordered, strict=True):
-            if pt.inconclusive_count > 0:
-                ax_ps.annotate(
-                    f"inc:{pt.inconclusive_count}",
-                    (x_val, pt.post_selection_rate),
-                    textcoords="offset points",
-                    xytext=(0, 7),
-                    ha="center",
-                    fontsize=7.5,
-                    color=color,
+        for pt in ordered:
+            xpos = q_to_pos[pt.n_qubits] + offset
+            yerr_lo = max(0.0, pt.balanced_accuracy - pt.ci_lower)
+            yerr_hi = max(0.0, pt.ci_upper - pt.balanced_accuracy)
+            if pt.is_majority_inconclusive:
+                bar = ax_acc.bar(
+                    xpos,
+                    pt.balanced_accuracy,
+                    width=bar_width * 0.92,
+                    facecolor="white",
+                    edgecolor=color,
+                    hatch="///",
+                    linewidth=1.5,
+                    zorder=3,
                 )
+                bar[0].set_gid(f"inconclusive-bar-{pt.n_qubits}q-{idx}")
+                ann_text = f"inconclusivo\n({pt.mean_valid_shots:.0f} med.)"
+                ann_y = min(1.13, pt.ci_upper + 0.025)
+            else:
+                ax_acc.bar(
+                    xpos,
+                    pt.balanced_accuracy,
+                    width=bar_width * 0.92,
+                    facecolor=color,
+                    edgecolor=color,
+                    alpha=0.85,
+                    linewidth=1.0,
+                    zorder=3,
+                )
+                ann_text = f"{pt.mean_valid_shots:.0f} med."
+                ann_y = min(1.06, pt.ci_upper + 0.02)
+
+            ax_acc.errorbar(
+                [xpos],
+                [pt.balanced_accuracy],
+                yerr=[[yerr_lo], [yerr_hi]],
+                fmt="none",
+                ecolor="#222222",
+                elinewidth=1.2,
+                capsize=3.0,
+                zorder=4,
+            )
+            ax_acc.text(
+                xpos,
+                ann_y,
+                ann_text,
+                ha="center",
+                va="bottom",
+                fontsize=7.2,
+                color="#222222" if not pt.is_majority_inconclusive else color,
+                fontweight="bold" if pt.is_majority_inconclusive else "normal",
+            )
+
+        # Right panel: log-scale post-selection survival vs. qubits.
+        ps_xs = [p.n_qubits for p in ordered]
+        ps_ys = [max(p.post_selection_rate, 1e-5) for p in ordered]
+        ax_ps.plot(
+            ps_xs,
+            ps_ys,
+            label=label,
+            color=color,
+            linestyle=linestyle,
+            linewidth=1.8,
+            zorder=3,
+        )
+        for pt in ordered:
+            ax_ps.plot(
+                [pt.n_qubits],
+                [max(pt.post_selection_rate, 1e-5)],
+                marker=marker,
+                markersize=7.0,
+                color=color,
+                markerfacecolor="white" if pt.is_majority_inconclusive else color,
+                markeredgewidth=1.6,
+                zorder=4,
+            )
+
+    if any_inconclusive:
+        acc_handles.append(
+            Patch(
+                facecolor="white",
+                edgecolor="#333333",
+                hatch="///",
+                linewidth=1.4,
+                label="Inconclusivo (>50% <100 med.)",
+            )
+        )
 
     # Left panel formatting: balanced accuracy vs. qubits.
-    ax_acc.axhline(0.5, color="#7F7F7F", linestyle=":", linewidth=1.1, label="Acaso (0,50)")
-    ax_acc.set_title("Acurácia balanceada vs. qubits (IC 95%)")
+    chance_line = ax_acc.axhline(
+        0.5, color="#7F7F7F", linestyle=":", linewidth=1.1, label="Acaso (0,50)", zorder=2
+    )
+    acc_handles.append(chance_line)
+    ax_acc.set_title("Acurácia balanceada vs. qubits (IC 95% e med. válidas/frase)")
     ax_acc.set_xlabel("Número de qubits do circuito")
     ax_acc.set_ylabel("Acurácia balanceada")
-    ax_acc.set_xticks(all_qubits)
-    ax_acc.set_ylim(-0.02, 1.08)
-    ax_acc.grid(True, linestyle="--", alpha=0.35)
-    ax_acc.legend(loc="lower left", fontsize=8.5, frameon=True)
+    ax_acc.set_xticks(list(range(len(all_qubits))))
+    ax_acc.set_xticklabels([str(q) for q in all_qubits])
+    ax_acc.set_ylim(0.0, 1.24)
+    ax_acc.grid(True, axis="y", linestyle="--", alpha=0.35)
+    ax_acc.legend(handles=acc_handles, loc="lower left", fontsize=8.0, frameon=True)
 
-    # Right panel formatting: post-selection survival rate vs. qubits.
+    # Right panel formatting: log-scale post-selection survival rate vs. qubits.
+    ax_ps.set_yscale("log")
     if all_qubits:
         theo_x = all_qubits
         theo_y = [2.0 ** (-(q - 1)) for q in theo_x]
@@ -260,16 +335,33 @@ def _render_fig_hardware_qubits(
             theo_y,
             color="#7F7F7F",
             linestyle=":",
-            linewidth=1.3,
+            linewidth=1.4,
             label=r"Referência $2^{-(q-1)}$",
+            zorder=2,
         )
-    ax_ps.set_title("Taxa de pós-seleção vs. qubits")
+    shots_ref = next(
+        (p.shots for pts in series_map.values() for p in pts if p.shots > 0), 4096
+    )
+    thresh = 100.0 / float(shots_ref)
+    ax_ps.axhline(
+        thresh,
+        color="#CC79A7",
+        linestyle="--",
+        linewidth=1.2,
+        label=f"Limiar 100 med. ({thresh:.3f})",
+        zorder=2,
+    )
+    ax_ps.set_title("Taxa de pós-seleção vs. qubits (escala log)")
     ax_ps.set_xlabel("Número de qubits do circuito")
-    ax_ps.set_ylabel("Taxa média de pós-seleção")
+    ax_ps.set_ylabel("Taxa média de pós-seleção (log)")
     ax_ps.set_xticks(all_qubits)
-    ax_ps.set_ylim(-0.01, max(0.35, max((p.post_selection_rate for pts in series_map.values() for p in pts), default=0.3) * 1.18))
-    ax_ps.grid(True, linestyle="--", alpha=0.35)
-    ax_ps.legend(loc="upper right", fontsize=8.5, frameon=True)
+    min_ps = min(
+        (max(p.post_selection_rate, 1e-4) for pts in series_map.values() for p in pts),
+        default=1e-3,
+    )
+    ax_ps.set_ylim(min(min_ps * 0.5, 1e-3), 0.5)
+    ax_ps.grid(True, which="both", linestyle="--", alpha=0.3)
+    ax_ps.legend(loc="lower left", fontsize=8.0, frameon=True)
 
     fig.suptitle(
         "Escala em hardware/ruído: pacotes congelados v2 (3 qubits) e v3 (4–9 qubits)",
@@ -288,13 +380,15 @@ def _render_fig_hardware_qubits(
         fh.write(svg_text)
 
     alt_text = (
-        "Gráfico em dois painéis comparando acurácia balanceada com IC 95% e taxa de "
-        "pós-seleção em função do número de qubits (3 a 9) nos pacotes v2 e v3."
+        "Gráfico em dois painéis comparando acurácia balanceada (barras hachuradas para "
+        "famílias majoritariamente inconclusivas, com média de medições válidas por frase) "
+        "e taxa de pós-seleção em escala logarítmica de 3 a 9 qubits nos pacotes v2 e v3."
     )
     caption = (
-        "Figura — Desempenho e sobrevivência pós-seleção de 3 qubits (SVO, v2) a 9 qubits "
-        "(locativo+negação, v3) por backend. A linha pontilhada à direita marca a escala "
-        "teórica 2^{-(q-1)}; contagens de itens inconclusivos aparecem anotadas quando > 0."
+        "Figura — Acurácia balanceada (IC 95%) com média de medições válidas por frase e "
+        "taxa de pós-seleção em escala logarítmica de 3 qubits (SVO, v2) a 9 qubits "
+        "(locativo+negação, v3). Barras hachuradas e marcadores vazados indicam famílias "
+        "majoritariamente inconclusivas (>50% dos itens com menos de 100 medições válidas)."
     )
     return alt_text, caption
 
@@ -311,6 +405,10 @@ def _build_markdown_report(
         f"![{alt_text}]({figure_rel})",
         "",
         f"*{caption}*",
+        "",
+        "> **Nota sobre inconclusivos**: toda família em que mais de 50% das frases ficam "
+        "abaixo de 100 medições válidas após pós-seleção é marcada explicitamente como "
+        "`inconclusivo` junto à acurácia e acompanhada da média de medições válidas por frase.",
         "",
         "## Comparação entre rodadas e backends (resumo global)",
         "",
@@ -335,18 +433,20 @@ def _build_markdown_report(
             "",
             "## Resultados por família e número de qubits",
             "",
-            "| Run ID | Backend | Família | Qubits | n (pares) | Acurácia bal. (IC 95%) | Acurácia par | Pós-seleção | Inconclusivos |",
-            "|---|---|---|---:|---:|---|---:|---:|---:|",
+            "| Run ID | Backend | Família | Qubits | n (pares) | Acurácia bal. (IC 95%) | Medições válidas/frase | Acurácia par | Pós-seleção | Inconclusivos |",
+            "|---|---|---|---:|---:|---|---:|---:|---:|---:|",
         ]
     )
     for run_id, res, pts in loaded_runs:
         for pt in pts:
             pacc = f"{pt.pair_accuracy:.3f}" if pt.pair_accuracy is not None else "—"
+            inconc_flag = " *(inconclusivo)*" if pt.is_majority_inconclusive else ""
             lines.append(
                 f"| `{run_id}` | `{res['backend']}` | `{pt.familia}` | {pt.n_qubits} "
                 f"| {pt.n} ({pt.n_pairs}) "
-                f"| {pt.balanced_accuracy:.3f} [{pt.ci_lower:.3f}, {pt.ci_upper:.3f}] "
-                f"| {pacc} | {pt.post_selection_rate:.4f} | {pt.inconclusive_count} |"
+                f"| {pt.balanced_accuracy:.3f} [{pt.ci_lower:.3f}, {pt.ci_upper:.3f}]{inconc_flag} "
+                f"| {pt.mean_valid_shots:.1f} "
+                f"| {pacc} | {pt.post_selection_rate:.4f} | {pt.inconclusive_count}/{pt.n} |"
             )
 
     lines.extend(
@@ -386,7 +486,10 @@ def _build_markdown_report(
                 "## Comparação direta entre backends IBM no pacote v3",
                 "",
                 "| Família (qubits) | "
-                + " | ".join(f"`{res['backend']}` bacc / ps / inc" for _, res, _ in v3_hw_runs)
+                + " | ".join(
+                    f"`{res['backend']}` bacc (med. válidas) / ps / inc"
+                    for _, res, _ in v3_hw_runs
+                )
                 + " |",
                 "|---|" + "|".join(["---"] * len(v3_hw_runs)) + "|",
             ]
@@ -401,13 +504,40 @@ def _build_markdown_report(
                 if match is None:
                     row.append("—")
                 else:
+                    flag = " [inconclusivo]" if match.is_majority_inconclusive else ""
                     row.append(
-                        f"{match.balanced_accuracy:.3f} / {match.post_selection_rate:.4f} / {match.inconclusive_count}"
+                        f"{match.balanced_accuracy:.3f} ({match.mean_valid_shots:.1f} med.){flag} "
+                        f"/ {match.post_selection_rate:.4f} / {match.inconclusive_count}/{match.n}"
                     )
             lines.append("| " + " | ".join(row) + " |")
 
     lines.append("")
     return "\n".join(lines)
+
+
+def verify_inconclusive_marks(
+    svg_text: str,
+    markdown: str,
+    inconclusive_qubits: Sequence[int],
+) -> None:
+    """Verify that every majority-inconclusive qubit family is marked in SVG and Markdown."""
+    if not inconclusive_qubits:
+        return
+    if "url(#h" not in svg_text:
+        raise ValueError("SVG missing hatched pattern for majority-inconclusive families.")
+    if "inconclusivo" not in svg_text.lower():
+        raise ValueError("SVG missing 'inconclusivo' label for majority-inconclusive families.")
+    if "escala log" not in svg_text.lower():
+        raise ValueError("SVG missing logarithmic post-selection axis label.")
+    for q in inconclusive_qubits:
+        if f"inconclusive-bar-{q}q-" not in svg_text:
+            raise ValueError(
+                f"SVG missing hatched inconclusive bar marker for {q}-qubit family."
+            )
+    if "Medições válidas/frase" not in markdown:
+        raise ValueError("Markdown report missing 'Medições válidas/frase' column.")
+    if "*(inconclusivo)*" not in markdown:
+        raise ValueError("Markdown report missing '*(inconclusivo)*' caveat.")
 
 
 def generate_hardware_qubits_report(
