@@ -130,6 +130,9 @@ def _run_experiment(
                     "n_params": trained_quantum.n_params,
                     "max_qubits": trained_quantum.config.max_qubits,
                     "n_layers": trained_quantum.config.n_layers,
+                    "epochs": trained_quantum.config.epochs,
+                    "train_balanced_accuracy": trained_quantum.train_balanced_accuracy,
+                    "train_loss": trained_quantum.final_train_loss,
                 }
             elif model_name == "quantum_shots":
                 assert trained_quantum is not None
@@ -140,6 +143,9 @@ def _run_experiment(
                     "n_params": trained_quantum.n_params,
                     "max_qubits": trained_quantum.config.max_qubits,
                     "n_layers": trained_quantum.config.n_layers,
+                    "epochs": trained_quantum.config.epochs,
+                    "train_balanced_accuracy": trained_quantum.train_balanced_accuracy,
+                    "train_loss": trained_quantum.final_train_loss,
                 }
             elif model_name in BASELINE_NAMES:
                 ev = run_baseline(
