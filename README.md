@@ -1,0 +1,87 @@
+# qnlp-ptbr — PLN quântico composicional em português brasileiro
+
+## Resumo
+
+> **Status:** em construção (Fase 1 — setup). Os resultados numéricos e figuras serão preenchidos automaticamente por script nas próximas etapas.
+
+Este projeto implementa uma microgramática de **pregroup** e um conjunto controlado de pares contrastivos em **português brasileiro** para **Processamento de Linguagem Natural Quântico composicional (DisCoCat / `lambeq`)**. Cada frase curta é convertida em um diagrama gramatical e, em seguida, em um circuito quântico parametrizado (`IQPAnsatz`), treinado em simulador local de CPU e comparado de forma honesta com baselines clássicos e ablações estruturais — além de uma demonstração congelada de circuitos rasos em simulador ruidoso e hardware da IBM (quando houver cota). **Nenhuma alegação de vantagem quântica é feita.**
+
+### English Summary
+
+**qnlp-ptbr** builds a controlled **pregroup microgrammar** and a rule-labeled contrastive dataset in **Brazilian Portuguese** for compositional Quantum Natural Language Processing (DisCoCat with `lambeq 0.5.0`). Short Portuguese sentences are deterministically mapped to string diagrams and parameterized `IQPAnsatz` quantum circuits, trained on a local CPU simulator, and evaluated on identical splits against classical baselines (TF-IDF logistic regression, classical DisCoCat tensor networks, and a small order-sensitive neural model) plus structural ablations. No quantum advantage is claimed; every reported metric states its execution origin (exact simulator, shot-based, noisy simulator, or real IBM QPU) and post-selection rate.
+
+## A pergunta
+
+Se transformarmos a gramática de frases em português em circuitos quânticos — ligando palavras de acordo com seus papéis sintáticos —, **essa estrutura ajuda o modelo a distinguir papéis e generalizar para novas construções**, quando comparada a modelos que ignoram a ordem ou embaralham a fiação do circuito?
+
+## A ideia em linguagem simples
+
+Em vez de tratar uma frase como um "saco de palavras" sem ordem, o modelo composicional (**DisCoCat**) trata cada palavra como uma pequena peça com conectores definidos pela gramática. A frase vira um diagrama de conexões, e esse diagrama vira um circuito quântico pequeno (2 a 5 qubits no MVP). Os parâmetros treináveis ficam nas palavras, mas o jeito como eles se ligam depende da gramática. Para uma explicação passo a passo voltada a leigos, veja [docs/conceitos.md](docs/conceitos.md).
+
+## O exemplo do par
+
+Considere o par mínimo:
+
+- **"Ana ajuda Bia"** — sujeito: *Ana* · verbo: *ajuda* · objeto: *Bia*
+- **"Bia ajuda Ana"** — sujeito: *Bia* · verbo: *ajuda* · objeto: *Ana*
+
+As duas frases têm **exatamente as mesmas palavras**, mas papéis invertidos. Um classificador *bag-of-words* vê o mesmo vetor para ambas; no modelo composicional, os mesmos blocos de parâmetros são conectados em posições diferentes, gerando circuitos distintos. *(A figura ilustrada com papéis coloridos será gerada automaticamente por script em `docs/figures/` na etapa de relatórios.)*
+
+## Como a frase vira circuito
+
+```mermaid
+flowchart LR
+    F["Frase em PT-BR<br/>Ex.: Ana ajuda Bia"] --> P["Análise de pregroup<br/>Ana(n) ajuda(n.r s n.l) Bia(n)"]
+    P --> D["Diagrama de strings<br/>Conexões (cups) entre papéis"]
+    D --> R["Reescrita<br/>RemoveCupsRewriter"]
+    R --> C["Circuito quântico (IQP)<br/>Parâmetros por palavra"]
+    C --> M["Medição do fio s<br/>Probabilidade de classe"]
+```
+
+*(O painel lado a lado com o diagrama gramatical colorido e o circuito quântico equivalente será gerado por script em `docs/figures/` na etapa de relatórios.)*
+
+## Resultados
+
+<!-- results:start -->
+*Resultados ainda não gerados. Esta seção será atualizada automaticamente por `qnlp report` a partir de `results/`.*
+<!-- results:end -->
+
+## Como reproduzir
+
+Pré-requisitos: **Python 3.12** e [`uv`](https://docs.astral.sh/uv/). Todos os testes e experimentos de simulação rodam em **CPU local**, sem necessidade de GPU ou acesso à internet após a instalação.
+
+```bash
+uv sync --python 3.12
+uv run pytest
+uv run qnlp --help
+```
+
+Para o grupo opcional de envio a hardware IBM (uso exclusivo do mantenedor, exigindo `QISKIT_IBM_TOKEN` fora do repositório):
+
+```bash
+uv sync --python 3.12 --extra hardware
+```
+
+## Limites
+
+- **Escopo gramatical controlado:** cobre 5 construções explícitas do português brasileiro (SVO transitivo, SV intransitivo, negação pré-verbal com *"não"*, adjetivo pós-nominal e locativo pós-verbal); não é um parser de cobertura ampla do português.
+- **Sem vantagem quântica:** o projeto avalia composição gramatical em circuitos pequenos (≤ 5 qubits); resultados em que baselines clássicos vencem são publicados com o mesmo destaque.
+- **Hardware real limitado:** a execução em QPU da IBM usa um conjunto pequeno e congelado de circuitos rasos (≤ 3 qubits), sujeito à cota do plano gratuito (Open Plan) e à taxa de pós-seleção, sempre reportada com denominador explícito.
+
+## Como citar
+
+Se utilizar este código, a microgramática ou o conjunto contrastivo, cite o repositório:
+
+```bibtex
+@software{oliveira2026qnlpptbr,
+  author = {Oliveira, Anthony},
+  title  = {qnlp-ptbr: Compositional Quantum NLP for Brazilian Portuguese},
+  year   = {2026},
+  license = {MIT (code), CC-BY-4.0 (dataset and reports)}
+}
+```
+
+## Licença
+
+- **Código-fonte:** [MIT License](LICENSE) (Copyright © 2026 Anthony Oliveira).
+- **Conjunto de dados próprio e relatórios:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

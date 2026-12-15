@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qnlp-ptbr"
+version = "0.1.0"
+description = "Compositional quantum NLP (DisCoCat / lambeq) for Brazilian Portuguese."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Anthony Oliveira" },
+]
+dependencies = [
+    "lambeq==0.5.0",
+    "discopy==1.2.2",
+    "torch==2.15.0",
+    "pytket==2.18.5",
+    "pytket-qiskit==0.79.0",
+    "qiskit==2.6.3",
+    "qiskit-aer==0.18.4",
+    "scikit-learn==1.10.0",
+    "scipy==1.18.1",
+    "pyyaml==6.0.5",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+hardware = [
+    "qiskit-ibm-runtime==0.52.1",
+]
+
+[project.scripts]
+qnlp = "qnlp_ptbr.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qnlp_ptbr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
