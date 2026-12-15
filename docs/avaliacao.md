@@ -13,18 +13,40 @@ A comparação inclui modelos clássicos que contam palavras ou sequências curt
 - **Intervalo de confiança.** Indica a incerteza da estimativa ao reamostrar pares inteiros. Uma amostra pequena limita a precisão.
 - **Pós-seleção.** É a quantidade de repetições aceitas dividida pelo total de repetições. Ela mede quanto das medições contribuiu para a previsão. A coluna `n` informa quantas frases foram avaliadas.
 
-A [tabela e o gráfico gerados no README](../README.md#resultados) identificam a origem de cada medida. O simulador exato calcula as probabilidades do circuito. O simulador por amostragem imita repetições individuais, e o simulador ruidoso acrescenta um modelo de erros. As duas execuções em hardware estão registradas nos arquivos abaixo.
+A [tabela e o gráfico gerados no README](../README.md#resultados) identificam a origem de cada medida. O simulador exato calcula as probabilidades do circuito. O simulador por amostragem imita repetições individuais, e o simulador ruidoso acrescenta um modelo de erros. As quatro execuções em hardware real da IBM estão registradas nos arquivos abaixo.
 
 ## Execuções na IBM
 
-Em 15 de dezembro de 2026, a IBM executou duas amostras de frases com sujeito, verbo e objeto (SVO), com circuitos de 3 qubits por frase antes da adaptação ao processador.
+Em 15 de dezembro de 2026, o projeto executou quatro rodadas na IBM Quantum Platform (`ibm_fez` e `ibm_kingston`, 4.096 repetições por circuito):
 
-- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases com parâmetros congelados antes do treino final. A classificação ficou acima do acaso. [Acurácia balanceada e pós-seleção da v1](../hardware/runs/2026-12-15-hardware/result.json).
-- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases com o modelo final, semente 0: 24 de treino, 8 de validação e 8 de teste. O modelo acertou todas as frases em cada partição. Cerca de um quarto das repetições passou pela pós-seleção. [Métricas globais e por partição da v2](../hardware/runs/hw-v2/result.json).
+- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** 8 frases SVO (3 qubits) com parâmetros congelados antes do treino final; acurácia balanceada `0,875` e pós-seleção `21,2%`. [Resultado da v1](../hardware/runs/2026-12-15-hardware/result.json).
+- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** 40 frases SVO (3 qubits) com o modelo final, semente 0 (24 treino, 8 validação, 8 teste); acurácia balanceada `1,000` em todas as partições e pós-seleção `25,0%` (~1.024 medições válidas/frase). [Resultado da v2](../hardware/runs/hw-v2/result.json).
+- **v3 — `ibm_fez` (`dcgnreo51mas73dhs4bg`) e `ibm_kingston` (`dcgo2jg51mas73dhscgg`).** 100 circuitos maiores (20 por família; 40 treino, 20 validação, 40 teste) de 4 a 9 qubits:
+  - **4 e 5 qubits (conclusivos):** `adjetivo` (4q) atingiu `1,000` nos dois backends (~583 medições válidas/frase, `0/20` inconclusivas) e `locativo` (5q) atingiu `0,950` nos dois backends (~295 válidas no `ibm_fez` e ~285 no `ibm_kingston`, `0/20` inconclusivas), idêntico à simulação ruidosa.
+  - **7 a 9 qubits (inconclusivos):** em `negacao` (7q), `adjetivo+negacao` (8q) e `locativo+negacao` (9q), a pós-seleção descartou quase todas as repetições — sobrando em média ~61–65 (7q), ~33–35 (8q) e ~21–22 (9q) medições válidas por frase (`58/100` frases inconclusivas no `ibm_fez` e `60/100` no `ibm_kingston`, abaixo do limiar de 100 medições válidas). Apesar dos acertos aparentes de `0,900` a `1,000`, essas famílias são marcadas como **inconclusivas**, ilustrando um gargalo que cresce exponencialmente com o número de qubits da frase.
+  - [Resultado v3 `ibm_fez`](../hardware/runs/hw-v3-ibm_fez/result.json), [resultado v3 `ibm_kingston`](../hardware/runs/hw-v3-ibm_kingston/result.json) e [relatório detalhado v2+v3](hardware_v3_report.md).
 
-As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram a execução desses circuitos em hardware.
+![Gráfico em dois painéis comparando acurácia balanceada (barras hachuradas para famílias majoritariamente inconclusivas, com média de medições válidas por frase) e taxa de pós-seleção em escala logarítmica de 3 a 9 qubits nos pacotes v2 e v3.](figures/fig_hardware_qubits.svg)
 
-Os diretórios das [rodadas v1](../hardware/runs/2026-12-15-hardware) e [v2](../hardware/runs/hw-v2) guardam os metadados, os circuitos adaptados a cada processador e as contagens brutas por frase.
+*Note a queda exponencial da pós-seleção em escala logarítmica e as barras hachuradas marcando as famílias de 7 a 9 qubits como inconclusivas.*
+
+![Histograma comparando as contagens de medição de um par mínimo SVO na rodada v2 em ibm_kingston e no simulador ideal.](figures/hardware/hw-v2/histograma.svg)
+
+*Histograma de um par mínimo em `ibm_kingston` (v2). As figuras de histogramas e circuitos de todas as rodadas estão catalogadas em [docs/figures/hardware/README.md](figures/hardware/README.md).*
+
+### Tempo de QPU e uso das quatro rodadas
+
+Valores transcritos do painel da IBM (`fonte: painel_web`) e registrados nos arquivos `hardware/runs/*/ibm_job_metadata.json`:
+
+| Rodada | Backend | Job ID | Circuitos | Tempo de QPU | Custo (RU) | Tempo total (fila) |
+|---|---|---|---:|---:|---:|---:|
+| v1 | `ibm_fez` | `dcgn180o52fc73849gf0` | 8 | 11 s | 0,18 RU | 59 s (1 s) |
+| v2 | `ibm_kingston` | `dcgngmoo52fc7384a5n0` | 40 | 46 s | 0,76 RU | 294 s (113 s) |
+| v3 | `ibm_fez` | `dcgnreo51mas73dhs4bg` | 100 | 110 s | 1,82 RU | 898 s (726 s) |
+| v3 | `ibm_kingston` | `dcgo2jg51mas73dhscgg` | 100 | 111 s | 1,84 RU | 213 s (1 s) |
+| **Total** | — | — | **248** | **278 s** | **4,60 RU** | — |
+
+Os diretórios das rodadas [v1](../hardware/runs/2026-12-15-hardware), [v2](../hardware/runs/hw-v2), [v3 `ibm_fez`](../hardware/runs/hw-v3-ibm_fez) e [v3 `ibm_kingston`](../hardware/runs/hw-v3-ibm_kingston) guardam os metadados, os circuitos adaptados a cada processador e as contagens brutas por frase.
 
 Para gerar as figuras offline, use `uv run qnlp report --hardware-job-figures`. Em cada rodada, `ibm_job_metadata.json` registra `fonte` (`api` ou `painel_web`), `job_id`, `backend`, `status`, `created`, `in_progress`, `completed`, `pending_seconds`, `qpu_seconds`, `usage_ru`, `total_seconds`, `n_items`, `shots` e `lido_em`. A API acrescenta métricas, topologia, qubits usados e calibração histórica quando disponível.
 

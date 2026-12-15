@@ -4,11 +4,11 @@
 
 O projeto transforma frases curtas em português em circuitos quânticos para testar se a gramática ajuda um modelo a identificar **quem fez o quê**. Cada frase recebe um rótulo de verdadeiro ou falso pelas regras de um mundo fictício.
 
-Remover ou embaralhar a estrutura gramatical derruba o desempenho do modelo quântico para perto do acaso. Na divisão padrão, o modelo quântico em simulador exato e a BiGRU, uma rede neural clássica, empatam na prática: a diferença entre as médias é menor que a variação entre sementes de treino. Com famílias de construção inteiras fora do treino, os dois modelos que usam gramática superam a BiGRU na média. O DisCoCat clássico fica acima do quântico, com alta variação entre sementes nessa divisão. Quando o teste traz palavras que ficaram fora do treino, todos os modelos ficam perto do acaso.
+Remover ou embaralhar a estrutura gramatical derruba o desempenho do modelo quântico para perto do acaso. Na divisão padrão, o modelo quântico em simulador exato e a BiGRU, uma rede neural clássica, empatam na prática: a diferença entre as médias é menor que a variação entre sementes de treino. Com famílias de construção inteiras fora do treino, os dois modelos que usam gramática superam a BiGRU na média. O DisCoCat clássico fica acima do quântico, com alta variação entre sementes nessa divisão. Quando o teste traz palavras que ficaram fora do treino, todos os modelos ficam perto do acaso. Em hardware real da IBM (`ibm_fez` e `ibm_kingston`), circuitos de 3 a 5 qubits reproduzem a simulação, mas de 7 a 9 qubits a pós-seleção descarta quase todas as repetições e torna as famílias com negação inconclusivas.
 
 ### English Summary
 
-qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. Removing or shuffling that structure brings quantum performance down to chance level. On the standard split, the exact-simulator quantum model and the classical BiGRU are effectively tied: the difference between their means is smaller than the variation across training seeds. On held-out construction families, both grammar-based models outperform the BiGRU on average, with classical DisCoCat ahead of the quantum model and high variability across seeds. All tested models perform near chance when the test contains words held out from training.
+qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. Removing or shuffling that structure brings quantum performance down to chance level. On the standard split, the exact-simulator quantum model and the classical BiGRU are effectively tied: the difference between their means is smaller than the variation across training seeds. On held-out construction families, both grammar-based models outperform the BiGRU on average, with classical DisCoCat ahead of the quantum model and high variability across seeds. All tested models perform near chance when the test contains words held out from training. On real IBM quantum processors (`ibm_fez` and `ibm_kingston`), 3- to 5-qubit circuits match simulation, whereas at 7 to 9 qubits exponential post-selection discards almost all shots and leaves the negation families inconclusive.
 
 ## A pergunta
 
@@ -53,12 +53,21 @@ Os modelos foram comparados nas mesmas divisões de dados. A **acurácia balance
 
 **Pós-seleção** é a fração de repetições cujas medições atendem aos critérios do circuito e entram no cálculo da previsão.
 
-Em 15 de dezembro de 2026, a IBM executou duas amostras de frases com sujeito, verbo e objeto (SVO), com circuitos de 3 qubits por frase antes da adaptação ao processador.
+Em 15 de dezembro de 2026, o projeto executou quatro rodadas em processadores quânticos reais da IBM (`ibm_fez` e `ibm_kingston`, 4.096 repetições por circuito):
 
-- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases com parâmetros congelados antes do treino final. A classificação ficou acima do acaso. [Acurácia balanceada e pós-seleção da v1](hardware/runs/2026-12-15-hardware/result.json).
-- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases com o modelo final, semente 0: 24 de treino, 8 de validação e 8 de teste. O modelo acertou todas as frases em cada partição. Cerca de um quarto das repetições passou pela pós-seleção. [Métricas globais e por partição da v2](hardware/runs/hw-v2/result.json).
+- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases SVO (3 qubits) com parâmetros congelados antes do treino final. Acurácia balanceada `0,875` e pós-seleção `21,2%`. [Resultado da v1](hardware/runs/2026-12-15-hardware/result.json).
+- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases SVO (3 qubits) com o modelo final, semente 0 (24 treino, 8 validação, 8 teste). Acertou todas as frases em cada partição (`1,000`), com `25,0%` das repetições aproveitadas (~1.024 medições válidas/frase). [Resultado da v2](hardware/runs/hw-v2/result.json).
+- **v3 — `ibm_fez` (`dcgnreo51mas73dhs4bg`) e `ibm_kingston` (`dcgo2jg51mas73dhscgg`).** Foram 100 circuitos maiores (20 por família; 40 treino, 20 validação, 40 teste) cobrindo 4, 5, 7, 8 e 9 qubits. Nos dois processadores, **4 qubits (`adjetivo`, `1,000`, ~583 medições válidas/frase) e 5 qubits (`locativo`, `0,950`, ~285–295 medições válidas/frase) funcionaram no hardware real exatamente igual à simulação ruidosa**. Já de **7 a 9 qubits** (`negacao`, `adjetivo+negacao` e `locativo+negacao`), a pós-seleção descartou quase todas as repetições — restaram apenas ~61–65 (7q), ~33–35 (8q) e ~21–22 (9q) medições válidas por frase —, deixando `58/100` frases no `ibm_fez` e `60/100` no `ibm_kingston` abaixo do mínimo de 100 medições válidas e, portanto, **inconclusivas apesar dos acertos altos** (`0,900` a `1,000`). Esse descarte cresce exponencialmente com o tamanho da frase (a fração útil cai aproximadamente pela metade a cada qubit extra). [Resultado v3 `ibm_fez`](hardware/runs/hw-v3-ibm_fez/result.json), [resultado v3 `ibm_kingston`](hardware/runs/hw-v3-ibm_kingston/result.json) e [relatório completo por família e partição](docs/hardware_v3_report.md).
 
-As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram a execução desses circuitos em hardware.
+![Gráfico em dois painéis comparando acurácia balanceada (barras hachuradas para famílias majoritariamente inconclusivas, com média de medições válidas por frase) e taxa de pós-seleção em escala logarítmica de 3 a 9 qubits nos pacotes v2 e v3.](docs/figures/fig_hardware_qubits.svg)
+
+*Repare que de 3 a 5 qubits as barras são sólidas com centenas de medições válidas; de 7 a 9 qubits a curva em escala logarítmica cruza abaixo do limiar de 100 medições e as barras ficam hachuradas como inconclusivas.*
+
+![Histograma comparando as contagens de medição de um par mínimo SVO na rodada v2 em ibm_kingston e no simulador ideal.](docs/figures/hardware/hw-v2/histograma.svg)
+
+*Exemplo de par mínimo em `ibm_kingston` (v2): a frase verdadeira e a falsa concentram massa em saídas opostas, acompanhando o simulador. Veja todas as demais figuras de circuitos e histogramas em [docs/figures/hardware/README.md](docs/figures/hardware/README.md).*
+
+Segundo o painel da IBM (registrado nos arquivos `ibm_job_metadata.json` de cada rodada), as quatro execuções consumiram juntas **278 segundos (4 min 38 s) de QPU** e **4,60 RU** (dentro da cota gratuita): v1 `11 s` / `0,18 RU` (`ibm_fez`), v2 `46 s` / `0,76 RU` (`ibm_kingston`), v3 `110 s` / `1,82 RU` (`ibm_fez`) e v3 `111 s` / `1,84 RU` (`ibm_kingston`).
 
 <!-- results:start -->
 ![Gráfico de barras de acurácia balanceada global e por família comparando 8 séries de modelos (exato, shots) com intervalos de confiança e linha de acaso em 0,50.](docs/figures/fig3_resultados.svg)
@@ -125,7 +134,7 @@ O último comando recria o gráfico e a tabela a partir dos resultados versionad
 
 - **Dados controlados.** O vocabulário é pequeno e os rótulos seguem regras explícitas de um mundo fictício. Com palavras reservadas para o teste, nenhum modelo se afasta claramente do acaso.
 - **Famílias inéditas.** Os resultados variam bastante entre sementes. O modelo de n-gramas fica abaixo do acaso nessa divisão porque o conjunto foi construído para que contar palavras e sequências curtas não revele de forma confiável quem fez a ação. As comparações não sustentam uma alegação de vantagem quântica.
-- **Hardware como demonstração.** As duas rodadas da IBM na tabela avaliaram amostras pequenas de frases com sujeito, verbo e objeto. A Q009c, com circuitos de quatro a nove qubits por frase, está em andamento.
+- **Hardware e limite de pós-seleção.** Em `ibm_fez` e `ibm_kingston`, circuitos de 3 a 5 qubits reproduziram a simulação, mas de 7 a 9 qubits a pós-seleção descartou quase todas as medições (21 a 65 válidas por frase em média), tornando essas famílias inconclusivas. Esse gargalo cresce exponencialmente com o tamanho da frase nesta codificação.
 
 ### Perguntas de compreensão
 
