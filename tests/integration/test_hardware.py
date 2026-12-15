@@ -6,6 +6,7 @@ import copy
 import json
 from pathlib import Path
 import shutil
+import xml.etree.ElementTree as ET
 
 import pytest
 from qiskit import qpy
@@ -16,12 +17,14 @@ from qnlp_ptbr.grammar import load_lexicon
 from qnlp_ptbr.hardware import (
     HARDWARE_ALLOWED_FAMILIES,
     HARDWARE_MAX_QUBITS,
+    HARDWARE_V3_ALLOWED_FAMILIES,
     IBM_TOKEN_ENV_VAR,
     HardwareFreezeError,
     ManifestIntegrityError,
     MissingIBMTokenError,
     evaluate_postselected_counts,
     freeze_circuits,
+    generate_hardware_qubits_report,
     is_manifest_committed,
     load_frozen_bundle,
     run_noisy_simulation,
@@ -35,9 +38,14 @@ from qnlp_ptbr.results import ResultValidationError, read_result, validate_resul
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FROZEN_DIR = REPO_ROOT / "hardware" / "frozen"
 FROZEN_V2_DIR = REPO_ROOT / "hardware" / "frozen-v2"
+FROZEN_V3_DIR = REPO_ROOT / "hardware" / "frozen-v3"
 NOISY_RUN_DIR = REPO_ROOT / "hardware" / "runs" / "2026-12-15-noisy"
 NOISY_V2_RUN_DIR = REPO_ROOT / "hardware" / "runs" / "2026-12-15-noisy-v2"
+NOISY_V3_RUN_DIR = REPO_ROOT / "hardware" / "runs" / "2026-12-15-noisy-v3"
 HARDWARE_V1_RUN_DIR = REPO_ROOT / "hardware" / "runs" / "2026-12-15-hardware"
+HARDWARE_V2_RUN_DIR = REPO_ROOT / "hardware" / "runs" / "hw-v2"
+FIG_HARDWARE_QUBITS = REPO_ROOT / "docs" / "figures" / "fig_hardware_qubits.svg"
+REPORT_HARDWARE_V3 = REPO_ROOT / "docs" / "hardware_v3_report.md"
 
 
 def test_committed_frozen_bundle_integrity_and_svo_budget() -> None:
@@ -384,3 +392,176 @@ def test_submit_ibm_dry_run_frozen_v2_reports_by_partition(
     assert res["n"] == 40
     assert set(res["metadata"]["metricas_por_particao"].keys()) == {"train", "val", "test"}
     assert len(list((run_dir / "transpiled").glob("*.qpy"))) == 40
+
+
+def test_committed_frozen_v3_bundle_integrity_families_and_partitions() -> None:
+    manifest, pairs = load_frozen_bundle(FROZEN_V3_DIR)
+
+    assert len(pairs) == 100
+    assert manifest["seed"] == 0
+    assert manifest["shots"] == 4096
+    assert manifest["max_qubits"] == 9
+    assert set(manifest["allowed_families"]) == set(HARDWARE_V3_ALLOWED_FAMILIES)
+    assert manifest["partition_counts"] == {"test": 40, "train": 40, "val": 20}
+    assert manifest["family_counts"] == {
+        "adjetivo": 20,
+        "adjetivo+negacao": 20,
+        "locativo": 20,
+        "locativo+negacao": 20,
+        "negacao": 20,
+    }
+    assert manifest["v2_symbol_match_max_abs_diff"] < 1e-9
+
+    pair_counts: dict[str, int] = {}
+    for entry, qc in pairs:
+        assert entry["familia"] in HARDWARE_V3_ALLOWED_FAMILIES
+        assert entry["particao"] in {"train", "val", "test"}
+        assert entry["n_qubits"] <= 9
+        assert qc.num_qubits <= 9
+        pair_counts[entry["par_id"]] = pair_counts.get(entry["par_id"], 0) + 1
+    assert all(cnt == 2 for cnt in pair_counts.values())
+
+    committed, commit_sha = is_manifest_committed(FROZEN_V3_DIR, repo_root=REPO_ROOT)
+    assert committed is True
+    assert commit_sha is not None and len(commit_sha) >= 7
+
+
+def test_committed_noisy_v3_run_artifacts_family_and_partition_cis() -> None:
+    assert NOISY_V3_RUN_DIR.is_dir()
+    result = read_result(NOISY_V3_RUN_DIR / "result.json")
+
+    assert result["origem"] == "ruidoso"
+    assert result["backend"].startswith("aer_noisy:")
+    assert result["shots"] == 4096
+    assert result["n"] == 100
+    assert result["git_dirty"] is False
+    assert result["metadata"]["frozen_manifest_committed"] is True
+    assert result["metadata"]["frozen_manifest_commit"]
+
+    by_fam = result["metadata"]["detalhes_por_familia"]
+    assert set(by_fam.keys()) == set(HARDWARE_V3_ALLOWED_FAMILIES)
+    for fdata in by_fam.values():
+        assert fdata["n"] == 20
+        assert fdata["n_pairs"] == 10
+        assert fdata["n_qubits"] in {4, 5, 7, 8, 9}
+        assert "balanced_accuracy" in fdata["ic"]
+        assert "pair_accuracy" in fdata["ic"]
+        assert "inconclusive_count" in fdata
+
+    by_part = result["metadata"]["metricas_por_particao"]
+    assert set(by_part.keys()) == {"train", "val", "test"}
+    assert by_part["train"]["n"] == 40
+    assert by_part["val"]["n"] == 20
+    assert by_part["test"]["n"] == 40
+
+    run_meta = json.loads((NOISY_V3_RUN_DIR / "run_metadata.json").read_text(encoding="utf-8"))
+    assert len(run_meta["transpiled_circuits"]) == 100
+
+
+def test_v3_over_budget_sabotage_rejected_by_freeze_and_verify(tmp_path: Path) -> None:
+    items = load_dataset(REPO_ROOT / "data" / "dataset.jsonl")
+    lexicon = load_lexicon(REPO_ROOT / "data" / "lexicon.yaml")
+    adj = [it for it in items if it.familia == "adjetivo"][:4]
+
+    with pytest.raises(HardwareFreezeError, match="max_qubits"):
+        freeze_circuits(
+            adj,
+            trained=None,  # type: ignore[arg-type]
+            lexicon=lexicon,
+            out_dir=tmp_path / "over_9q",
+            allowed_families=HARDWARE_V3_ALLOWED_FAMILIES,
+            max_qubits=10,
+            allow_extended=True,
+        )
+
+    tampered = tmp_path / "tampered_v3"
+    shutil.copytree(FROZEN_V3_DIR, tampered)
+    mp = tampered / "manifest.json"
+    data = json.loads(mp.read_text(encoding="utf-8"))
+    data["max_qubits"] = 10
+    mp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+    with pytest.raises(ManifestIntegrityError, match="max_qubits"):
+        verify_frozen_bundle(tampered)
+
+
+def test_submit_ibm_dry_run_frozen_v3_reports_family_and_partition(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.delenv(IBM_TOKEN_ENV_VAR, raising=False)
+
+    rc = submit_ibm.main(
+        [
+            "--frozen-dir",
+            str(FROZEN_V3_DIR),
+            "--runs-dir",
+            str(tmp_path / "runs"),
+            "--dry-run",
+            "--shots",
+            "64",
+            "--run-id",
+            "test-dryrun-v3",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert rc == 0
+    assert "[fam=adjetivo | q=4 | n=20]" in captured.out
+    assert "[fam=locativo+negacao | q=9 | n=20]" in captured.out
+    assert "[test | n=40 | pairs=20]" in captured.out
+
+    res = read_result(tmp_path / "runs" / "test-dryrun-v3" / "result.json")
+    assert res["origem"] == "ruidoso"
+    assert res["n"] == 100
+    assert set(res["metadata"]["detalhes_por_familia"].keys()) == set(HARDWARE_V3_ALLOWED_FAMILIES)
+
+
+def test_hardware_qubits_figure_and_multi_backend_comparison_report(tmp_path: Path) -> None:
+    # Verify committed figure and report exist and are valid UTF-8 LF SVG/Markdown.
+    assert FIG_HARDWARE_QUBITS.is_file()
+    raw_svg = FIG_HARDWARE_QUBITS.read_bytes()
+    assert b"\r\n" not in raw_svg
+    root = ET.fromstring(raw_svg.decode("utf-8"))
+    assert root.tag.endswith("svg")
+    assert REPORT_HARDWARE_V3.is_file()
+
+    # Verify multi-backend comparison with two distinct hw-v3-<backend> runs.
+    runs_dir = tmp_path / "runs"
+    shutil.copytree(HARDWARE_V2_RUN_DIR, runs_dir / "hw-v2")
+    shutil.copytree(NOISY_V2_RUN_DIR, runs_dir / "2026-12-15-noisy-v2")
+    shutil.copytree(NOISY_V3_RUN_DIR, runs_dir / "2026-12-15-noisy-v3")
+
+    base_v3 = read_result(NOISY_V3_RUN_DIR / "result.json")
+    for backend_name in ("ibm_fez", "ibm_kingston"):
+        rdir = runs_dir / f"hw-v3-{backend_name}"
+        rdir.mkdir(parents=True, exist_ok=True)
+        payload = copy.deepcopy(base_v3)
+        payload["origem"] = "hardware"
+        payload["backend"] = backend_name
+        payload["modelo"] = "quantum_hardware"
+        payload["job_id"] = f"synthetic-{backend_name}-job"
+        payload["metadata"]["run_id"] = f"hw-v3-{backend_name}"
+        (rdir / "result.json").write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    fig_out = tmp_path / "fig_hardware_qubits.svg"
+    rep_out = tmp_path / "hardware_v3_report.md"
+    rep = generate_hardware_qubits_report(
+        runs_dir=runs_dir,
+        figure_path=fig_out,
+        report_path=rep_out,
+    )
+    assert "IBM ibm_fez (hardware)" in rep.series_names
+    assert "IBM ibm_kingston (hardware)" in rep.series_names
+    assert "hw-v3-ibm_fez" in rep.run_ids
+    assert "hw-v3-ibm_kingston" in rep.run_ids
+    assert "Comparação direta entre backends IBM no pacote v3" in rep.markdown
+    assert "`ibm_fez`" in rep.markdown
+    assert "`ibm_kingston`" in rep.markdown
+    svg_text = fig_out.read_text(encoding="utf-8")
+    assert "ibm_fez" in svg_text
+    assert "ibm_kingston" in svg_text
