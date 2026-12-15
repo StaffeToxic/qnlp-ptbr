@@ -26,6 +26,8 @@ As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram 
 
 Os diretórios das [rodadas v1](../hardware/runs/2026-12-15-hardware) e [v2](../hardware/runs/hw-v2) guardam os metadados, os circuitos adaptados a cada processador e as contagens brutas por frase.
 
+Para gerar as figuras offline, use `uv run qnlp report --hardware-job-figures`. Em cada rodada, `ibm_job_metadata.json` registra `fonte` (`api` ou `painel_web`), `job_id`, `backend`, `status`, `created`, `in_progress`, `completed`, `pending_seconds`, `qpu_seconds`, `usage_ru`, `total_seconds`, `n_items`, `shots` e `lido_em`. A API acrescenta métricas, topologia, qubits usados e calibração histórica quando disponível.
+
 ## Reprodução local
 
 Depois da instalação descrita no [README](../README.md#como-reproduzir), estes comandos executam as configurações de simulação disponíveis nesta revisão:
