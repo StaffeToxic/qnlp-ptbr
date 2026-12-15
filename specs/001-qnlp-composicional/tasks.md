@@ -115,6 +115,14 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
   conflictKeys=[docs]; risco=alto. SC-001..SC-008 em árvore limpa com saída real; `UNVERIFIED` listados;
   autoria e ausência de segredos (token) no histórico.
 
+## Pós-entrega
+
+- [ ] Q013 Correções achadas após a Q012. blockedBy=[]; conflictKeys=[report]; risco=baixo.
+  (1) `docs/figures/fig3_resultados.svg` inclui os 6 resultados de `results/sensitivity/`, que a tabela do
+  README exclui (`report/readme.py`); a figura deve usar o mesmo filtro, com teste que falha se um resultado
+  `experiment == "sensitivity"` entrar na figura. (2) `qnlp_ptbr.hardware.report` grava o caminho da imagem
+  relativo à raiz ao gerar Markdown dentro de `docs/`; gerar relativo ao arquivo de destino, com teste.
+
 ## DAG
 
 | ID | blockedBy | conflictKeys | risco |
