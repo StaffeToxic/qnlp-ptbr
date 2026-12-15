@@ -1,0 +1,144 @@
+{
+  "backend": "qiskit-aer-shots",
+  "data": "2026-12-15T09:55:22Z",
+  "experiment": "lexical_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5208333333333334,
+      "lower": 0.375,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 7,
+      "upper": 0.6666666666666667
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.2916666666666667,
+      "lower": 0.125,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 7,
+      "upper": 0.4583333333333333
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "inconclusive_count": 4,
+    "max_qubits": 10,
+    "n_layers": 1,
+    "n_params": 109,
+    "oov_item_rate": 1.0,
+    "oov_strategy": "untrained_initial_weights",
+    "oov_token_rate": 0.48148148148148145,
+    "oov_vocab": [
+      "engenheira",
+      "engenheiro",
+      "laboratório",
+      "preciso",
+      "relatório",
+      "robô",
+      "rápida",
+      "técnica"
+    ],
+    "split_metadata": {
+      "held_out_words": [
+        "engenheira",
+        "engenheiro",
+        "robô"
+      ],
+      "oov_item_rate": 1.0,
+      "oov_token_rate": 0.48148148148148145,
+      "oov_vocab": [
+        "engenheira",
+        "engenheiro",
+        "laboratório",
+        "preciso",
+        "relatório",
+        "robô",
+        "rápida",
+        "técnica"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo": 0.0665283203125,
+      "adjetivo+negacao": 0.00439453125,
+      "locativo": 0.07666015625,
+      "locativo+negacao": 0.002197265625,
+      "negacao": 0.0057373046875,
+      "svo": 0.201416015625
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5208333333333334,
+    "f1_macro": 0.5189542483660131,
+    "log_loss": 3.5610615446149425,
+    "pair_accuracy": 0.2916666666666667
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 0.9025068069477435,
+      "n": 8,
+      "pair_accuracy": 0.25
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 0.5298657238791514,
+      "n": 8,
+      "pair_accuracy": 0.5
+    },
+    "locativo": {
+      "balanced_accuracy": 0.375,
+      "f1_macro": 0.36507936507936506,
+      "log_loss": 1.2933876110474085,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.25,
+      "f1_macro": 0.2,
+      "log_loss": 13.349497776242547,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "negacao": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.7333333333333334,
+      "log_loss": 4.495176911360023,
+      "n": 8,
+      "pair_accuracy": 0.5
+    },
+    "svo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 0.7959344382127781,
+      "n": 8,
+      "pair_accuracy": 0.5
+    }
+  },
+  "modelo": "quantum_shots",
+  "n": 48,
+  "origem": "shots",
+  "schema_version": 1,
+  "semente": 7,
+  "shots": 1024,
+  "split": "lexical_holdout",
+  "taxa_pos_selecao": 0.059488932291666664,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

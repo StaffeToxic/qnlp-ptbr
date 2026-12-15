@@ -1,0 +1,165 @@
+{
+  "backend": "lambeq-pytorch-exact-scrambled_structure",
+  "data": "2026-12-15T09:57:36Z",
+  "experiment": "ablations",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.6041666666666667,
+      "lower": 0.5,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 8,
+      "upper": 0.7083333333333333
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.25,
+      "lower": 0.08333333333333333,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 8,
+      "upper": 0.4166666666666667
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "ablation": "scrambled_structure",
+    "max_qubits": 10,
+    "n_params": 109,
+    "oov_item_rate": 1.0,
+    "oov_strategy": "untrained_initial_weights",
+    "oov_token_rate": 0.48148148148148145,
+    "oov_vocab": [
+      "engenheira",
+      "engenheiro",
+      "laboratório",
+      "preciso",
+      "relatório",
+      "robô",
+      "rápida",
+      "técnica"
+    ],
+    "paired_diff_vs_quantum_exact": {
+      "balanced_accuracy_diff": {
+        "confidence": 0.95,
+        "estimate": -0.08333333333333348,
+        "lower": -0.27083333333333326,
+        "n_blocks": 24,
+        "n_resamples": 5000,
+        "seed": 8,
+        "upper": 0.08333333333333337
+      },
+      "model_a": "quantum_exact",
+      "model_b": "ablation_scrambled_structure",
+      "pair_accuracy_diff": {
+        "confidence": 0.95,
+        "estimate": -0.04166666666666666,
+        "lower": -0.2916666666666667,
+        "n_blocks": 24,
+        "n_resamples": 5000,
+        "seed": 8,
+        "upper": 0.20833333333333337
+      }
+    },
+    "split_metadata": {
+      "held_out_words": [
+        "engenheira",
+        "engenheiro",
+        "robô"
+      ],
+      "oov_item_rate": 1.0,
+      "oov_token_rate": 0.48148148148148145,
+      "oov_vocab": [
+        "engenheira",
+        "engenheiro",
+        "laboratório",
+        "preciso",
+        "relatório",
+        "robô",
+        "rápida",
+        "técnica"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo": 0.1412833739746379,
+      "adjetivo+negacao": 0.036160892433451566,
+      "locativo": 0.06181419118473859,
+      "locativo+negacao": 0.014499480389079684,
+      "negacao": 0.06730648596492234,
+      "svo": 0.3496115510452419
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.6041666666666667,
+    "f1_macro": 0.6039947894051237,
+    "log_loss": 0.925952805551319,
+    "pair_accuracy": 0.25
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.7333333333333334,
+      "log_loss": 0.45586724615557817,
+      "n": 8,
+      "pair_accuracy": 0.5
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.5636363636363637,
+      "log_loss": 1.100084908342495,
+      "n": 8,
+      "pair_accuracy": 0.25
+    },
+    "locativo": {
+      "balanced_accuracy": 0.375,
+      "f1_macro": 0.36507936507936506,
+      "log_loss": 1.3592816814949225,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.7333333333333334,
+      "log_loss": 0.5711353944778503,
+      "n": 8,
+      "pair_accuracy": 0.5
+    },
+    "negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 0.900323479098238,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "svo": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 1.1690241237388295,
+      "n": 8,
+      "pair_accuracy": 0.25
+    }
+  },
+  "modelo": "ablation_scrambled_structure",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 8,
+  "shots": null,
+  "split": "lexical_holdout",
+  "taxa_pos_selecao": 0.11177932916534532,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

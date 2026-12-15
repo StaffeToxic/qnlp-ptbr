@@ -1,0 +1,86 @@
+{
+  "backend": "qiskit-aer-shots",
+  "data": "2026-12-15T09:30:17Z",
+  "experiment": "family_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.6125,
+      "lower": 0.525,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 0,
+      "upper": 0.7
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.3,
+      "lower": 0.175,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 0,
+      "upper": 0.45
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "inconclusive_count": 5,
+    "max_qubits": 10,
+    "n_layers": 1,
+    "n_params": 109,
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo+negacao": 0.0111572265625,
+      "locativo+negacao": 0.004638671875
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.6125,
+    "f1_macro": 0.6095103133364824,
+    "log_loss": 5.188642845108265,
+    "pair_accuracy": 0.3
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.55,
+      "f1_macro": 0.5396419437340154,
+      "log_loss": 4.033832475933117,
+      "n": 40,
+      "pair_accuracy": 0.25
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.675,
+      "f1_macro": 0.6747967479674797,
+      "log_loss": 6.343453214283412,
+      "n": 40,
+      "pair_accuracy": 0.35
+    }
+  },
+  "modelo": "quantum_shots",
+  "n": 80,
+  "origem": "shots",
+  "schema_version": 1,
+  "semente": 0,
+  "shots": 1024,
+  "split": "family_holdout",
+  "taxa_pos_selecao": 0.00789794921875,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

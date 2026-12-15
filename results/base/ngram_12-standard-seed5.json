@@ -1,0 +1,104 @@
+{
+  "backend": "sklearn-tfidf-ngram12-logreg",
+  "data": "2026-12-15T09:22:55Z",
+  "experiment": "base",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5416666666666666,
+      "lower": 0.35416666666666663,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 5,
+      "upper": 0.7291666666666667
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5,
+      "lower": 0.2916666666666667,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 5,
+      "upper": 0.7083333333333334
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 222,
+    "split_metadata": {
+      "seed": 42,
+      "train_ratio": 0.6,
+      "val_ratio": 0.2
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5416666666666666,
+    "f1_macro": 0.5416666666666666,
+    "log_loss": 0.6887114566972024,
+    "pair_accuracy": 0.5
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.125,
+      "f1_macro": 0.1111111111111111,
+      "log_loss": 0.7715924030938142,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.0,
+      "f1_macro": 0.0,
+      "log_loss": 0.7946175404927518,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 0.6749303169727999,
+      "n": 8,
+      "pair_accuracy": 0.5
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.75,
+      "log_loss": 0.643715818033376,
+      "n": 8,
+      "pair_accuracy": 0.75
+    },
+    "negacao": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.75,
+      "log_loss": 0.6246059142994403,
+      "n": 8,
+      "pair_accuracy": 0.75
+    },
+    "svo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.6228067472910314,
+      "n": 8,
+      "pair_accuracy": 1.0
+    }
+  },
+  "modelo": "ngram_12",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 5,
+  "shots": null,
+  "split": "standard",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

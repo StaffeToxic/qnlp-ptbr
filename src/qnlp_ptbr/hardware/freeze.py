@@ -10,8 +10,8 @@ Implements plan.md Decision 5, research.md D3a & D8, and FR-009:
 
 from __future__ import annotations
 
-from collections import defaultdict
-from collections.abc import Sequence
+from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -33,6 +33,7 @@ HARDWARE_ALLOWED_FAMILIES = frozenset({"svo"})
 HARDWARE_MAX_QUBITS = 3
 HARDWARE_MIN_CIRCUITS = 4
 HARDWARE_MAX_CIRCUITS = 8
+VALID_PARTITIONS = frozenset({"train", "val", "test"})
 
 
 class HardwareFreezeError(ValueError):
@@ -112,8 +113,9 @@ def freeze_circuits(
     min_circuits: int = HARDWARE_MIN_CIRCUITS,
     max_circuits: int = HARDWARE_MAX_CIRCUITS,
     frozen_at: str | None = None,
+    partition_by_item_id: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Compile, bind, serialize (QPY), and manifest 4-8 SVO circuits (<= 3 qubits)."""
+    """Compile, bind, serialize (QPY), and manifest SVO circuits (<= 3 qubits)."""
     if type(shots) is not int or shots <= 0:
         raise HardwareFreezeError(f"shots must be a positive integer, got {shots!r}")
     if type(max_qubits) is not int or max_qubits < 1 or max_qubits > HARDWARE_MAX_QUBITS:
@@ -143,6 +145,15 @@ def freeze_circuits(
         if item.id in seen_ids:
             raise HardwareFreezeError(f"Duplicate item id '{item.id}' in hardware freeze set.")
         seen_ids.add(item.id)
+
+    if partition_by_item_id is not None:
+        for item in items:
+            part = partition_by_item_id.get(item.id)
+            if part not in VALID_PARTITIONS:
+                raise HardwareFreezeError(
+                    f"Item '{item.id}' has invalid or missing partition {part!r} "
+                    f"(allowed: {sorted(VALID_PARTITIONS)})."
+                )
 
     from pytket.extensions.qiskit import tk_to_qiskit
     from qnlp_ptbr.circuits import CircuitConfig, CircuitExclusion, sentence_to_circuit
@@ -211,27 +222,28 @@ def freeze_circuits(
             item_params[str(sym)] = val
             used_parameters[str(sym)] = val
 
-        circuit_entries.append(
-            {
-                "item_id": item.id,
-                "par_id": item.par_id,
-                "frase": item.frase,
-                "familia": item.familia,
-                "tipo_contraste": item.tipo_contraste,
-                "rotulo": int(item.rotulo),
-                "regra_id": item.regra_id,
-                "qpy_path": qpy_rel,
-                "qpy_sha256": digest,
-                "n_qubits": int(qc.num_qubits),
-                "n_clbits": int(qc.num_clbits),
-                "n_gates": int(outcome.metrics.n_gates),
-                "depth": int(qc.depth()),
-                "post_selection": {str(k): int(v) for k, v in post_sel.items()},
-                "open_bits": open_bits,
-                "symbols": list(outcome.symbols),
-                "bound_parameters": item_params,
-            }
-        )
+        entry_dict: dict[str, Any] = {
+            "item_id": item.id,
+            "par_id": item.par_id,
+            "frase": item.frase,
+            "familia": item.familia,
+            "tipo_contraste": item.tipo_contraste,
+            "rotulo": int(item.rotulo),
+            "regra_id": item.regra_id,
+            "qpy_path": qpy_rel,
+            "qpy_sha256": digest,
+            "n_qubits": int(qc.num_qubits),
+            "n_clbits": int(qc.num_clbits),
+            "n_gates": int(outcome.metrics.n_gates),
+            "depth": int(qc.depth()),
+            "post_selection": {str(k): int(v) for k, v in post_sel.items()},
+            "open_bits": open_bits,
+            "symbols": list(outcome.symbols),
+            "bound_parameters": item_params,
+        }
+        if partition_by_item_id is not None:
+            entry_dict["particao"] = str(partition_by_item_id[item.id])
+        circuit_entries.append(entry_dict)
 
     timestamp = frozen_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     manifest: dict[str, Any] = {
@@ -267,6 +279,10 @@ def freeze_circuits(
             "(plan.md Decision 5; research.md D3a & D8). Only SVO circuits (<= 3 qubits)."
         ),
     }
+    if partition_by_item_id is not None:
+        manifest["partition_counts"] = dict(
+            sorted(Counter(str(partition_by_item_id[it.id]) for it in items).items())
+        )
 
     manifest_path = out_path / "manifest.json"
     payload = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
@@ -282,7 +298,7 @@ def verify_frozen_bundle(
     frozen_dir: str | Path,
     *,
     min_circuits: int = HARDWARE_MIN_CIRCUITS,
-    max_circuits: int = HARDWARE_MAX_CIRCUITS,
+    max_circuits: int | None = None,
 ) -> dict[str, Any]:
     """Validate manifest schema, SVO/qubit constraints, and QPY SHA-256 checksums."""
     base = Path(frozen_dir)
@@ -330,16 +346,32 @@ def verify_frozen_bundle(
         )
 
     circuits = manifest["circuits"]
-    if not isinstance(circuits, list) or not (min_circuits <= len(circuits) <= max_circuits):
+    if not isinstance(circuits, list) or len(circuits) < min_circuits:
         raise ManifestIntegrityError(
-            f"manifest.circuits must contain {min_circuits}..{max_circuits} entries, "
+            f"manifest.circuits must contain at least {min_circuits} entries, "
             f"got {len(circuits) if isinstance(circuits, list) else type(circuits).__name__}"
         )
+    if max_circuits is not None and len(circuits) > max_circuits:
+        raise ManifestIntegrityError(
+            f"manifest.circuits must contain {min_circuits}..{max_circuits} entries, "
+            f"got {len(circuits)}"
+        )
+
+    has_partitions = "partition_counts" in manifest or any(
+        isinstance(entry, dict) and "particao" in entry for entry in circuits
+    )
 
     for entry in circuits:
         if not isinstance(entry, dict):
             raise ManifestIntegrityError("Each circuit entry must be a JSON object.")
         item_id = entry.get("item_id", "<unknown>")
+        if has_partitions:
+            particao = entry.get("particao")
+            if particao not in VALID_PARTITIONS:
+                raise ManifestIntegrityError(
+                    f"Circuit '{item_id}' has invalid or missing particao {particao!r} "
+                    f"(allowed: {sorted(VALID_PARTITIONS)})."
+                )
         familia = entry.get("familia")
         if familia not in HARDWARE_ALLOWED_FAMILIES:
             raise ManifestIntegrityError(
@@ -392,7 +424,7 @@ def load_frozen_bundle(
     frozen_dir: str | Path,
     *,
     min_circuits: int = HARDWARE_MIN_CIRCUITS,
-    max_circuits: int = HARDWARE_MAX_CIRCUITS,
+    max_circuits: int | None = None,
 ) -> tuple[dict[str, Any], list[tuple[dict[str, Any], QuantumCircuit]]]:
     """Verify and load a frozen hardware bundle into (manifest, [(entry, circuit), ...])."""
     base = Path(frozen_dir)

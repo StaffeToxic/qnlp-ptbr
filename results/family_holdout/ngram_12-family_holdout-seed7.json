@@ -1,0 +1,79 @@
+{
+  "backend": "sklearn-tfidf-ngram12-logreg",
+  "data": "2026-12-15T09:40:24Z",
+  "experiment": "family_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.2,
+      "lower": 0.1,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 7,
+      "upper": 0.3125
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.125,
+      "lower": 0.025,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 7,
+      "upper": 0.225
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 208,
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.2,
+    "f1_macro": 0.19799498746867167,
+    "log_loss": 0.7571549570370575,
+    "pair_accuracy": 0.125
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.05,
+      "f1_macro": 0.05,
+      "log_loss": 0.7974221534966627,
+      "n": 40,
+      "pair_accuracy": 0.05
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.35,
+      "f1_macro": 0.3434343434343434,
+      "log_loss": 0.7168877605774522,
+      "n": 40,
+      "pair_accuracy": 0.2
+    }
+  },
+  "modelo": "ngram_12",
+  "n": 80,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 7,
+  "shots": null,
+  "split": "family_holdout",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

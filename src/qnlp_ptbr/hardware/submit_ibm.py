@@ -267,6 +267,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"job_id={res['job_id']}] bacc={res['metricas_globais']['balanced_accuracy']:.3f} "
         f"ps={res['taxa_pos_selecao']:.3f} -> {summary['run_dir']}"
     )
+    by_part = res.get("metadata", {}).get("metricas_por_particao")
+    if isinstance(by_part, dict):
+        for part_name, pdata in by_part.items():
+            ci_b = pdata["ic"]["balanced_accuracy"]
+            ci_p = pdata["ic"]["pair_accuracy"]
+            print(
+                f"  [{part_name} | n={pdata['n']} | pairs={pdata['n_pairs']}] "
+                f"bacc={pdata['balanced_accuracy']:.3f} "
+                f"[{ci_b['lower']:.3f}, {ci_b['upper']:.3f}] "
+                f"pair={pdata['pair_accuracy']:.3f} "
+                f"[{ci_p['lower']:.3f}, {ci_p['upper']:.3f}] "
+                f"ps={pdata['taxa_pos_selecao']:.3f}"
+            )
     return 0
 
 

@@ -1,0 +1,104 @@
+{
+  "backend": "pytorch-bigru-cpu",
+  "data": "2026-12-15T09:17:37Z",
+  "experiment": "base",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.9791666666666667,
+      "lower": 0.9375,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 2,
+      "upper": 1.0
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.9583333333333334,
+      "lower": 0.875,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 2,
+      "upper": 1.0
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 594,
+    "split_metadata": {
+      "seed": 42,
+      "train_ratio": 0.6,
+      "val_ratio": 0.2
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.9791666666666667,
+    "f1_macro": 0.9791576204950065,
+    "log_loss": 0.027683121567595104,
+    "pair_accuracy": 0.9583333333333334
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.004600978454694059,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.0019411724784391155,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "locativo": {
+      "balanced_accuracy": 0.875,
+      "f1_macro": 0.873015873015873,
+      "log_loss": 0.14718707077247087,
+      "n": 8,
+      "pair_accuracy": 0.75
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.0031157445674217313,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "negacao": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.0019446000103572453,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "svo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.007309163122187594,
+      "n": 8,
+      "pair_accuracy": 1.0
+    }
+  },
+  "modelo": "bigru",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 2,
+  "shots": null,
+  "split": "standard",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
