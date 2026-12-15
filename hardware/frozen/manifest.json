@@ -1,0 +1,411 @@
+{
+  "allowed_families": [
+    "svo"
+  ],
+  "circuit_config": {
+    "max_qubits": 3,
+    "n_layers": 1,
+    "n_qubits_n": 1,
+    "n_qubits_s": 1,
+    "n_single_qubit_params": 3
+  },
+  "circuits": [
+    {
+      "bound_parameters": {
+        "aluna__n_0": 0.18453863263130188,
+        "aluna__n_1": 1.1712504625320435,
+        "aluna__n_2": 0.17885293066501617,
+        "ensina__n.r@s@n.l_0": -0.083668053150177,
+        "ensina__n.r@s@n.l_1": 0.6270263195037842,
+        "professora__n_0": 0.1789381355047226,
+        "professora__n_1": 0.6298496127128601,
+        "professora__n_2": -0.2245151698589325
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "professora ensina aluna",
+      "item_id": "item-0073",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F07-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0073.qpy",
+      "qpy_sha256": "d6e50c14438d95101e6407cafdf118c27dbea24b092de80eccf1bc74b593a210",
+      "regra_id": "R_SVO_POS",
+      "rotulo": 1,
+      "symbols": [
+        "aluna__n_0",
+        "aluna__n_1",
+        "aluna__n_2",
+        "ensina__n.r@s@n.l_0",
+        "ensina__n.r@s@n.l_1",
+        "professora__n_0",
+        "professora__n_1",
+        "professora__n_2"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "aluna__n_0": 0.18453863263130188,
+        "aluna__n_1": 1.1712504625320435,
+        "aluna__n_2": 0.17885293066501617,
+        "ensina__n.r@s@n.l_0": -0.083668053150177,
+        "ensina__n.r@s@n.l_1": 0.6270263195037842,
+        "professora__n_0": 0.1789381355047226,
+        "professora__n_1": 0.6298496127128601,
+        "professora__n_2": -0.2245151698589325
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "aluna ensina professora",
+      "item_id": "item-0074",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F07-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0074.qpy",
+      "qpy_sha256": "fa91eea06901651cae0a692f331dc371117ecc1dd1329b0164d1a45fa32e38f3",
+      "regra_id": "R_SVO_INV",
+      "rotulo": 0,
+      "symbols": [
+        "aluna__n_0",
+        "aluna__n_1",
+        "aluna__n_2",
+        "ensina__n.r@s@n.l_0",
+        "ensina__n.r@s@n.l_1",
+        "professora__n_0",
+        "professora__n_1",
+        "professora__n_2"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "conserta__n.r@s@n.l_0": 0.1883869469165802,
+        "conserta__n.r@s@n.l_1": -0.3144412338733673,
+        "sensor__n_0": 0.249581441283226,
+        "sensor__n_1": 0.21490100026130676,
+        "sensor__n_2": 0.4947287440299988,
+        "técnico__n_0": 0.11720230430364609,
+        "técnico__n_1": -0.24026551842689514,
+        "técnico__n_2": -1.6452630758285522
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "técnico conserta sensor",
+      "item_id": "item-0121",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F11-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0121.qpy",
+      "qpy_sha256": "00c08ef7802c1620b1ed46f6619a72da32587f02bab04976d066d094e62b9117",
+      "regra_id": "R_SVO_POS",
+      "rotulo": 1,
+      "symbols": [
+        "conserta__n.r@s@n.l_0",
+        "conserta__n.r@s@n.l_1",
+        "sensor__n_0",
+        "sensor__n_1",
+        "sensor__n_2",
+        "técnico__n_0",
+        "técnico__n_1",
+        "técnico__n_2"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "conserta__n.r@s@n.l_0": 0.1883869469165802,
+        "conserta__n.r@s@n.l_1": -0.3144412338733673,
+        "sensor__n_0": 0.249581441283226,
+        "sensor__n_1": 0.21490100026130676,
+        "sensor__n_2": 0.4947287440299988,
+        "técnico__n_0": 0.11720230430364609,
+        "técnico__n_1": -0.24026551842689514,
+        "técnico__n_2": -1.6452630758285522
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "sensor conserta técnico",
+      "item_id": "item-0122",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F11-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0122.qpy",
+      "qpy_sha256": "08100ffa4dfd497dbd92653f2f6fa7ccd637f32d4b0b942a5e41083b0c19f0c7",
+      "regra_id": "R_SVO_INV",
+      "rotulo": 0,
+      "symbols": [
+        "conserta__n.r@s@n.l_0",
+        "conserta__n.r@s@n.l_1",
+        "sensor__n_0",
+        "sensor__n_1",
+        "sensor__n_2",
+        "técnico__n_0",
+        "técnico__n_1",
+        "técnico__n_2"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "Ana__n_0": -0.12767504155635834,
+        "Ana__n_1": 1.1938837766647339,
+        "Ana__n_2": -0.38517966866493225,
+        "Bia__n_0": -0.4664173424243927,
+        "Bia__n_1": 2.14871883392334,
+        "Bia__n_2": -0.30979907512664795,
+        "orienta__n.r@s@n.l_0": 0.3507268726825714,
+        "orienta__n.r@s@n.l_1": -0.005405966658145189
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "Ana orienta Bia",
+      "item_id": "item-0217",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F19-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0217.qpy",
+      "qpy_sha256": "fc78aa4fe88857e1462238ef752ab73631a919b8ce7c763c9702985c2d9c1aed",
+      "regra_id": "R_SVO_POS",
+      "rotulo": 1,
+      "symbols": [
+        "Ana__n_0",
+        "Ana__n_1",
+        "Ana__n_2",
+        "Bia__n_0",
+        "Bia__n_1",
+        "Bia__n_2",
+        "orienta__n.r@s@n.l_0",
+        "orienta__n.r@s@n.l_1"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "Ana__n_0": -0.12767504155635834,
+        "Ana__n_1": 1.1938837766647339,
+        "Ana__n_2": -0.38517966866493225,
+        "Bia__n_0": -0.4664173424243927,
+        "Bia__n_1": 2.14871883392334,
+        "Bia__n_2": -0.30979907512664795,
+        "orienta__n.r@s@n.l_0": 0.3507268726825714,
+        "orienta__n.r@s@n.l_1": -0.005405966658145189
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "Bia orienta Ana",
+      "item_id": "item-0218",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F19-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0218.qpy",
+      "qpy_sha256": "6bd833f19e2297d2598f63ebcb7776660e3de33db1b6649a3f1731328469dd65",
+      "regra_id": "R_SVO_INV",
+      "rotulo": 0,
+      "symbols": [
+        "Ana__n_0",
+        "Ana__n_1",
+        "Ana__n_2",
+        "Bia__n_0",
+        "Bia__n_1",
+        "Bia__n_2",
+        "orienta__n.r@s@n.l_0",
+        "orienta__n.r@s@n.l_1"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "Carlos__n_0": 0.2711326479911804,
+        "Carlos__n_1": -1.389555811882019,
+        "Carlos__n_2": 3.8793482780456543,
+        "Daniel__n_0": -0.9582856297492981,
+        "Daniel__n_1": 1.6074738502502441,
+        "Daniel__n_2": 0.12569469213485718,
+        "acompanha__n.r@s@n.l_0": 1.9409157037734985,
+        "acompanha__n.r@s@n.l_1": 0.6080056428909302
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "Carlos acompanha Daniel",
+      "item_id": "item-0229",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F20-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0229.qpy",
+      "qpy_sha256": "b93b4d597edb044933da179a39e200c8b2423a950b9c1278f00e0abdcd644956",
+      "regra_id": "R_SVO_POS",
+      "rotulo": 1,
+      "symbols": [
+        "Carlos__n_0",
+        "Carlos__n_1",
+        "Carlos__n_2",
+        "Daniel__n_0",
+        "Daniel__n_1",
+        "Daniel__n_2",
+        "acompanha__n.r@s@n.l_0",
+        "acompanha__n.r@s@n.l_1"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    },
+    {
+      "bound_parameters": {
+        "Carlos__n_0": 0.2711326479911804,
+        "Carlos__n_1": -1.389555811882019,
+        "Carlos__n_2": 3.8793482780456543,
+        "Daniel__n_0": -0.9582856297492981,
+        "Daniel__n_1": 1.6074738502502441,
+        "Daniel__n_2": 0.12569469213485718,
+        "acompanha__n.r@s@n.l_0": 1.9409157037734985,
+        "acompanha__n.r@s@n.l_1": 0.6080056428909302
+      },
+      "depth": 9,
+      "familia": "svo",
+      "frase": "Daniel acompanha Carlos",
+      "item_id": "item-0230",
+      "n_clbits": 3,
+      "n_gates": 16,
+      "n_qubits": 3,
+      "open_bits": [
+        1
+      ],
+      "par_id": "F20-svo",
+      "post_selection": {
+        "0": 0,
+        "2": 0
+      },
+      "qpy_path": "circuits/item-0230.qpy",
+      "qpy_sha256": "9c27525f7540e80aee9c36dc9b79f9bbc0357bb7d35cadcbbcd33bd3688a1da2",
+      "regra_id": "R_SVO_INV",
+      "rotulo": 0,
+      "symbols": [
+        "Carlos__n_0",
+        "Carlos__n_1",
+        "Carlos__n_2",
+        "Daniel__n_0",
+        "Daniel__n_1",
+        "Daniel__n_2",
+        "acompanha__n.r@s@n.l_0",
+        "acompanha__n.r@s@n.l_1"
+      ],
+      "tipo_contraste": "inversao_papeis"
+    }
+  ],
+  "experiment": "hardware_svo",
+  "frozen_at": "2026-12-15T09:00:40Z",
+  "git_commit": "d41534925368a19c5ecce6249d71803c0784fbe7",
+  "git_dirty": false,
+  "max_qubits": 3,
+  "note": "Circuits frozen before any noisy or real hardware execution (plan.md Decision 5; research.md D3a & D8). Only SVO circuits (<= 3 qubits).",
+  "schema_version": 1,
+  "seed": 42,
+  "shots": 4096,
+  "split": "standard",
+  "trained_parameters": {
+    "Ana__n_0": -0.12767504155635834,
+    "Ana__n_1": 1.1938837766647339,
+    "Ana__n_2": -0.38517966866493225,
+    "Bia__n_0": -0.4664173424243927,
+    "Bia__n_1": 2.14871883392334,
+    "Bia__n_2": -0.30979907512664795,
+    "Carlos__n_0": 0.2711326479911804,
+    "Carlos__n_1": -1.389555811882019,
+    "Carlos__n_2": 3.8793482780456543,
+    "Daniel__n_0": -0.9582856297492981,
+    "Daniel__n_1": 1.6074738502502441,
+    "Daniel__n_2": 0.12569469213485718,
+    "acompanha__n.r@s@n.l_0": 1.9409157037734985,
+    "acompanha__n.r@s@n.l_1": 0.6080056428909302,
+    "aluna__n_0": 0.18453863263130188,
+    "aluna__n_1": 1.1712504625320435,
+    "aluna__n_2": 0.17885293066501617,
+    "conserta__n.r@s@n.l_0": 0.1883869469165802,
+    "conserta__n.r@s@n.l_1": -0.3144412338733673,
+    "ensina__n.r@s@n.l_0": -0.083668053150177,
+    "ensina__n.r@s@n.l_1": 0.6270263195037842,
+    "orienta__n.r@s@n.l_0": 0.3507268726825714,
+    "orienta__n.r@s@n.l_1": -0.005405966658145189,
+    "professora__n_0": 0.1789381355047226,
+    "professora__n_1": 0.6298496127128601,
+    "professora__n_2": -0.2245151698589325,
+    "sensor__n_0": 0.249581441283226,
+    "sensor__n_1": 0.21490100026130676,
+    "sensor__n_2": 0.4947287440299988,
+    "técnico__n_0": 0.11720230430364609,
+    "técnico__n_1": -0.24026551842689514,
+    "técnico__n_2": -1.6452630758285522
+  },
+  "training_config": {
+    "batch_size": 16,
+    "epochs": 40,
+    "lr": 0.1,
+    "n_params": 109,
+    "seed": 42
+  },
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

@@ -79,6 +79,18 @@ Busca própria: nenhum trabalho de QNLP composicional em português.
   os dois itens do par), F1 macro, log-loss. IC 95% por bootstrap em bloco por `par_id` (B = 5000);
   bootstrap pareado da diferença modelo × ablação; 10 sementes com média ± DP.
 
+## D7a — Orçamento de treino e escolha de hiperparâmetros (Q010, 2026-12-15)
+
+- **Achado**: com 20 épocas o modelo quântico ficou subtreinado (acurácia balanceada de teste ~0,54);
+  com 40 épocas, lr 0,1 e lote 16 foi a 1,00, 0,79 e 0,85 nas sementes 0–2. O DisCoCat tensorial ficou com
+  acurácia de treino 0,55–0,64 nas mesmas condições, ou seja, sem convergir.
+- **Decision**: cada modelo treinável (quântico, DisCoCat tensorial, BiGRU e as ablações) escolhe lr numa
+  grade comum {0,03; 0,1; 0,3} e épocas em {40; 80} pela acurácia balanceada **de validação** do split
+  padrão, semente 0; a escolha é gravada em `configs/selected_hparams.yaml` e usada em todos os splits e
+  sementes. Teste nunca entra na escolha. Acurácia e perda de treino ficam em todo resultado.
+- **Rationale**: Princípio I — mesmo procedimento de ajuste para todos; sem ele, a comparação favorece
+  quem recebeu o hiperparâmetro bom.
+
 ## D8 — Hardware
 
 - **Decision**: 4–8 circuitos das famílias mais rasas (SVO e SV, 2–3 qubits), escolhidos e gravados em
