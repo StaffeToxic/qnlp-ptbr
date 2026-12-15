@@ -1,31 +1,35 @@
 {
   "backend": "lambeq-tensor-dim2-cpu",
-  "data": "2026-12-15T09:37:49Z",
+  "data": "2026-12-15T11:47:56Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.9125000000000001,
-      "lower": 0.8500000000000001,
+      "estimate": 0.95,
+      "lower": 0.8875,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 5,
-      "upper": 0.9625
+      "upper": 1.0
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.825,
-      "lower": 0.7,
+      "estimate": 0.925,
+      "lower": 0.825,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 5,
-      "upper": 0.925
+      "upper": 1.0
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.3,
     "n_params": 190,
     "split_metadata": {
       "held_out_families": [
@@ -34,26 +38,28 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 1.0,
+    "train_loss": 2.7309684810461476e-05
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.9125000000000001,
-    "f1_macro": 0.9124863259884357,
-    "log_loss": 0.4696989259317344,
-    "pair_accuracy": 0.825
+    "balanced_accuracy": 0.95,
+    "f1_macro": 0.95,
+    "log_loss": 1.1137842627817396,
+    "pair_accuracy": 0.925
   },
   "metricas_por_familia": {
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.825,
-      "f1_macro": 0.8248905565978737,
-      "log_loss": 0.9393893409097676,
+      "balanced_accuracy": 0.9,
+      "f1_macro": 0.9,
+      "log_loss": 2.227568525563478,
       "n": 40,
-      "pair_accuracy": 0.65
+      "pair_accuracy": 0.85
     },
     "locativo+negacao": {
       "balanced_accuracy": 1.0,
       "f1_macro": 1.0,
-      "log_loss": 8.51095370139818e-06,
+      "log_loss": 9.992007221626415e-16,
       "n": 40,
       "pair_accuracy": 1.0
     }

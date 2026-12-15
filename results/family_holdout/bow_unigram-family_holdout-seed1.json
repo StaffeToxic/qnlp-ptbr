@@ -1,8 +1,8 @@
 {
   "backend": "sklearn-tfidf-unigram-logreg",
-  "data": "2026-12-15T09:32:22Z",
+  "data": "2026-12-15T11:34:25Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
@@ -26,6 +26,7 @@
   },
   "job_id": null,
   "metadata": {
+    "hparams_source": "configs/selected_hparams.yaml",
     "n_params": 46,
     "split_metadata": {
       "held_out_families": [
@@ -34,7 +35,9 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 0.5,
+    "train_loss": 0.6931471805599453
   },
   "metricas_globais": {
     "balanced_accuracy": 0.5,

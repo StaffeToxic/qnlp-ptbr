@@ -1,32 +1,36 @@
 {
   "backend": "qiskit-aer-shots",
-  "data": "2026-12-15T09:39:39Z",
+  "data": "2026-12-15T11:52:20Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.6875,
-      "lower": 0.5875,
+      "estimate": 0.6375,
+      "lower": 0.5125,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 7,
-      "upper": 0.775
+      "upper": 0.7625
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.45,
-      "lower": 0.3,
+      "estimate": 0.5,
+      "lower": 0.35,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 7,
-      "upper": 0.6
+      "upper": 0.65
     }
   },
   "job_id": null,
   "metadata": {
-    "inconclusive_count": 6,
+    "batch_size": 16,
+    "epochs": 80,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "inconclusive_count": 5,
+    "lr": 0.1,
     "max_qubits": 10,
     "n_layers": 1,
     "n_params": 109,
@@ -39,30 +43,32 @@
       "val_ratio": 0.25
     },
     "taxa_pos_selecao_por_familia": {
-      "adjetivo+negacao": 0.0131591796875,
-      "locativo+negacao": 0.0048828125
-    }
+      "adjetivo+negacao": 0.009619140625,
+      "locativo+negacao": 0.0047607421875
+    },
+    "train_balanced_accuracy": 1.0,
+    "train_loss": 0.0926014366735469
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.6875,
-    "f1_macro": 0.6862745098039216,
-    "log_loss": 3.8884834978074325,
-    "pair_accuracy": 0.45
+    "balanced_accuracy": 0.6375,
+    "f1_macro": 0.6360784313725489,
+    "log_loss": 4.695221182356483,
+    "pair_accuracy": 0.5
   },
   "metricas_por_familia": {
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.625,
-      "f1_macro": 0.5943204868154158,
-      "log_loss": 5.656208005936388,
+      "balanced_accuracy": 0.325,
+      "f1_macro": 0.3211816467630421,
+      "log_loss": 9.278058481713444,
       "n": 40,
-      "pair_accuracy": 0.35
+      "pair_accuracy": 0.1
     },
     "locativo+negacao": {
-      "balanced_accuracy": 0.75,
-      "f1_macro": 0.7442455242966752,
-      "log_loss": 2.1207589896784773,
+      "balanced_accuracy": 0.95,
+      "f1_macro": 0.949874686716792,
+      "log_loss": 0.11238388299952284,
       "n": 40,
-      "pair_accuracy": 0.55
+      "pair_accuracy": 0.9
     }
   },
   "modelo": "quantum_shots",
@@ -72,7 +78,7 @@
   "semente": 7,
   "shots": 1024,
   "split": "family_holdout",
-  "taxa_pos_selecao": 0.00902099609375,
+  "taxa_pos_selecao": 0.00718994140625,
   "versoes": {
     "lambeq": "0.5.0",
     "python": "3.12.13",

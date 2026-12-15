@@ -271,6 +271,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Path to lexicon YAML for concept figures (default: data/lexicon.yaml).",
     )
     report_sub.add_argument(
+        "--detailed-results",
+        default=None,
+        help="Path to detailed per-seed Markdown table (default: <readme_dir>/docs/resultados.md).",
+    )
+    report_sub.add_argument(
+        "--hardware-runs-dir",
+        default=None,
+        help="Directory containing hardware/runs/*/result.json (default: <readme_dir>/hardware/runs).",
+    )
+    report_sub.add_argument(
         "--allow-empty-results",
         action="store_true",
         help="Generate concept Figures 1-2 even when results_dir has no JSON files yet.",
@@ -312,6 +322,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 figures_dir=Path(args.figures_dir),
                 readme_path=Path(args.readme),
                 lexicon_path=Path(args.lexicon),
+                detailed_results_path=Path(args.detailed_results) if args.detailed_results else None,
+                hardware_runs_dir=Path(args.hardware_runs_dir) if args.hardware_runs_dir else None,
                 check=bool(args.check),
                 require_results=not bool(args.allow_empty_results),
             )

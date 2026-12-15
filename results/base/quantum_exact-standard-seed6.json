@@ -1,31 +1,35 @@
 {
   "backend": "lambeq-pytorch-exact",
-  "data": "2026-12-15T09:23:39Z",
+  "data": "2026-12-15T11:11:25Z",
   "experiment": "base",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.6666666666666667,
-      "lower": 0.5625,
+      "estimate": 1.0,
+      "lower": 1.0,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 6,
-      "upper": 0.7708333333333334
+      "upper": 1.0
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.375,
-      "lower": 0.20833333333333334,
+      "estimate": 1.0,
+      "lower": 1.0,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 6,
-      "upper": 0.5833333333333334
+      "upper": 1.0
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 80,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.1,
     "max_qubits": 10,
     "n_layers": 1,
     "n_params": 109,
@@ -35,62 +39,64 @@
       "val_ratio": 0.2
     },
     "taxa_pos_selecao_por_familia": {
-      "adjetivo": 0.13022025481554086,
-      "adjetivo+negacao": 0.05189369109961565,
-      "locativo": 0.0980577673265218,
-      "locativo+negacao": 0.016480856161886992,
-      "negacao": 0.12525869947678678,
-      "svo": 0.25756203924509063
-    }
+      "adjetivo": 0.12702509238140128,
+      "adjetivo+negacao": 0.040728881368767456,
+      "locativo": 0.058383498857940405,
+      "locativo+negacao": 0.013092491239060417,
+      "negacao": 0.07006503070842127,
+      "svo": 0.25225168213527105
+    },
+    "train_balanced_accuracy": 1.0,
+    "train_loss": 0.09621087942421193
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.6666666666666667,
-    "f1_macro": 0.6643356643356644,
-    "log_loss": 0.6369992235142293,
-    "pair_accuracy": 0.375
+    "balanced_accuracy": 1.0,
+    "f1_macro": 1.0,
+    "log_loss": 0.13245141256531445,
+    "pair_accuracy": 1.0
   },
   "metricas_por_familia": {
     "adjetivo": {
-      "balanced_accuracy": 0.75,
-      "f1_macro": 0.75,
-      "log_loss": 0.23849595394179776,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.20310246582651198,
       "n": 8,
-      "pair_accuracy": 0.5
+      "pair_accuracy": 1.0
     },
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.875,
-      "f1_macro": 0.873015873015873,
-      "log_loss": 0.5828279871555885,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.08130456594992966,
       "n": 8,
-      "pair_accuracy": 0.75
+      "pair_accuracy": 1.0
     },
     "locativo": {
-      "balanced_accuracy": 0.75,
-      "f1_macro": 0.7333333333333334,
-      "log_loss": 0.9652709918093196,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.08272060198892202,
       "n": 8,
-      "pair_accuracy": 0.5
+      "pair_accuracy": 1.0
     },
     "locativo+negacao": {
-      "balanced_accuracy": 0.625,
-      "f1_macro": 0.5636363636363637,
-      "log_loss": 0.6836036866424826,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.03845985586549502,
       "n": 8,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 1.0
     },
     "negacao": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.4666666666666667,
-      "log_loss": 0.7121334928514902,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.15451725071276057,
       "n": 8,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 1.0
     },
     "svo": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.4666666666666667,
-      "log_loss": 0.6396632286846977,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.23460373504826748,
       "n": 8,
-      "pair_accuracy": 0.0
+      "pair_accuracy": 1.0
     }
   },
   "modelo": "quantum_exact",
@@ -100,7 +106,7 @@
   "semente": 6,
   "shots": null,
   "split": "standard",
-  "taxa_pos_selecao": 0.11324555135424046,
+  "taxa_pos_selecao": 0.0935911127818103,
   "versoes": {
     "lambeq": "0.5.0",
     "python": "3.12.13",

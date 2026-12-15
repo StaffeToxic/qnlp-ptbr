@@ -1,32 +1,36 @@
 {
   "backend": "qiskit-aer-shots",
-  "data": "2026-12-15T09:52:03Z",
+  "data": "2026-12-15T12:21:56Z",
   "experiment": "lexical_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.4375,
-      "lower": 0.3125,
+      "estimate": 0.5833333333333334,
+      "lower": 0.47916666666666663,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 5,
-      "upper": 0.5625
+      "upper": 0.6875
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.125,
-      "lower": 0.0,
+      "estimate": 0.25,
+      "lower": 0.08333333333333333,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 5,
-      "upper": 0.25
+      "upper": 0.4166666666666667
     }
   },
   "job_id": null,
   "metadata": {
-    "inconclusive_count": 4,
+    "batch_size": 16,
+    "epochs": 80,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "inconclusive_count": 6,
+    "lr": 0.1,
     "max_qubits": 10,
     "n_layers": 1,
     "n_params": 109,
@@ -65,60 +69,62 @@
       "val_ratio": 0.25
     },
     "taxa_pos_selecao_por_familia": {
-      "adjetivo": 0.151123046875,
-      "adjetivo+negacao": 0.01025390625,
-      "locativo": 0.050048828125,
-      "locativo+negacao": 0.0059814453125,
-      "negacao": 0.0296630859375,
-      "svo": 0.1573486328125
-    }
+      "adjetivo": 0.227294921875,
+      "adjetivo+negacao": 0.015869140625,
+      "locativo": 0.0428466796875,
+      "locativo+negacao": 0.0035400390625,
+      "negacao": 0.019287109375,
+      "svo": 0.3204345703125
+    },
+    "train_balanced_accuracy": 0.9444444444444444,
+    "train_loss": 0.19002435601047163
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.4375,
-    "f1_macro": 0.43529411764705883,
-    "log_loss": 3.6786744278193773,
-    "pair_accuracy": 0.125
+    "balanced_accuracy": 0.5833333333333334,
+    "f1_macro": 0.5714285714285714,
+    "log_loss": 3.4653442450236533,
+    "pair_accuracy": 0.25
   },
   "metricas_por_familia": {
     "adjetivo": {
       "balanced_accuracy": 0.375,
       "f1_macro": 0.36507936507936506,
-      "log_loss": 0.8645359121320463,
+      "log_loss": 4.9480782888927575,
       "n": 8,
-      "pair_accuracy": 0.0
+      "pair_accuracy": 0.25
     },
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.5,
-      "log_loss": 4.8329865769749425,
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 0.9212267283184326,
       "n": 8,
       "pair_accuracy": 0.25
     },
     "locativo": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.5,
-      "log_loss": 0.8544494759556243,
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.75,
+      "log_loss": 0.5427574217833522,
+      "n": 8,
+      "pair_accuracy": 0.5
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.5636363636363637,
+      "log_loss": 4.735070023771016,
       "n": 8,
       "pair_accuracy": 0.25
     },
-    "locativo+negacao": {
-      "balanced_accuracy": 0.375,
-      "f1_macro": 0.2727272727272727,
-      "log_loss": 9.109807184559465,
-      "n": 8,
-      "pair_accuracy": 0.0
-    },
     "negacao": {
-      "balanced_accuracy": 0.375,
-      "f1_macro": 0.2727272727272727,
-      "log_loss": 0.9933042581225798,
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 9.076109819607014,
       "n": 8,
       "pair_accuracy": 0.0
     },
     "svo": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.4666666666666667,
-      "log_loss": 5.416963159171603,
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.5636363636363637,
+      "log_loss": 0.5688231877693473,
       "n": 8,
       "pair_accuracy": 0.25
     }
@@ -130,7 +136,7 @@
   "semente": 5,
   "shots": 1024,
   "split": "lexical_holdout",
-  "taxa_pos_selecao": 0.06740315755208333,
+  "taxa_pos_selecao": 0.10487874348958333,
   "versoes": {
     "lambeq": "0.5.0",
     "python": "3.12.13",
