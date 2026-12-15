@@ -1,6 +1,6 @@
 # Relatório de escala em hardware — Q009b (v2) e Q009c (v3)
 
-![Gráfico em dois painéis comparando acurácia balanceada (barras hachuradas para famílias majoritariamente inconclusivas, com média de medições válidas por frase) e taxa de pós-seleção em escala logarítmica de 3 a 9 qubits nos pacotes v2 e v3.](docs/figures/fig_hardware_qubits.svg)
+![Gráfico em dois painéis comparando acurácia balanceada (barras hachuradas para famílias majoritariamente inconclusivas, com média de medições válidas por frase) e taxa de pós-seleção em escala logarítmica de 3 a 9 qubits nos pacotes v2 e v3.](figures/fig_hardware_qubits.svg)
 
 *Figura — Acurácia balanceada (IC 95%) com média de medições válidas por frase e taxa de pós-seleção em escala logarítmica de 3 qubits (SVO, v2) a 9 qubits (locativo+negação, v3). Barras hachuradas e marcadores vazados indicam famílias majoritariamente inconclusivas (>50% dos itens com menos de 100 medições válidas).*
 
