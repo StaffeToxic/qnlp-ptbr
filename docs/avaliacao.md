@@ -4,7 +4,7 @@
 
 As 240 frases foram construídas a partir dos fatos de um [mundo fictício](../data/world.yaml). Na divisão padrão, os dois itens de cada par ficam juntos no treino, na validação ou no teste. Em outras divisões, famílias de construções ou palavras inteiras ficam de fora do treino para testar a generalização.
 
-A comparação inclui modelos clássicos que contam palavras ou sequências curtas, um modelo clássico que usa o mesmo diagrama gramatical e uma BiGRU, rede que leva em conta a ordem das palavras. O estudo também testa versões do modelo quântico com as ligações embaralhadas ou com a ordem ignorada para investigar o papel da estrutura. A BiGRU ficou à frente na média da divisão padrão. Nas famílias retidas, o modelo gramatical clássico ficou ligeiramente à frente da BiGRU na média, e o quântico ficou atrás.
+A comparação inclui modelos clássicos que contam palavras ou sequências curtas, um modelo clássico que usa o mesmo diagrama gramatical e uma BiGRU, rede que leva em conta a ordem das palavras. O estudo também testa versões do modelo quântico com as ligações embaralhadas ou com a ordem ignorada para investigar o papel da estrutura. Na divisão padrão, a BiGRU e o modelo quântico em simulador exato empatam na prática, com diferença entre médias menor que a variação entre sementes. Nas famílias retidas, o DisCoCat clássico e o quântico ficam acima da BiGRU na média, com o DisCoCat clássico à frente do quântico e alta variação entre sementes. Consulte a [tabela final](../README.md#resultados) para os agregados de cada divisão.
 
 ## Como interpretar as medidas
 

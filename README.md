@@ -4,11 +4,11 @@
 
 O projeto transforma frases curtas em português em circuitos quânticos para testar se a gramática ajuda um modelo a identificar **quem fez o quê**. Cada frase recebe um rótulo de verdadeiro ou falso pelas regras de um mundo fictício.
 
-Quando a estrutura gramatical é removida ou suas ligações são embaralhadas, o desempenho do modelo quântico fica no nível do acaso. Com famílias de construção inteiras fora do treino, o modelo gramatical clássico generalizou ligeiramente melhor que a BiGRU na média, e o modelo quântico ficou atrás. Na divisão padrão, a BiGRU, uma rede neural clássica que considera a ordem das palavras, ficou à frente na média. As duas execuções na IBM demonstraram o fluxo em hardware. As medidas estão em [Resultados](#resultados).
+Remover ou embaralhar a estrutura gramatical derruba o desempenho do modelo quântico para perto do acaso. Na divisão padrão, o modelo quântico em simulador exato e a BiGRU, uma rede neural clássica, empatam na prática: a diferença entre as médias é menor que a variação entre sementes de treino. Com famílias de construção inteiras fora do treino, os dois modelos que usam gramática superam a BiGRU na média. O DisCoCat clássico fica acima do quântico, com alta variação entre sementes nessa divisão. Quando o teste traz palavras que ficaram fora do treino, todos os modelos ficam perto do acaso.
 
 ### English Summary
 
-qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. The quantum model performs at chance level when grammatical structure is removed or shuffled. On held-out construction families, the grammar-based classical model slightly outperformed the BiGRU on average, and the quantum model scored lower. The BiGRU led on the standard split. Two IBM hardware runs demonstrated the workflow on small samples.
+qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. Removing or shuffling that structure brings quantum performance down to chance level. On the standard split, the exact-simulator quantum model and the classical BiGRU are effectively tied: the difference between their means is smaller than the variation across training seeds. On held-out construction families, both grammar-based models outperform the BiGRU on average, with classical DisCoCat ahead of the quantum model and high variability across seeds. All tested models perform near chance when the test contains words held out from training.
 
 ## A pergunta
 
@@ -120,9 +120,9 @@ O último comando recria o gráfico e a tabela a partir dos resultados versionad
 
 ## Limites
 
-- **Dados controlados.** São 240 frases feitas com um vocabulário pequeno e regras explícitas de um mundo fictício. O desempenho nesse conjunto tem alcance limitado para textos do cotidiano.
-- **Comparação clássica.** A BiGRU ficou à frente na média da divisão padrão. As comparações com novas construções e palavras são feitas em divisões próprias. O estudo não sustenta uma alegação de vantagem quântica.
-- **Hardware como demonstração.** As duas rodadas da IBM avaliaram circuitos rasos de frases com sujeito, verbo e objeto. Só parte das repetições passou pela pós-seleção. O resultado descreve essa amostra.
+- **Dados controlados.** O vocabulário é pequeno e os rótulos seguem regras explícitas de um mundo fictício. Com palavras reservadas para o teste, nenhum modelo se afasta claramente do acaso.
+- **Famílias inéditas.** Os resultados variam bastante entre sementes. O modelo de n-gramas fica abaixo do acaso nessa divisão porque o conjunto foi construído para que contar palavras e sequências curtas não revele de forma confiável quem fez a ação. As comparações não sustentam uma alegação de vantagem quântica.
+- **Hardware como demonstração.** As duas rodadas da IBM na tabela avaliaram amostras pequenas de frases com sujeito, verbo e objeto. A Q009c, com circuitos de quatro a nove qubits por frase, está em andamento.
 
 ### Perguntas de compreensão
 
