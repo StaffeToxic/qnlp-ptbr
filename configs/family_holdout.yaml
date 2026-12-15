@@ -20,10 +20,10 @@ circuit:
   max_qubits: 10
 
 training:
-  epochs: 20
-  lr: 0.15
-  baseline_lr: 0.05
-  batch_size: 32
+  epochs: 40
+  lr: 0.1
+  baseline_lr: 0.1
+  batch_size: 16
   shots: 1024
 
 bootstrap:

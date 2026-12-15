@@ -31,9 +31,9 @@ circuit:
   max_qubits: 10
 
 training:
-  epochs: 20
-  lr: 0.15
-  batch_size: 32
+  epochs: 40
+  lr: 0.1
+  batch_size: 16
 
 bootstrap:
   n_resamples: 5000
