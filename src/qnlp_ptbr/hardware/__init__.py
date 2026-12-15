@@ -30,6 +30,7 @@ from qnlp_ptbr.hardware.report import (
     FAMILY_QUBITS,
     HardwareQubitsReport,
     generate_hardware_qubits_report,
+    verify_inconclusive_marks,
 )
 from qnlp_ptbr.hardware.submit_ibm import (
     IBM_TOKEN_ENV_VAR,
@@ -66,4 +67,5 @@ __all__ = [
     "sha256_file",
     "submit_frozen_circuits",
     "verify_frozen_bundle",
+    "verify_inconclusive_marks",
 ]

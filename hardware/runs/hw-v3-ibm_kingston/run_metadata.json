@@ -1,0 +1,1431 @@
+{
+  "backend": "ibm_kingston",
+  "executed_at": "2026-12-15T18:08:37Z",
+  "extra_metadata": {
+    "channel": "ibm_quantum_platform",
+    "dry_run": false
+  },
+  "frozen_at": "2026-12-15T17:45:09Z",
+  "frozen_manifest_commit": "a8081cc9e583a2d4cef77eca5c5b8711105f343d",
+  "frozen_manifest_committed": true,
+  "frozen_manifest_sha256": "ab1a5f1e7354eb22edcdd0f34fcf93c6f2f89a8d80d2abcc6a6ed88f1eab08f4",
+  "job_id": "dcgo2jg51mas73dhscgg",
+  "origem": "hardware",
+  "run_id": "hw-v3-ibm_kingston",
+  "seed_simulator": null,
+  "seed_transpiler": 42,
+  "shots": 4096,
+  "transpiled_circuits": [
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0005",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0005.qpy",
+      "qpy_sha256": "9533e19dfd77c0bcdddd06549f3592d0d31b87f9156121afbcdf9c0c28bf9750",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0006",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0006.qpy",
+      "qpy_sha256": "fb1d35ef4414d28e4b27b38c0b4039c27cd159de89f41a4f305cb90e7279c3c3",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0017",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0017.qpy",
+      "qpy_sha256": "c95fb4382a6cb263a886404394fe7c8406149524d40c4ac32c2cdc8ff68c24ab",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0018",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0018.qpy",
+      "qpy_sha256": "ad1aea50c03b75164f7f04f23403f7cd3af380a82fe7629005051f598bef1fb4",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0041",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0041.qpy",
+      "qpy_sha256": "9c38564d8cc237f3e7d02a14b83fcb9b46ace898a242b9ac229e1a08c120bd32",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0042",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0042.qpy",
+      "qpy_sha256": "f24eccdbe11537b4d1703e76ea04f92d25b7fd7dd8d49f865a5956c8bbd81c62",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0089",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0089.qpy",
+      "qpy_sha256": "c619d5cf327064f29b52693255f796ed496308faf1e1385fe79ea7739a1c7c1b",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0090",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0090.qpy",
+      "qpy_sha256": "d6964208167d3d9a31c0f2cbc1a8e12db0e5a0600bd68d8b8483e9f34bfc916f",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0101",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0101.qpy",
+      "qpy_sha256": "781a704984c2f3d7c6120beff6f040424f8041da4dacc199d76da8b2ead66cde",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0102",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0102.qpy",
+      "qpy_sha256": "61664fd150d1e9891af02002ae6094ed542f108c08df10f47714a9ce0878c274",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0149",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0149.qpy",
+      "qpy_sha256": "a5643a3dc8609ba45575e5ce382161235f16e51df44e75029d7d55c0b5daec7e",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0150",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0150.qpy",
+      "qpy_sha256": "17a166a34940b64e6d305cc5838b9ed70be19f7a9e5fe30a45560b99cb03a940",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0161",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0161.qpy",
+      "qpy_sha256": "8a17c10b27c9991eb35f3f0587bd61515b5e36b22fe170724c8944da8c5038de",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0162",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0162.qpy",
+      "qpy_sha256": "7de66eef3d16b1fa72f4c05a0e4d47d4bd5f164fae8d9c230e76d484fda5daa3",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0173",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0173.qpy",
+      "qpy_sha256": "0204bd9909871da98e8601b61839a5daaef52fce1d8ebd8e8537ca150915256b",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0174",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0174.qpy",
+      "qpy_sha256": "bef0c9b4ad3bc29ecbae55450db8bbca9250411ca7212208ec40f1959dcc4c50",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0197",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0197.qpy",
+      "qpy_sha256": "0516fd8b2c101305246b967e583d1590ec29596e0be8db99b8e13bf2bd4678b9",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0198",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0198.qpy",
+      "qpy_sha256": "3241307c0d3f04e78ae95477923496dbd082a6de7693f5bdca1e2f19d8305849",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0209",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0209.qpy",
+      "qpy_sha256": "c22bad30bb3da0ff7a33d00465a8d4ccabefd0418421a079686aa5bbd5e59b48",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 6,
+        "measure": 7,
+        "rz": 31,
+        "sx": 19
+      },
+      "depth": 29,
+      "item_id": "item-0210",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0210.qpy",
+      "qpy_sha256": "201f1af376040e0a80da97ef2f33a3fe22b86ef705c4bf5e815ce34d3e43058b",
+      "size": 63
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0033",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0033.qpy",
+      "qpy_sha256": "3b6cf7cefd4cc6015c09d02f2223288cbcad37c01f402c1a3d8b1213a900da89",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0034",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0034.qpy",
+      "qpy_sha256": "3c7d2107a2158f6fbc3fbc4fa5b43cc07a0d540fd919436d3db0bfe2dbf0d8f2",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0057",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0057.qpy",
+      "qpy_sha256": "88883336fca5663d813e4d2c757d640281f6fb6e58b44d77c925ad8e3d9e4474",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0058",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0058.qpy",
+      "qpy_sha256": "a79e601a1b085f0702e81d82ee0f4b2d0ec5f122f2df5025b8ef31b5121ce298",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0081",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0081.qpy",
+      "qpy_sha256": "4615dedcf361d8e4f83a2a78037dfe19090fa38c8ebcf521b67bd0dab8621d6e",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0082",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0082.qpy",
+      "qpy_sha256": "4772cbe6128cf57ec68a693b3e0e34fa8703c4309ce3c4586293912f28b58524",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0105",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0105.qpy",
+      "qpy_sha256": "4910e0c9f5587372ad75626915a4d2329007e700100ce750240c6fc6c82d88d4",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0106",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0106.qpy",
+      "qpy_sha256": "8f6a15ee90a0da0addb8db48a96a7e9df2a94840087a91565570ecdd6e7402bb",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0117",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0117.qpy",
+      "qpy_sha256": "3d2a42269b45b178352a863bfaa7b26b8672f470776b2f826b735cfcaf6e0ef7",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0118",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0118.qpy",
+      "qpy_sha256": "43988955058acb6ca78f774819bfaab5e0ad3572a595de78ae0b999976544529",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0153",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0153.qpy",
+      "qpy_sha256": "441a69062aa4e89f9d753f16e91fa0a80bd72c19fa6ac247b69a43c0da25c992",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0154",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0154.qpy",
+      "qpy_sha256": "209b949c4c5cf5465f8a7314bd6791ccc1ca450cfd174758e056937791c8a49f",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0165",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0165.qpy",
+      "qpy_sha256": "908a15d94d77d567e0b6ded169538cf6186bf47dc067c2323f655f683f4d04d3",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0166",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0166.qpy",
+      "qpy_sha256": "938f2c4b0186b3365ac8b95a63a7fd40ac0070da8e77097541b7620f2710b45d",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0201",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0201.qpy",
+      "qpy_sha256": "aee78e57666e98843cb58442d82874b20971702fba87f1186e7ff329274af30f",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0202",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0202.qpy",
+      "qpy_sha256": "f356e0e9ee0f0c347707d4f8a7a3149b5bdfb39e9cdee241b8b5fa9f4971a452",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0213",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0213.qpy",
+      "qpy_sha256": "8917f52b5dff9cdde9b5decce9c17167861c05409d6d2c6b3d733a390840865b",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0214",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0214.qpy",
+      "qpy_sha256": "d5c53b514013a0c2a0fbbcd6e11e68a6bce47530d15e43084d22b7534d788723",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0237",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0237.qpy",
+      "qpy_sha256": "1f0c21997546bf8ac717aa2739cbd53bbb77505f7002f3c59e8bc46c448383e2",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 20,
+        "measure": 15,
+        "rz": 69,
+        "sx": 49
+      },
+      "depth": 54,
+      "item_id": "item-0238",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0238.qpy",
+      "qpy_sha256": "5856e914fc83f79f9d3275c504d2a3478610861949b497993a8a9e9f11438231",
+      "size": 153
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0019",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0019.qpy",
+      "qpy_sha256": "373415c2ef002861bc2279ef16858efed3ee13725fdcd502e700b9f336c9dcc7",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0020",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0020.qpy",
+      "qpy_sha256": "4a161991c015cf566e675cc9f7e6f99066b0fc137da1e09309b3500735e1cc33",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0031",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0031.qpy",
+      "qpy_sha256": "516fa7e8414ee10d94eaa81cb88a9ffa95575ff9d0aeb24f4d6da5ed744c0b2d",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0032",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0032.qpy",
+      "qpy_sha256": "5bf70bbb85cc7346446f2414e427c658b8e9c189abc3959b8e8539b2ad2fc27d",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0043",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0043.qpy",
+      "qpy_sha256": "45203996ab862802acfa4ed534f5b95504dfcb2e4f55c5c700788170c715565b",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0044",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0044.qpy",
+      "qpy_sha256": "f8f37def2eb1ab83e5da686374175938e55edc27727e11f74d834b5890d8635e",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0055",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0055.qpy",
+      "qpy_sha256": "5222820424b49c1ad578d612463cf5e274c8b63bb28d4d1a42cc792ec20c42b1",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0056",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0056.qpy",
+      "qpy_sha256": "6cb53b979a505f2a1162c702af67b6b9fdb4f6e94db8b97c3f5753d95abd0191",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0091",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0091.qpy",
+      "qpy_sha256": "b603b9adf30a294b877b68784b20a0305ecbcb66bda96dcbad198a67eb2f20c6",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0092",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0092.qpy",
+      "qpy_sha256": "6aded2f9e63ecccec0de1edf6ab87773ea4b650486730c0a1cb9fb07d198efb5",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0103",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0103.qpy",
+      "qpy_sha256": "43c7fc5991d2d6819cbe162c267de64ac15c9087efa5699ceabe3f499da890e3",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0104",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0104.qpy",
+      "qpy_sha256": "76f66ac37cc0502574fa7f06e804a40fae463c6de9618fb5468c41c70d3708ae",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0127",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0127.qpy",
+      "qpy_sha256": "a7813df87137bd3bd065a1a442768878897b272654ba51f13c2f8b8b320dc442",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0128",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0128.qpy",
+      "qpy_sha256": "392555415bcef3c77e01ec221d01df4cb256ec6fa939ec80d12f0fc9d1a11f6d",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0139",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0139.qpy",
+      "qpy_sha256": "ac066db402299f9ff2316189615782a5ddaa1ebc10e3daccde93c970bf73836e",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0140",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0140.qpy",
+      "qpy_sha256": "0260485160559d5c0eb6b6dd5d351724f19021299779faba7228a621b258f20c",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0151",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0151.qpy",
+      "qpy_sha256": "52175d4f2fef1b308b47a0dc81f43771a3c245b4bd48780a01cbd0e44524a634",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0152",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0152.qpy",
+      "qpy_sha256": "7b5835cfaf298b192e5aa12e0da8382c686b269c5b103adfa406170ea2af0fa4",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0223",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0223.qpy",
+      "qpy_sha256": "adbb271aa649b8dd3e112a7131e040e2d52347c844a5e3909f828f2e20be85e6",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 8,
+        "measure": 9,
+        "rz": 37,
+        "sx": 23
+      },
+      "depth": 34,
+      "item_id": "item-0224",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0224.qpy",
+      "qpy_sha256": "08c2bd74a9292f4678d3a2946ce77b677d2c334ec40b6ccb3144ff0635664c55",
+      "size": 77
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0023",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0023.qpy",
+      "qpy_sha256": "1de9298d313591c273e3fa3ef19b4db94f75a3027e5df1e34ce846da1cd8d896",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0024",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0024.qpy",
+      "qpy_sha256": "8d5c3a8b5d81338ad572f1e896bf9cb67040e3e40e409fda4c152e2ec732bcac",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0035",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0035.qpy",
+      "qpy_sha256": "a00ff40db2190d3ec8e73664ce72098f89eddaf1c914a6cb1b16185479a6d5c3",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0036",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0036.qpy",
+      "qpy_sha256": "08a823c0b51bb2b502e580810e38ea6348098d1c2f48055df18f0b8510b599fe",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0071",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0071.qpy",
+      "qpy_sha256": "753b8643d5fb5c5cb46f05f1ab08bbc75ad1c1b9d94fecf74a15f5e717247333",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0072",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0072.qpy",
+      "qpy_sha256": "ee0ee08c95840d39cc0aff084c3a996c3cf8ab4d679e77155303c5a598619e28",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0095",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0095.qpy",
+      "qpy_sha256": "3458609eb8d64f5e1c07b1144ee8819e66dafc53046223421591c0113ea484d9",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0096",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0096.qpy",
+      "qpy_sha256": "325afda864dff03c1274948b0347c052218fac05fcabf267f8f305aaaec91f9b",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0119",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0119.qpy",
+      "qpy_sha256": "fd603275f945eaf70107159d58ab6655c7376afe0992a32af457d22945d2e0cc",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0120",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0120.qpy",
+      "qpy_sha256": "0a5958b39de71e59f27ee16b11fafbc0c9ed2a923f83dd089633e9989adf3533",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0131",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0131.qpy",
+      "qpy_sha256": "b83dd668afd992eb4eeecd4088d93125d1198bda2c7645ac060ed2e9379fc54b",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0132",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0132.qpy",
+      "qpy_sha256": "23666e2a00e656bb510503432b779a54cbd33f86dc89f431b311ca1a59238249",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0167",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0167.qpy",
+      "qpy_sha256": "7363b9c47d4d7dd80a789b9da235e1fee18a52e249dcd4100e4f40ff2ec9ebec",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0168",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0168.qpy",
+      "qpy_sha256": "61d93d205c3422c158c6d40098a9da3732b145cbfaf9d93bbec6565b6c41f654",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0179",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0179.qpy",
+      "qpy_sha256": "f355ef6b19794d6b14bba303a3764831e0fefcca50ad0e26ee898d4dada0d14b",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0180",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0180.qpy",
+      "qpy_sha256": "004d0dd085c4ed6c271cd596ac65d25d318fde45cf4d7fe3bb7fd4de5a59de31",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0191",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0191.qpy",
+      "qpy_sha256": "1cb1ce5249aebd78f6248f7bb41aae7d35898371b22ad5036d4c65a7725ad7ca",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0192",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0192.qpy",
+      "qpy_sha256": "e73c12f29ccc511a4899342170b3a251490080964a2ffedbaf6f4922612f7b1b",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0239",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0239.qpy",
+      "qpy_sha256": "8b0f8441da503c280f3c920d36095a09fe25207cfa142b7bbc7e5277e80de4b8",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 25,
+        "measure": 17,
+        "rz": 66,
+        "sx": 54
+      },
+      "depth": 49,
+      "item_id": "item-0240",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0240.qpy",
+      "qpy_sha256": "eb998cb496de745e98a70b23b6a36536ac723437b9435afc66a768ecfea9881c",
+      "size": 162
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0003",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0003.qpy",
+      "qpy_sha256": "6d4f96f101f335d2f69ee2d243d11f21e4c1c3595fa7417efaa40c67f994ac8f",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0004",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0004.qpy",
+      "qpy_sha256": "06bbc0947b3ed1b3b61d9037a66ba49d5ad5440c8ba84a33e28741d3581a631f",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0063",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0063.qpy",
+      "qpy_sha256": "8a2923b3017905a91281c4fa43b704c4c94c8392deabd57ea3c35738c8219618",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0064",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0064.qpy",
+      "qpy_sha256": "efd0fe40184dd9bcbc086afa1dbee85b45d08ed9614567e86e55a448ccc0195e",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0075",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0075.qpy",
+      "qpy_sha256": "d9c9d2c45e86ca24fcf9a1f9d6af0250586ce098b59104be2e0ed44fabf5892d",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0076",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0076.qpy",
+      "qpy_sha256": "cd12ffb7800e635c990a4c19fa114f2935c713845848355aa01551e6f015ad2c",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0087",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0087.qpy",
+      "qpy_sha256": "2dd2c694f577eecb1145f80260d73ab57ce8b149f1b9f8f8d676a4eb902b56ad",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0088",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0088.qpy",
+      "qpy_sha256": "8b88f8df42056499945e26a54152d76897387b0730577902e5c4bcc7a8d32443",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0099",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0099.qpy",
+      "qpy_sha256": "9161a3ec06c202596afbc193d01e33b6c5b1853eb8cb21b2299f1f16272e2cdb",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0100",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0100.qpy",
+      "qpy_sha256": "95711ac8b7524ee3ee7fc83697b93678e76edd18f75bb523430712434bb68bd0",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0123",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0123.qpy",
+      "qpy_sha256": "b7335a8e914aae78c7c21d92fc2f987a6ceb45b63f7dc48d7adcd27abb778f8d",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0124",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0124.qpy",
+      "qpy_sha256": "9ead05c41a378bfe311bd7102f060200dcf8b4e9a14b465d611174e8531da27b",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0147",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0147.qpy",
+      "qpy_sha256": "aded910ae2191037851031823481ff723ef5f9794f713e75a4946a86e8e4bdaf",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0148",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0148.qpy",
+      "qpy_sha256": "846b217cb393caa7449c138117a8ff9826fd8e52a47246f7c234a5bd1b25d5c3",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0207",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0207.qpy",
+      "qpy_sha256": "4b180b0011e1c7e9bdc9fc7d54122cc83090943bed7fdd4ac13529cfd7bc6231",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0208",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0208.qpy",
+      "qpy_sha256": "fa09dfc019ae27e1515d6748b31b450a9b670d0041cb0a1de4206a9d8ddbfa3b",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0219",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0219.qpy",
+      "qpy_sha256": "0ae1da7b0ac77ea85cf32f6cba4f96d021fcb529948e74e2c34991b41873db1a",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0220",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0220.qpy",
+      "qpy_sha256": "2c8ac1e10afa2041e211a189807d2ff026c8b608347e7cb734e7e5def07f08df",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0231",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0231.qpy",
+      "qpy_sha256": "502847c172f0763f250fe2c6c6ee0715d69fbb2ec104910d75f12f595f664ac9",
+      "size": 138
+    },
+    {
+      "count_ops": {
+        "cz": 18,
+        "measure": 13,
+        "rz": 62,
+        "sx": 45
+      },
+      "depth": 50,
+      "item_id": "item-0232",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0232.qpy",
+      "qpy_sha256": "0bf9f4e85f8fa6a6a5bf759df6b13c59e4980b2b4d534b26cc7bc088f95a51b0",
+      "size": 138
+    }
+  ],
+  "transpiler_optimization_level": 1,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
