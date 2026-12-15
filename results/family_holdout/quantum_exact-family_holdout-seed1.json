@@ -1,14 +1,14 @@
 {
   "backend": "lambeq-pytorch-exact",
-  "data": "2026-12-15T09:31:36Z",
+  "data": "2026-12-15T11:32:51Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.65,
-      "lower": 0.5375,
+      "estimate": 0.6625000000000001,
+      "lower": 0.55,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 1,
@@ -26,6 +26,10 @@
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 80,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.1,
     "max_qubits": 10,
     "n_layers": 1,
     "n_params": 109,
@@ -38,30 +42,32 @@
       "val_ratio": 0.25
     },
     "taxa_pos_selecao_por_familia": {
-      "adjetivo+negacao": 0.028411638323950727,
-      "locativo+negacao": 0.01651468900631271
-    }
+      "adjetivo+negacao": 0.026066963202073683,
+      "locativo+negacao": 0.021290815772024612
+    },
+    "train_balanced_accuracy": 0.9166666666666667,
+    "train_loss": 0.2867524236273076
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.65,
-    "f1_macro": 0.6497811131957474,
-    "log_loss": 0.7822292222336334,
+    "balanced_accuracy": 0.6625000000000001,
+    "f1_macro": 0.6624472573839661,
+    "log_loss": 0.7292574992677157,
     "pair_accuracy": 0.45
   },
   "metricas_por_familia": {
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.65,
-      "f1_macro": 0.65,
-      "log_loss": 0.8525461400425467,
+      "balanced_accuracy": 0.675,
+      "f1_macro": 0.6747967479674797,
+      "log_loss": 0.9100486347657448,
       "n": 40,
-      "pair_accuracy": 0.35
+      "pair_accuracy": 0.45
     },
     "locativo+negacao": {
       "balanced_accuracy": 0.6499999999999999,
       "f1_macro": 0.6491228070175439,
-      "log_loss": 0.7119123044247202,
+      "log_loss": 0.5484663637696865,
       "n": 40,
-      "pair_accuracy": 0.55
+      "pair_accuracy": 0.45
     }
   },
   "modelo": "quantum_exact",
@@ -71,7 +77,7 @@
   "semente": 1,
   "shots": null,
   "split": "family_holdout",
-  "taxa_pos_selecao": 0.022463163665131722,
+  "taxa_pos_selecao": 0.02367888948704915,
   "versoes": {
     "lambeq": "0.5.0",
     "python": "3.12.13",
