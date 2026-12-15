@@ -34,6 +34,19 @@ Busca própria: nenhum trabalho de QNLP composicional em português.
 - **Rationale**: 2–5 qubits por frase com `RemoveCupsRewriter`, dentro do orçamento de CPU e da IBM.
 - **Alternatives**: tipos indexados por gênero/número (quadruplica tipos e parâmetros).
 
+## D3a — Orçamento de qubits medido (Q004, 2026-12-15)
+
+- **Medição** (`compile_sentences` sobre as 240 frases, `IQPAnsatz` n=s=1, 1 camada): SVO 3 qubits,
+  adjetivo 4, locativo 5, negação 7, adjetivo+negação 8, locativo+negação 9. A estimativa da R5b (4–5
+  para negação) estava errada: `não : n.r @ s @ s.l @ n` acrescenta 4 fios.
+- **Decision**: teto de simulação sobe de 5 para 10 qubits; o hardware segue só com SVO (3 qubits, D8).
+- **Rationale**: aplicar 5 excluiria as 120 frases com negação e desfaria o balanceamento de "não" (D4),
+  que é o que impede o atalho; simular 9 qubits custa 512 amplitudes.
+- **Custo**: frases com negação têm mais qubits pós-selecionados; na avaliação com shots a taxa de
+  sobrevivência cai, e ela é reportada por família (FR-010).
+- **Alternatives**: tipo de negação com menos fios (exige reanálise da gramática) — registrado como
+  melhoria futura, sem bloquear o MVP.
+
 ## D4 — Tarefa
 
 - **Decision**: classificação de **frase única** em um micromundo de papéis (verdadeiro/falso), com o

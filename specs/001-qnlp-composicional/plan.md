@@ -31,7 +31,7 @@ treino curto), `tests/contract` (esquemas, README, figuras). Tudo roda em CPU se
 **Performance Goals**: suíte de testes < 5 min; experimento completo (10 sementes, todos os modelos) em
 algumas horas num laptop sem GPU.
 
-**Constraints**: ≤ 5 qubits por circuito no MVP; ≤ 3 qubits nos circuitos de hardware; token fora do repo.
+**Constraints**: ≤ 10 qubits por circuito em simulação (`CircuitConfig(max_qubits=10)` explícito nos configs); ≤ 3 qubits nos circuitos de hardware; token fora do repo. Revisado em 2026-12-15 pela medição da Q004 (research D3a).
 
 ## Constitution Check
 
