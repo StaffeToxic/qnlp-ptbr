@@ -1,0 +1,104 @@
+{
+  "backend": "pytorch-bigru-cpu",
+  "data": "2026-12-15T09:21:12Z",
+  "experiment": "base",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 1.0,
+      "lower": 1.0,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 4,
+      "upper": 1.0
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 1.0,
+      "lower": 1.0,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 4,
+      "upper": 1.0
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 594,
+    "split_metadata": {
+      "seed": 42,
+      "train_ratio": 0.6,
+      "val_ratio": 0.2
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 1.0,
+    "f1_macro": 1.0,
+    "log_loss": 0.10287402889152558,
+    "pair_accuracy": 1.0
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.21970367343616704,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.10148031646305793,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "locativo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.19046589077956366,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.023212947330674014,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "negacao": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.03383042041917438,
+      "n": 8,
+      "pair_accuracy": 1.0
+    },
+    "svo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.048550924920516464,
+      "n": 8,
+      "pair_accuracy": 1.0
+    }
+  },
+  "modelo": "bigru",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 4,
+  "shots": null,
+  "split": "standard",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

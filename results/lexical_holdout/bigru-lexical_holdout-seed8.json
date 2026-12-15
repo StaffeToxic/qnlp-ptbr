@@ -1,0 +1,133 @@
+{
+  "backend": "pytorch-bigru-cpu",
+  "data": "2026-12-15T09:58:06Z",
+  "experiment": "lexical_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5416666666666666,
+      "lower": 0.5,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 8,
+      "upper": 0.6041666666666666
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.08333333333333333,
+      "lower": 0.0,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 8,
+      "upper": 0.20833333333333334
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 546,
+    "oov_item_rate": 1.0,
+    "oov_strategy": "untrained_initial_weights",
+    "oov_token_rate": 0.48148148148148145,
+    "oov_vocab": [
+      "engenheira",
+      "engenheiro",
+      "laboratório",
+      "preciso",
+      "relatório",
+      "robô",
+      "rápida",
+      "técnica"
+    ],
+    "split_metadata": {
+      "held_out_words": [
+        "engenheira",
+        "engenheiro",
+        "robô"
+      ],
+      "oov_item_rate": 1.0,
+      "oov_token_rate": 0.48148148148148145,
+      "oov_vocab": [
+        "engenheira",
+        "engenheiro",
+        "laboratório",
+        "preciso",
+        "relatório",
+        "robô",
+        "rápida",
+        "técnica"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5416666666666666,
+    "f1_macro": 0.5416666666666666,
+    "log_loss": 1.0399228954569268,
+    "pair_accuracy": 0.08333333333333333
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 1.0159504540160584,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.5636363636363637,
+      "log_loss": 0.8170472155190055,
+      "n": 8,
+      "pair_accuracy": 0.25
+    },
+    "locativo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 1.604992622103275,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 0.5781365868123274,
+      "n": 8,
+      "pair_accuracy": 0.25
+    },
+    "negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 0.9286280336157839,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "svo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 1.294782460675111,
+      "n": 8,
+      "pair_accuracy": 0.0
+    }
+  },
+  "modelo": "bigru",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 8,
+  "shots": null,
+  "split": "lexical_holdout",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

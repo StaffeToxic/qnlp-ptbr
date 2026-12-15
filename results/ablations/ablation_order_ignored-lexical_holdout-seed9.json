@@ -1,0 +1,165 @@
+{
+  "backend": "lambeq-pytorch-exact-order_ignored",
+  "data": "2026-12-15T09:59:39Z",
+  "experiment": "ablations",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5,
+      "lower": 0.5,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 9,
+      "upper": 0.5
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.0,
+      "lower": 0.0,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 9,
+      "upper": 0.0
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "ablation": "order_ignored",
+    "max_qubits": 10,
+    "n_params": 138,
+    "oov_item_rate": 1.0,
+    "oov_strategy": "untrained_initial_weights",
+    "oov_token_rate": 0.48148148148148145,
+    "oov_vocab": [
+      "engenheira",
+      "engenheiro",
+      "laboratório",
+      "preciso",
+      "relatório",
+      "robô",
+      "rápida",
+      "técnica"
+    ],
+    "paired_diff_vs_quantum_exact": {
+      "balanced_accuracy_diff": {
+        "confidence": 0.95,
+        "estimate": -0.02083333333333337,
+        "lower": -0.10416666666666669,
+        "n_blocks": 24,
+        "n_resamples": 5000,
+        "seed": 9,
+        "upper": 0.0625
+      },
+      "model_a": "quantum_exact",
+      "model_b": "ablation_order_ignored",
+      "pair_accuracy_diff": {
+        "confidence": 0.95,
+        "estimate": 0.08333333333333333,
+        "lower": 0.0,
+        "n_blocks": 24,
+        "n_resamples": 5000,
+        "seed": 9,
+        "upper": 0.20833333333333334
+      }
+    },
+    "split_metadata": {
+      "held_out_words": [
+        "engenheira",
+        "engenheiro",
+        "robô"
+      ],
+      "oov_item_rate": 1.0,
+      "oov_token_rate": 0.48148148148148145,
+      "oov_vocab": [
+        "engenheira",
+        "engenheiro",
+        "laboratório",
+        "preciso",
+        "relatório",
+        "robô",
+        "rápida",
+        "técnica"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo": 0.12855712280958473,
+      "adjetivo+negacao": 0.06034397212703145,
+      "locativo": 0.0696439262401364,
+      "locativo+negacao": 0.032789893378966053,
+      "negacao": 0.13121313405003154,
+      "svo": 0.2776136703460132
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5,
+    "f1_macro": 0.39495798319327735,
+    "log_loss": 1.3816313486010028,
+    "pair_accuracy": 0.0
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "log_loss": 1.4389707762304988,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "log_loss": 1.3809996162320852,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "log_loss": 1.4163302074283168,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.3333333333333333,
+      "log_loss": 1.36082439451905,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 1.320678904990648,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "svo": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.4666666666666667,
+      "log_loss": 1.3719841922054168,
+      "n": 8,
+      "pair_accuracy": 0.0
+    }
+  },
+  "modelo": "ablation_order_ignored",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 9,
+  "shots": null,
+  "split": "lexical_holdout",
+  "taxa_pos_selecao": 0.11669361982529391,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

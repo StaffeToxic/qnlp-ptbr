@@ -1,0 +1,85 @@
+{
+  "backend": "lambeq-pytorch-exact",
+  "data": "2026-12-15T09:38:18Z",
+  "experiment": "family_holdout",
+  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.44999999999999996,
+      "lower": 0.375,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 6,
+      "upper": 0.525
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.1,
+      "lower": 0.025,
+      "n_blocks": 40,
+      "n_resamples": 5000,
+      "seed": 6,
+      "upper": 0.2
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "max_qubits": 10,
+    "n_layers": 1,
+    "n_params": 109,
+    "split_metadata": {
+      "held_out_families": [
+        "adjetivo+negacao",
+        "locativo+negacao"
+      ],
+      "seed": 42,
+      "val_ratio": 0.25
+    },
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo+negacao": 0.043387134047358805,
+      "locativo+negacao": 0.030913636301851604
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.44999999999999996,
+    "f1_macro": 0.44965603502188867,
+    "log_loss": 0.9866833161104454,
+    "pair_accuracy": 0.1
+  },
+  "metricas_por_familia": {
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.55,
+      "f1_macro": 0.5054945054945055,
+      "log_loss": 1.0208487431744724,
+      "n": 40,
+      "pair_accuracy": 0.2
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.35,
+      "f1_macro": 0.25925925925925924,
+      "log_loss": 0.9525178890464184,
+      "n": 40,
+      "pair_accuracy": 0.0
+    }
+  },
+  "modelo": "quantum_exact",
+  "n": 80,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 6,
+  "shots": null,
+  "split": "family_holdout",
+  "taxa_pos_selecao": 0.037150385174605206,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
