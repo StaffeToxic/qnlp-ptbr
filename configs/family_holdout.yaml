@@ -1,0 +1,51 @@
+schema_version: 1
+experiment: family_holdout
+dataset: data/dataset.jsonl
+lexicon: data/lexicon.yaml
+results_dir: results
+
+split:
+  kind: family_holdout
+  seed: 42
+  val_ratio: 0.25
+  held_out_families:
+    - adjetivo+negacao
+    - locativo+negacao
+
+circuit:
+  n_qubits_n: 1
+  n_qubits_s: 1
+  n_layers: 1
+  n_single_qubit_params: 3
+  max_qubits: 10
+
+training:
+  epochs: 20
+  lr: 0.15
+  baseline_lr: 0.05
+  batch_size: 32
+  shots: 1024
+
+bootstrap:
+  n_resamples: 5000
+  confidence: 0.95
+
+seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+
+models:
+  - quantum_exact
+  - quantum_shots
+  - bow_unigram
+  - ngram_12
+  - discocat_tensor
+  - bigru

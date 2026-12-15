@@ -31,16 +31,25 @@ circuit:
   max_qubits: 10
 
 training:
-  epochs: 40
-  lr: 0.1
-  batch_size: 16
+  epochs: 20
+  lr: 0.15
+  batch_size: 32
 
 bootstrap:
   n_resamples: 5000
   confidence: 0.95
 
 seeds:
-  - 42
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
 
 models:
   - quantum_exact
