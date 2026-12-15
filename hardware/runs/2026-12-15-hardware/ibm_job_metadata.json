@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "fonte": "painel_web",
+  "lido_em": "2026-12-15T18:20:00Z",
+  "job_id": "dcgn180o52fc73849gf0",
+  "backend": "ibm_fez",
+  "status": "Completed",
+  "created": "2026-12-15T16:53:00Z",
+  "in_progress": "2026-12-15T16:53:00Z",
+  "completed": "2026-12-15T16:54:00Z",
+  "pending_seconds": 1,
+  "qpu_seconds": 11,
+  "usage_ru": 0.18,
+  "total_seconds": 59,
+  "n_items": 8,
+  "shots": 4096,
+  "nota": "Transcrito do painel IBM Quantum Platform; horarios exibidos em UTC-3 com precisao de minutos, convertidos para UTC."
+}
