@@ -17,20 +17,16 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from pytket.extensions.qiskit import tk_to_qiskit
 from qiskit import QuantumCircuit, qpy
 
-from qnlp_ptbr.circuits import CircuitConfig, CircuitExclusion, sentence_to_circuit
-from qnlp_ptbr.dataset.generate import DatasetItem
-from qnlp_ptbr.grammar import Lexicon
-from qnlp_ptbr.models.quantum import (
-    TrainedQuantumModel,
-    _bind_circuit,
-    _model_symbol_map,
-)
 from qnlp_ptbr.results import collect_versions, get_git_commit, is_git_dirty
+
+if TYPE_CHECKING:
+    from qnlp_ptbr.dataset.generate import DatasetItem
+    from qnlp_ptbr.grammar import Lexicon
+    from qnlp_ptbr.models.quantum import TrainedQuantumModel
 
 FREEZE_SCHEMA_VERSION = 1
 HARDWARE_ALLOWED_FAMILIES = frozenset({"svo"})
@@ -147,6 +143,10 @@ def freeze_circuits(
         if item.id in seen_ids:
             raise HardwareFreezeError(f"Duplicate item id '{item.id}' in hardware freeze set.")
         seen_ids.add(item.id)
+
+    from pytket.extensions.qiskit import tk_to_qiskit
+    from qnlp_ptbr.circuits import CircuitConfig, CircuitExclusion, sentence_to_circuit
+    from qnlp_ptbr.models.quantum import _bind_circuit, _model_symbol_map
 
     circuit_cfg = CircuitConfig(
         n_qubits_n=trained.config.n_qubits_n,
