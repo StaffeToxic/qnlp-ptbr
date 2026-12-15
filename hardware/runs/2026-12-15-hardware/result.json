@@ -1,0 +1,135 @@
+{
+  "backend": "ibm_fez",
+  "data": "2026-12-15T16:54:53Z",
+  "experiment": "hardware_svo",
+  "git_commit": "775d2e2584feef6c0827fbe4ff1e4ea950326213",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.875,
+      "lower": 0.625,
+      "n_blocks": 4,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 1.0
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.75,
+      "lower": 0.25,
+      "n_blocks": 4,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 1.0
+    }
+  },
+  "job_id": "dcgn180o52fc73849gf0",
+  "metadata": {
+    "channel": "ibm_quantum_platform",
+    "dry_run": false,
+    "frozen_at": "2026-12-15T09:00:40Z",
+    "frozen_manifest_commit": "c02786a734e0d94937eaa06642c6e3c6d1c4d4d9",
+    "frozen_manifest_committed": true,
+    "frozen_manifest_sha256": "e99af7b1fb7c321f023175fca35a9d569f961efe8113c22c5759aec688263a8c",
+    "inconclusive_count": 0,
+    "min_valid_shots": 100,
+    "n_circuits": 8,
+    "run_id": "2026-12-15-hardware",
+    "taxa_pos_selecao_por_familia": {
+      "svo": 0.21234130859375
+    },
+    "taxa_pos_selecao_por_item": {
+      "item-0073": {
+        "inconclusive": false,
+        "p1": 0.9074829931972789,
+        "post_selection_rate": 0.179443359375,
+        "shots": 4096,
+        "valid_shots": 735
+      },
+      "item-0074": {
+        "inconclusive": false,
+        "p1": 0.3574408901251738,
+        "post_selection_rate": 0.175537109375,
+        "shots": 4096,
+        "valid_shots": 719
+      },
+      "item-0121": {
+        "inconclusive": false,
+        "p1": 0.7360114777618364,
+        "post_selection_rate": 0.170166015625,
+        "shots": 4096,
+        "valid_shots": 697
+      },
+      "item-0122": {
+        "inconclusive": false,
+        "p1": 0.2187241093620547,
+        "post_selection_rate": 0.294677734375,
+        "shots": 4096,
+        "valid_shots": 1207
+      },
+      "item-0217": {
+        "inconclusive": false,
+        "p1": 0.810838445807771,
+        "post_selection_rate": 0.23876953125,
+        "shots": 4096,
+        "valid_shots": 978
+      },
+      "item-0218": {
+        "inconclusive": false,
+        "p1": 0.5137420718816068,
+        "post_selection_rate": 0.115478515625,
+        "shots": 4096,
+        "valid_shots": 473
+      },
+      "item-0229": {
+        "inconclusive": false,
+        "p1": 0.8258992805755395,
+        "post_selection_rate": 0.169677734375,
+        "shots": 4096,
+        "valid_shots": 695
+      },
+      "item-0230": {
+        "inconclusive": false,
+        "p1": 0.3177441540577717,
+        "post_selection_rate": 0.35498046875,
+        "shots": 4096,
+        "valid_shots": 1454
+      }
+    },
+    "transpiler_optimization_level": 1
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.875,
+    "f1_macro": 0.873015873015873,
+    "log_loss": 0.32463111900160924,
+    "pair_accuracy": 0.75
+  },
+  "metricas_por_familia": {
+    "svo": {
+      "balanced_accuracy": 0.875,
+      "f1_macro": 0.873015873015873,
+      "log_loss": 0.32463111900160924,
+      "n": 8,
+      "pair_accuracy": 0.75
+    }
+  },
+  "modelo": "quantum_hardware",
+  "n": 8,
+  "origem": "hardware",
+  "schema_version": 1,
+  "semente": 42,
+  "shots": 4096,
+  "split": "standard",
+  "taxa_pos_selecao": 0.21234130859375,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
