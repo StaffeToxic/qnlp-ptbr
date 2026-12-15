@@ -22,7 +22,7 @@ import numpy as np
 from qiskit import QuantumCircuit, qpy
 from qiskit.transpiler import generate_preset_pass_manager
 from qiskit_aer import AerSimulator
-from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+from qiskit_ibm_runtime.fake_provider import FakeGuadalupeV2, FakeManilaV2
 
 from qnlp_ptbr.evaluate import (
     balanced_accuracy,
@@ -157,6 +157,8 @@ def save_hardware_run_artifacts(
     all_surv: list[float] = []
     inconclusive_count = 0
     partition_buckets: dict[str, list[int]] = defaultdict(list)
+    family_buckets: dict[str, list[int]] = defaultdict(list)
+    family_qubits: dict[str, set[int]] = defaultdict(set)
 
     for entry, tqc, raw_counts in zip(
         entries, transpiled_circuits, raw_counts_list, strict=True
@@ -198,9 +200,13 @@ def save_hardware_run_artifacts(
         y_pred.append(int(ps_eval["predicted_label"]))
         y_prob.append(float(ps_eval["p1"]))
         par_ids.append(str(entry["par_id"]))
-        families.append(str(entry["familia"]))
+        fam_name = str(entry["familia"])
+        families.append(fam_name)
+        family_buckets[fam_name].append(idx)
+        if "n_qubits" in entry:
+            family_qubits[fam_name].add(int(entry["n_qubits"]))
         all_surv.append(float(ps_eval["post_selection_rate"]))
-        surv_by_family[str(entry["familia"])].append(float(ps_eval["post_selection_rate"]))
+        surv_by_family[fam_name].append(float(ps_eval["post_selection_rate"]))
         surv_entry: dict[str, Any] = {
             "valid_shots": ps_eval["valid_shots"],
             "shots": ps_eval["shots"],
@@ -253,6 +259,53 @@ def save_hardware_run_artifacts(
         fam: float(np.mean(vals)) for fam, vals in sorted(surv_by_family.items())
     }
     mean_ps_rate = float(np.mean(all_surv))
+
+    details_by_family: dict[str, dict[str, Any]] = {}
+    for fam_name in sorted(family_buckets):
+        idxs = family_buckets[fam_name]
+        f_y_true = [y_true[i] for i in idxs]
+        f_y_pred = [y_pred[i] for i in idxs]
+        f_y_prob = [y_prob[i] for i in idxs]
+        f_par_ids = [par_ids[i] for i in idxs]
+        f_surv = [all_surv[i] for i in idxs]
+        f_inconclusive = sum(
+            1 for i in idxs if item_records[i]["post_selection_summary"]["inconclusive"]
+        )
+        f_glob = compute_metrics(f_y_true, f_y_pred, y_prob=f_y_prob, par_ids=f_par_ids)
+        f_ci_bacc = block_bootstrap_ci(
+            f_y_true,
+            f_y_pred,
+            f_par_ids,
+            metric_fn=balanced_accuracy,
+            n_resamples=bootstrap_resamples,
+            confidence=bootstrap_confidence,
+            seed=seed,
+        )
+        f_ci_pair = block_bootstrap_ci(
+            f_y_true,
+            f_y_pred,
+            f_par_ids,
+            metric_fn=pair_accuracy,
+            n_resamples=bootstrap_resamples,
+            confidence=bootstrap_confidence,
+            seed=seed,
+        )
+        q_vals = sorted(family_qubits.get(fam_name, set()))
+        details_by_family[fam_name] = {
+            "n": int(f_glob["n"]),
+            "n_pairs": len(set(f_par_ids)),
+            "n_qubits": q_vals[0] if len(q_vals) == 1 else q_vals,
+            "balanced_accuracy": f_glob["balanced_accuracy"],
+            "pair_accuracy": f_glob["pair_accuracy"],
+            "f1_macro": f_glob["f1_macro"],
+            "log_loss": f_glob["log_loss"],
+            "taxa_pos_selecao": float(np.mean(f_surv)),
+            "inconclusive_count": int(f_inconclusive),
+            "ic": {
+                "balanced_accuracy": f_ci_bacc.to_dict(),
+                "pair_accuracy": f_ci_pair.to_dict(),
+            },
+        }
 
     metrics_by_partition: dict[str, dict[str, Any]] = {}
     if partition_buckets:
@@ -314,6 +367,7 @@ def save_hardware_run_artifacts(
         "inconclusive_count": int(inconclusive_count),
         "taxa_pos_selecao_por_familia": ps_by_family,
         "taxa_pos_selecao_por_item": surv_by_item,
+        "detalhes_por_familia": details_by_family,
     }
     if metrics_by_partition:
         metadata["metricas_por_particao"] = metrics_by_partition
@@ -435,7 +489,12 @@ def run_noisy_simulation(
     if shots <= 0:
         raise ValueError(f"shots must be positive, got {shots!r}")
 
-    target_backend = backend if backend is not None else FakeManilaV2()
+    if backend is not None:
+        target_backend = backend
+    elif int(manifest.get("max_qubits", 3)) > 5:
+        target_backend = FakeGuadalupeV2()
+    else:
+        target_backend = FakeManilaV2()
     backend_label = f"aer_noisy:{getattr(target_backend, 'name', type(target_backend).__name__)}"
 
     pass_manager = generate_preset_pass_manager(
