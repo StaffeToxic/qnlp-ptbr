@@ -1,0 +1,85 @@
+{
+  "backend": "qiskit-aer-noisy-fake_brisbane",
+  "data": "2026-12-15T05:42:00Z",
+  "experiment": "base-fixture",
+  "git_commit": "d415349000000000000000000000000000000000",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.5625,
+      "lower": 0.438,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 0.688
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.292,
+      "lower": 0.125,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 0.458
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "max_qubits": 10,
+    "n_layers": 1,
+    "n_params": 82,
+    "taxa_pos_selecao_por_familia": {
+      "adjetivo": 0.105,
+      "negacao": 0.035,
+      "svo": 0.198
+    }
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.5625,
+    "f1_macro": 0.558,
+    "log_loss": 0.692,
+    "pair_accuracy": 0.292
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.5625,
+      "f1_macro": 0.560,
+      "log_loss": 0.690,
+      "n": 16,
+      "pair_accuracy": 0.250
+    },
+    "negacao": {
+      "balanced_accuracy": 0.500,
+      "f1_macro": 0.495,
+      "log_loss": 0.720,
+      "n": 16,
+      "pair_accuracy": 0.125
+    },
+    "svo": {
+      "balanced_accuracy": 0.625,
+      "f1_macro": 0.620,
+      "log_loss": 0.666,
+      "n": 16,
+      "pair_accuracy": 0.500
+    }
+  },
+  "modelo": "quantum_noisy",
+  "n": 48,
+  "origem": "ruidoso",
+  "schema_version": 1,
+  "semente": 42,
+  "shots": 1024,
+  "split": "standard",
+  "taxa_pos_selecao": 0.113,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

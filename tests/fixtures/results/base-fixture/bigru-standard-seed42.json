@@ -1,0 +1,78 @@
+{
+  "backend": "pytorch-bigru-cpu",
+  "data": "2026-12-15T05:44:00Z",
+  "experiment": "base-fixture",
+  "git_commit": "d415349000000000000000000000000000000000",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.9375,
+      "lower": 0.854,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 1.000
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.875,
+      "lower": 0.708,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 1.000
+    }
+  },
+  "job_id": null,
+  "metadata": {
+    "n_params": 522
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 0.9375,
+    "f1_macro": 0.937,
+    "log_loss": 0.182,
+    "pair_accuracy": 0.875
+  },
+  "metricas_por_familia": {
+    "adjetivo": {
+      "balanced_accuracy": 0.9375,
+      "f1_macro": 0.937,
+      "log_loss": 0.175,
+      "n": 16,
+      "pair_accuracy": 0.875
+    },
+    "negacao": {
+      "balanced_accuracy": 0.875,
+      "f1_macro": 0.874,
+      "log_loss": 0.240,
+      "n": 16,
+      "pair_accuracy": 0.750
+    },
+    "svo": {
+      "balanced_accuracy": 1.000,
+      "f1_macro": 1.000,
+      "log_loss": 0.130,
+      "n": 16,
+      "pair_accuracy": 1.000
+    }
+  },
+  "modelo": "bigru",
+  "n": 48,
+  "origem": "exato",
+  "schema_version": 1,
+  "semente": 42,
+  "shots": null,
+  "split": "standard",
+  "taxa_pos_selecao": null,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

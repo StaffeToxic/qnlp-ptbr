@@ -235,7 +235,40 @@ def build_parser() -> argparse.ArgumentParser:
         )
 
     subparsers.add_parser("freeze", help="Freeze shallow circuits for hardware demonstration.")
-    subparsers.add_parser("report", help="Generate figures and update the README results block.")
+    report_sub = subparsers.add_parser(
+        "report",
+        help="Generate figures (SVG) and update the README results block.",
+    )
+    report_sub.add_argument(
+        "--check",
+        action="store_true",
+        help="Fail with exit code 1 if any generated figure or README block is outdated.",
+    )
+    report_sub.add_argument(
+        "--results-dir",
+        default="results",
+        help="Directory containing validated result JSON files (default: results).",
+    )
+    report_sub.add_argument(
+        "--figures-dir",
+        default="docs/figures",
+        help="Output directory for generated SVG figures (default: docs/figures).",
+    )
+    report_sub.add_argument(
+        "--readme",
+        default="README.md",
+        help="Path to README.md to update between results markers (default: README.md).",
+    )
+    report_sub.add_argument(
+        "--lexicon",
+        default="data/lexicon.yaml",
+        help="Path to lexicon YAML for concept figures (default: data/lexicon.yaml).",
+    )
+    report_sub.add_argument(
+        "--allow-empty-results",
+        action="store_true",
+        help="Generate concept Figures 1-2 even when results_dir has no JSON files yet.",
+    )
 
     return parser
 
@@ -260,6 +293,44 @@ def main(argv: Sequence[str] | None = None) -> int:
             seeds_override=args.seeds,
             shots_override=args.shots,
             out_dir_override=Path(args.out_dir) if args.out_dir else None,
+        )
+        return 0
+
+    if args.command == "report":
+        from qnlp_ptbr.report import DirtyResultError, ReportError, generate_report
+        from qnlp_ptbr.results import ResultValidationError
+
+        try:
+            summary = generate_report(
+                results_dir=Path(args.results_dir),
+                figures_dir=Path(args.figures_dir),
+                readme_path=Path(args.readme),
+                lexicon_path=Path(args.lexicon),
+                check=bool(args.check),
+                require_results=not bool(args.allow_empty_results),
+            )
+        except ResultValidationError as exc:
+            print(f"Erro de validação de resultado: {exc}", file=sys.stderr)
+            return 2
+        except (DirtyResultError, ReportError) as exc:
+            print(f"Erro ao gerar relatório: {exc}", file=sys.stderr)
+            return 1
+
+        if args.check:
+            if summary.is_up_to_date:
+                print(
+                    f"Relatório atualizado ({len(summary.figures)} figura(s), "
+                    f"{summary.n_results} resultado(s))."
+                )
+                return 0
+            print("Relatório desatualizado. Arquivos divergentes ou ausentes:", file=sys.stderr)
+            for path in summary.outdated:
+                print(f"  - {path}", file=sys.stderr)
+            return 1
+
+        print(
+            f"Relatório gerado: {len(summary.figures)} figura(s) SVG "
+            f"({summary.n_results} resultado(s))."
         )
         return 0
 

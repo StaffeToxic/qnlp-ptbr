@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" font-family="DejaVu Sans, Arial, sans-serif">
+  <title>Par mínimo contrastivo com papéis gramaticais coloridos</title>
+  <desc>Comparação entre "Ana ajuda Bia" e "Bia ajuda Ana": mesmas palavras com papéis de sujeito e objeto invertidos na paleta Okabe-Ito.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="320" fill="#ffffff" />
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Par mínimo contrastivo: mesmas palavras, papéis invertidos</text>
+  <rect x="24" y="46" width="772" height="98" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="42" y="70" font-size="12" font-weight="bold" fill="#0f172a">Frase A (classe 1 — relação canônica)</text>
+  <rect x="42" y="78" width="130" height="62" rx="10" fill="#0072B2" />
+  <text x="107" y="104" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Ana</text>
+  <text x="107" y="122" text-anchor="middle" font-size="11" fill="#ffffff">Sujeito (n)</text>
+  <line x1="176" y1="109" x2="212" y2="109" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="218" y="78" width="130" height="62" rx="10" fill="#E69F00" />
+  <text x="283" y="104" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">ajuda</text>
+  <text x="283" y="122" text-anchor="middle" font-size="11" fill="#0f172a">Verbo (n.r · s · n.l)</text>
+  <line x1="352" y1="109" x2="388" y2="109" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="394" y="78" width="130" height="62" rx="10" fill="#009E73" />
+  <text x="459" y="104" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Bia</text>
+  <text x="459" y="122" text-anchor="middle" font-size="11" fill="#ffffff">Objeto (n)</text>
+  <text x="550" y="102" font-size="12" font-weight="bold" fill="#0f172a">Ação: Ana → Bia</text>
+  <text x="550" y="122" font-size="11" fill="#475569">BoW vê o mesmo vetor nas duas frases</text>
+  <rect x="24" y="158" width="772" height="98" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="42" y="182" font-size="12" font-weight="bold" fill="#0f172a">Frase B (classe 0 — papéis invertidos)</text>
+  <rect x="42" y="190" width="130" height="62" rx="10" fill="#0072B2" />
+  <text x="107" y="216" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Bia</text>
+  <text x="107" y="234" text-anchor="middle" font-size="11" fill="#ffffff">Sujeito (n)</text>
+  <line x1="176" y1="221" x2="212" y2="221" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="218" y="190" width="130" height="62" rx="10" fill="#E69F00" />
+  <text x="283" y="216" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">ajuda</text>
+  <text x="283" y="234" text-anchor="middle" font-size="11" fill="#0f172a">Verbo (n.r · s · n.l)</text>
+  <line x1="352" y1="221" x2="388" y2="221" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="394" y="190" width="130" height="62" rx="10" fill="#009E73" />
+  <text x="459" y="216" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Ana</text>
+  <text x="459" y="234" text-anchor="middle" font-size="11" fill="#ffffff">Objeto (n)</text>
+  <text x="550" y="214" font-size="12" font-weight="bold" fill="#0f172a">Ação: Bia → Ana</text>
+  <text x="550" y="234" font-size="11" fill="#475569">DisCoCat conecta os blocos em fios trocados</text>
+  <rect x="120" y="276" width="14" height="14" rx="3" fill="#0072B2" />
+  <text x="140" y="288" font-size="11" fill="#0f172a">Sujeito (n)</text>
+  <rect x="260" y="276" width="14" height="14" rx="3" fill="#E69F00" />
+  <text x="280" y="288" font-size="11" fill="#0f172a">Verbo (n.r · s · n.l)</text>
+  <rect x="440" y="276" width="14" height="14" rx="3" fill="#009E73" />
+  <text x="460" y="288" font-size="11" fill="#0f172a">Objeto (n)</text>
+  <rect x="570" y="276" width="14" height="14" rx="3" fill="#D55E00" />
+  <text x="590" y="288" font-size="11" fill="#0f172a">Negação</text>
+  <rect x="670" y="276" width="14" height="14" rx="3" fill="#CC79A7" />
+  <text x="690" y="288" font-size="11" fill="#0f172a">Modificador</text>
+</svg>
