@@ -1,0 +1,135 @@
+{
+  "backend": "aer_noisy:fake_manila",
+  "data": "2026-12-15T09:02:14Z",
+  "experiment": "hardware_svo",
+  "git_commit": "8cbec50b70d715891d1517e85718cb48d57dbbb4",
+  "git_dirty": false,
+  "ic": {
+    "balanced_accuracy": {
+      "confidence": 0.95,
+      "estimate": 1.0,
+      "lower": 1.0,
+      "n_blocks": 4,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 1.0
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 1.0,
+      "lower": 1.0,
+      "n_blocks": 4,
+      "n_resamples": 5000,
+      "seed": 42,
+      "upper": 1.0
+    }
+  },
+  "job_id": "local-noisy-2026-12-15-noisy",
+  "metadata": {
+    "frozen_at": "2026-12-15T09:00:40Z",
+    "frozen_manifest_commit": "c02786a734e0d94937eaa06642c6e3c6d1c4d4d9",
+    "frozen_manifest_committed": true,
+    "frozen_manifest_sha256": "e99af7b1fb7c321f023175fca35a9d569f961efe8113c22c5759aec688263a8c",
+    "inconclusive_count": 0,
+    "min_valid_shots": 100,
+    "n_circuits": 8,
+    "run_id": "2026-12-15-noisy",
+    "sc005_hardware_status": "Real IBM QPU submission requires explicit maintainer approval and QISKIT_IBM_TOKEN (research.md D8 / analysis.md A1); offline noisy simulation published per SC-005.",
+    "simulated_device": "fake_manila",
+    "taxa_pos_selecao_por_familia": {
+      "svo": 0.2008056640625
+    },
+    "taxa_pos_selecao_por_item": {
+      "item-0073": {
+        "inconclusive": false,
+        "p1": 0.8085106382978723,
+        "post_selection_rate": 0.149169921875,
+        "shots": 4096,
+        "valid_shots": 611
+      },
+      "item-0074": {
+        "inconclusive": false,
+        "p1": 0.4065155807365439,
+        "post_selection_rate": 0.17236328125,
+        "shots": 4096,
+        "valid_shots": 706
+      },
+      "item-0121": {
+        "inconclusive": false,
+        "p1": 0.6691729323308271,
+        "post_selection_rate": 0.162353515625,
+        "shots": 4096,
+        "valid_shots": 665
+      },
+      "item-0122": {
+        "inconclusive": false,
+        "p1": 0.2786596119929453,
+        "post_selection_rate": 0.27685546875,
+        "shots": 4096,
+        "valid_shots": 1134
+      },
+      "item-0217": {
+        "inconclusive": false,
+        "p1": 0.7846332945285215,
+        "post_selection_rate": 0.209716796875,
+        "shots": 4096,
+        "valid_shots": 859
+      },
+      "item-0218": {
+        "inconclusive": false,
+        "p1": 0.45590994371482174,
+        "post_selection_rate": 0.130126953125,
+        "shots": 4096,
+        "valid_shots": 533
+      },
+      "item-0229": {
+        "inconclusive": false,
+        "p1": 0.71658615136876,
+        "post_selection_rate": 0.151611328125,
+        "shots": 4096,
+        "valid_shots": 621
+      },
+      "item-0230": {
+        "inconclusive": false,
+        "p1": 0.38662991040661615,
+        "post_selection_rate": 0.354248046875,
+        "shots": 4096,
+        "valid_shots": 1451
+      }
+    },
+    "transpiler_optimization_level": 1
+  },
+  "metricas_globais": {
+    "balanced_accuracy": 1.0,
+    "f1_macro": 1.0,
+    "log_loss": 0.391985695988982,
+    "pair_accuracy": 1.0
+  },
+  "metricas_por_familia": {
+    "svo": {
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.391985695988982,
+      "n": 8,
+      "pair_accuracy": 1.0
+    }
+  },
+  "modelo": "quantum_noisy",
+  "n": 8,
+  "origem": "ruidoso",
+  "schema_version": 1,
+  "semente": 42,
+  "shots": 4096,
+  "split": "standard",
+  "taxa_pos_selecao": 0.2008056640625,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}

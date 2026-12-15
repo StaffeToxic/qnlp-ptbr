@@ -1,0 +1,322 @@
+{
+  "backend": "aer_noisy:fake_manila",
+  "executed_at": "2026-12-15T09:02:14Z",
+  "items": [
+    {
+      "familia": "svo",
+      "frase": "professora ensina aluna",
+      "item_id": "item-0073",
+      "par_id": "F07-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 117,
+          "1": 494
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8085106382978723,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.149169921875,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 611
+      },
+      "raw_counts": {
+        "000": 117,
+        "001": 420,
+        "010": 494,
+        "011": 1258,
+        "100": 333,
+        "101": 685,
+        "110": 213,
+        "111": 576
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "aluna ensina professora",
+      "item_id": "item-0074",
+      "par_id": "F07-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 419,
+          "1": 287
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.4065155807365439,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.17236328125,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 706
+      },
+      "raw_counts": {
+        "000": 419,
+        "001": 611,
+        "010": 287,
+        "011": 315,
+        "100": 220,
+        "101": 295,
+        "110": 782,
+        "111": 1167
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "técnico conserta sensor",
+      "item_id": "item-0121",
+      "par_id": "F11-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 220,
+          "1": 445
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.6691729323308271,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.162353515625,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 665
+      },
+      "raw_counts": {
+        "000": 220,
+        "001": 716,
+        "010": 445,
+        "011": 513,
+        "100": 545,
+        "101": 1137,
+        "110": 201,
+        "111": 319
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "sensor conserta técnico",
+      "item_id": "item-0122",
+      "par_id": "F11-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 818,
+          "1": 316
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.2786596119929453,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.27685546875,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1134
+      },
+      "raw_counts": {
+        "000": 818,
+        "001": 740,
+        "010": 316,
+        "011": 276,
+        "100": 646,
+        "101": 421,
+        "110": 291,
+        "111": 588
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "Ana orienta Bia",
+      "item_id": "item-0217",
+      "par_id": "F19-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 185,
+          "1": 674
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7846332945285215,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.209716796875,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 859
+      },
+      "raw_counts": {
+        "000": 185,
+        "001": 1190,
+        "010": 674,
+        "011": 363,
+        "100": 145,
+        "101": 809,
+        "110": 458,
+        "111": 272
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "Bia orienta Ana",
+      "item_id": "item-0218",
+      "par_id": "F19-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 290,
+          "1": 243
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.45590994371482174,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.130126953125,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 533
+      },
+      "raw_counts": {
+        "000": 290,
+        "001": 245,
+        "010": 243,
+        "011": 166,
+        "100": 936,
+        "101": 889,
+        "110": 742,
+        "111": 585
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "Carlos acompanha Daniel",
+      "item_id": "item-0229",
+      "par_id": "F20-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 176,
+          "1": 445
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.71658615136876,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.151611328125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 621
+      },
+      "raw_counts": {
+        "000": 176,
+        "001": 348,
+        "010": 445,
+        "011": 1499,
+        "100": 232,
+        "101": 784,
+        "110": 149,
+        "111": 463
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "Daniel acompanha Carlos",
+      "item_id": "item-0230",
+      "par_id": "F20-svo",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 890,
+          "1": 561
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.38662991040661615,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.354248046875,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1451
+      },
+      "raw_counts": {
+        "000": 890,
+        "001": 137,
+        "010": 561,
+        "011": 111,
+        "100": 423,
+        "101": 113,
+        "110": 1573,
+        "111": 288
+      },
+      "rotulo": 0
+    }
+  ],
+  "job_id": "local-noisy-2026-12-15-noisy",
+  "origem": "ruidoso",
+  "run_id": "2026-12-15-noisy",
+  "shots": 4096
+}
