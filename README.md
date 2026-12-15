@@ -4,11 +4,11 @@
 
 O projeto transforma frases curtas em português em circuitos quânticos para testar se a gramática ajuda um modelo a identificar **quem fez o quê**. Cada frase recebe um rótulo de verdadeiro ou falso pelas regras de um mundo fictício.
 
-Na divisão padrão, a BiGRU, uma rede neural clássica que considera a ordem das palavras, empatou com o modelo quântico. O computador quântico da IBM demonstrou o fluxo de classificação em uma pequena amostra. As medidas estão em [Resultados](#resultados).
+Quando a estrutura gramatical é removida ou suas ligações são embaralhadas, o desempenho do modelo quântico fica no nível do acaso. Com famílias de construção inteiras fora do treino, o modelo gramatical clássico generalizou ligeiramente melhor que a BiGRU na média, e o modelo quântico ficou atrás. Na divisão padrão, a BiGRU, uma rede neural clássica que considera a ordem das palavras, ficou à frente na média. As duas execuções na IBM demonstraram o fluxo em hardware. As medidas estão em [Resultados](#resultados).
 
 ### English Summary
 
-qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. The task is to decide whether a sentence matches a fact in a controlled dataset of 240 sentences. A classical BiGRU tied the quantum model on the standard split. An IBM hardware run demonstrated the workflow on a small, preselected sample. The study makes no claim of quantum advantage.
+qnlp-ptbr turns short Brazilian Portuguese sentences into quantum circuits whose connections reflect grammatical roles. The quantum model performs at chance level when grammatical structure is removed or shuffled. On held-out construction families, the grammar-based classical model slightly outperformed the BiGRU on average, and the quantum model scored lower. The BiGRU led on the standard split. Two IBM hardware runs demonstrated the workflow on small samples.
 
 ## A pergunta
 
@@ -51,7 +51,14 @@ flowchart LR
 
 Os modelos foram comparados nas mesmas divisões de dados. A **acurácia balanceada** dá o mesmo peso às taxas de acerto das frases verdadeiras e falsas. A **acurácia por par** só conta um par como correto quando o modelo acerta as duas frases. O gráfico por família separa as origens das medições e mostra a incerteza.
 
-Em 15 de dezembro de 2026, os circuitos da amostra foram executados no processador **`ibm_fez`** da IBM, job **`dcgn180o52fc73849gf0`**. Consulte a linha de origem `hardware` na tabela gerada para ver o tamanho da amostra, a acurácia e a taxa de pós-seleção. **Pós-seleção** é a fração de repetições cujas medições atendem aos critérios do circuito e entram no cálculo da previsão. O [registro da execução](hardware/runs/2026-12-15-hardware) guarda as contagens brutas e os circuitos executados.
+**Pós-seleção** é a fração de repetições cujas medições atendem aos critérios do circuito e entram no cálculo da previsão.
+
+Em 15 de dezembro de 2026, a IBM executou duas amostras de frases com sujeito, verbo e objeto (SVO), com circuitos de 3 qubits por frase antes da adaptação ao processador.
+
+- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases com parâmetros congelados antes do treino final. A classificação ficou acima do acaso. [Acurácia balanceada e pós-seleção da v1](hardware/runs/2026-12-15-hardware/result.json).
+- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases com o modelo final, semente 0: 24 de treino, 8 de validação e 8 de teste. O modelo acertou todas as frases em cada partição. Cerca de um quarto das repetições passou pela pós-seleção. [Métricas globais e por partição da v2](hardware/runs/hw-v2/result.json).
+
+As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram a execução desses circuitos em hardware.
 
 <!-- results:start -->
 ![Gráfico de barras de acurácia balanceada global e por família comparando 8 séries de modelos (exato, shots) com intervalos de confiança e linha de acaso em 0,50.](docs/figures/fig3_resultados.svg)
@@ -442,14 +449,14 @@ O último comando recria o gráfico e a tabela a partir dos resultados versionad
 ## Limites
 
 - **Dados controlados.** São 240 frases feitas com um vocabulário pequeno e regras explícitas de um mundo fictício. O desempenho nesse conjunto tem alcance limitado para textos do cotidiano.
-- **Comparação clássica.** A BiGRU empatou na divisão padrão. As comparações com novas construções e palavras são feitas em divisões próprias. O estudo não sustenta uma alegação de vantagem quântica.
-- **Hardware como demonstração.** A IBM executou uma pequena amostra de frases com sujeito, verbo e objeto, escolhida antes da execução. Só parte das repetições passou pela pós-seleção. O resultado descreve essa amostra.
+- **Comparação clássica.** A BiGRU ficou à frente na média da divisão padrão. As comparações com novas construções e palavras são feitas em divisões próprias. O estudo não sustenta uma alegação de vantagem quântica.
+- **Hardware como demonstração.** As duas rodadas da IBM avaliaram circuitos rasos de frases com sujeito, verbo e objeto. Só parte das repetições passou pela pós-seleção. O resultado descreve essa amostra.
 
 ### Perguntas de compreensão
 
 1. O que o projeto tenta descobrir ao transformar frases em circuitos?
 2. Por que “Ana ajuda Bia” e “Bia ajuda Ana” viram circuitos diferentes?
-3. Qual foi o resultado da comparação com a BiGRU na divisão padrão e o que a execução na IBM demonstrou?
+3. O que aconteceu quando a estrutura gramatical foi removida ou embaralhada, e qual foi o alcance das execuções na IBM?
 
 **SC-007 — UNVERIFIED.** Falta aplicar as perguntas a duas pessoas leigas que tenham lido apenas este README.
 

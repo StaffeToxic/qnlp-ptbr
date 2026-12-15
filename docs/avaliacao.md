@@ -4,7 +4,7 @@
 
 As 240 frases foram construídas a partir dos fatos de um [mundo fictício](../data/world.yaml). Na divisão padrão, os dois itens de cada par ficam juntos no treino, na validação ou no teste. Em outras divisões, famílias de construções ou palavras inteiras ficam de fora do treino para testar a generalização.
 
-A comparação inclui modelos clássicos que contam palavras ou sequências curtas, um modelo clássico que usa o mesmo diagrama gramatical e uma BiGRU, rede que leva em conta a ordem das palavras. O estudo também testa versões do modelo quântico com as ligações embaralhadas ou com a ordem ignorada para investigar o papel da estrutura. A BiGRU empatou com o modelo quântico na divisão padrão.
+A comparação inclui modelos clássicos que contam palavras ou sequências curtas, um modelo clássico que usa o mesmo diagrama gramatical e uma BiGRU, rede que leva em conta a ordem das palavras. O estudo também testa versões do modelo quântico com as ligações embaralhadas ou com a ordem ignorada para investigar o papel da estrutura. A BiGRU ficou à frente na média da divisão padrão. Nas famílias retidas, o modelo gramatical clássico ficou ligeiramente à frente da BiGRU na média, e o quântico ficou atrás.
 
 ## Como interpretar as medidas
 
@@ -13,13 +13,18 @@ A comparação inclui modelos clássicos que contam palavras ou sequências curt
 - **Intervalo de confiança.** Indica a incerteza da estimativa ao reamostrar pares inteiros. Uma amostra pequena limita a precisão.
 - **Pós-seleção.** É a quantidade de repetições aceitas dividida pelo total de repetições. Ela mede quanto das medições contribuiu para a previsão. A coluna `n` informa quantas frases foram avaliadas.
 
-A [tabela e o gráfico gerados no README](../README.md#resultados) identificam a origem de cada medida. O simulador exato calcula as probabilidades do circuito. O simulador por amostragem imita repetições individuais, e o simulador ruidoso acrescenta um modelo de erros. A linha de hardware vem de medições em um processador quântico real.
+A [tabela e o gráfico gerados no README](../README.md#resultados) identificam a origem de cada medida. O simulador exato calcula as probabilidades do circuito. O simulador por amostragem imita repetições individuais, e o simulador ruidoso acrescenta um modelo de erros. As duas execuções em hardware estão registradas nos arquivos abaixo.
 
-## Execução na IBM
+## Execuções na IBM
 
-Em 15 de dezembro de 2026, o processador `ibm_fez` executou os circuitos congelados de uma amostra de frases com sujeito, verbo e objeto. O identificador do job é `dcgn180o52fc73849gf0`. Consulte a linha `hardware` do [bloco de resultados](../README.md#resultados) para a acurácia balanceada, a pós-seleção e o tamanho da amostra.
+Em 15 de dezembro de 2026, a IBM executou duas amostras de frases com sujeito, verbo e objeto (SVO), com circuitos de 3 qubits por frase antes da adaptação ao processador.
 
-O [registro da execução](../hardware/runs/2026-12-15-hardware) contém os metadados, os circuitos adaptados ao processador e as contagens brutas por frase. A execução demonstra o fluxo em hardware com uma amostra pequena.
+- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases com parâmetros congelados antes do treino final. A classificação ficou acima do acaso. [Acurácia balanceada e pós-seleção da v1](../hardware/runs/2026-12-15-hardware/result.json).
+- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases com o modelo final, semente 0: 24 de treino, 8 de validação e 8 de teste. O modelo acertou todas as frases em cada partição. Cerca de um quarto das repetições passou pela pós-seleção. [Métricas globais e por partição da v2](../hardware/runs/hw-v2/result.json).
+
+As 8 frases de teste da v2 são uma amostra pequena. As duas rodadas demonstram a execução desses circuitos em hardware.
+
+Os diretórios das [rodadas v1](../hardware/runs/2026-12-15-hardware) e [v2](../hardware/runs/hw-v2) guardam os metadados, os circuitos adaptados a cada processador e as contagens brutas por frase.
 
 ## Reprodução local
 
