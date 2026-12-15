@@ -1,0 +1,143 @@
+{
+  "backend": "ibm_fez",
+  "executed_at": "2026-12-15T16:54:53Z",
+  "extra_metadata": {
+    "channel": "ibm_quantum_platform",
+    "dry_run": false
+  },
+  "frozen_at": "2026-12-15T09:00:40Z",
+  "frozen_manifest_commit": "c02786a734e0d94937eaa06642c6e3c6d1c4d4d9",
+  "frozen_manifest_committed": true,
+  "frozen_manifest_sha256": "e99af7b1fb7c321f023175fca35a9d569f961efe8113c22c5759aec688263a8c",
+  "job_id": "dcgn180o52fc73849gf0",
+  "origem": "hardware",
+  "run_id": "2026-12-15-hardware",
+  "seed_simulator": null,
+  "seed_transpiler": 42,
+  "shots": 4096,
+  "transpiled_circuits": [
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0073",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0073.qpy",
+      "qpy_sha256": "1000b084b020a7bff8bfa27be1f102f049f812c039abc038263d51080d365975",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0074",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0074.qpy",
+      "qpy_sha256": "cfec64e66f2aad4fdd8f02ea2a8c24e9fbfb0d3ba27edfce9a78f61a73846aa1",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0121",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0121.qpy",
+      "qpy_sha256": "9aa82f0d0638fb1d7ce73e4c18c50afcfca8d5c55a937626e7f08e0e8b6d3781",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0122",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0122.qpy",
+      "qpy_sha256": "db97cad4778f26ad600096598d31b6ab2b6afb17228cb452b51bbf50ab250442",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0217",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0217.qpy",
+      "qpy_sha256": "488a787942836044dbe0166ee29522723d8483d661e0390dc0fc10789af054ab",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0218",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0218.qpy",
+      "qpy_sha256": "03a83e8b6e156fa21e0a77e3ebb0d4286a639610343fb735485c88c51dd6ab15",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0229",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0229.qpy",
+      "qpy_sha256": "673e3a9809cd7ee5fa6ef77bcbe08e46ca69924fc18cee0dd2670a7004f5e726",
+      "size": 48
+    },
+    {
+      "count_ops": {
+        "cz": 4,
+        "measure": 5,
+        "rz": 24,
+        "sx": 15
+      },
+      "depth": 29,
+      "item_id": "item-0230",
+      "num_qubits": 156,
+      "qpy_path": "transpiled/item-0230.qpy",
+      "qpy_sha256": "5ef39be00d2f4dbd7197ef8bd959061fa939148c1af5144f22ae7c876829bbac",
+      "size": 48
+    }
+  ],
+  "transpiler_optimization_level": 1,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
