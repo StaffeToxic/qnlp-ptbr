@@ -281,6 +281,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Directory containing hardware/runs/*/result.json (default: <readme_dir>/hardware/runs).",
     )
     report_sub.add_argument(
+        "--hardware-job-figures",
+        action="store_true",
+        help="Gera somente as figuras offline dos jobs em <figures-dir>/hardware.",
+    )
+    report_sub.add_argument(
         "--allow-empty-results",
         action="store_true",
         help="Generate concept Figures 1-2 even when results_dir has no JSON files yet.",
@@ -313,6 +318,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "report":
+        if args.hardware_job_figures:
+            from qnlp_ptbr.hardware.job_figures import generate_job_figures
+
+            runs = (Path(args.hardware_runs_dir) if args.hardware_runs_dir
+                    else Path(args.readme).parent / "hardware" / "runs")
+            try:
+                files, outdated = generate_job_figures(
+                    runs, Path(args.figures_dir) / "hardware", check=args.check,
+                )
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"Erro nas figuras de hardware: {exc}", file=sys.stderr)
+                return 1
+            if outdated:
+                for path in outdated:
+                    print(f"Figura ausente ou desatualizada: {path}", file=sys.stderr)
+                return 1
+            print(f"Figuras de hardware {'verificadas' if args.check else 'geradas'}: {len(files)}.")
+            return 0
+
         from qnlp_ptbr.report import DirtyResultError, ReportError, generate_report
         from qnlp_ptbr.results import ResultValidationError
 
