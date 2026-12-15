@@ -1,0 +1,307 @@
+schema_version: 1
+decision: D7a
+selection_split: standard
+selection_partition: val
+selection_seed: 0
+grid:
+  lr:
+  - 0.03
+  - 0.1
+  - 0.3
+  epochs:
+  - 40
+  - 80
+  batch_size: 16
+selected:
+  discocat_tensor:
+    lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.958333
+    val_loss: 0.549036
+    train_balanced_accuracy: 1.0
+    train_loss: 0.002925
+    elapsed_s_seed0: 9.37
+  bigru:
+    lr: 0.1
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.9375
+    val_loss: 0.209007
+    train_balanced_accuracy: 1.0
+    train_loss: 0.000245
+    elapsed_s_seed0: 0.76
+  quantum_exact:
+    lr: 0.1
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.979167
+    val_loss: 0.155728
+    train_balanced_accuracy: 0.993056
+    train_loss: 0.118396
+    elapsed_s_seed0: 129.58
+  ablation_scrambled_structure:
+    lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.735331
+    train_balanced_accuracy: 0.548611
+    train_loss: 0.894142
+    elapsed_s_seed0: 75.31
+  ablation_order_ignored:
+    lr: 0.03
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.707115
+    train_balanced_accuracy: 0.5
+    train_loss: 0.728937
+    elapsed_s_seed0: 50.27
+trials:
+  discocat_tensor:
+  - lr: 0.03
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.701245
+    train_balanced_accuracy: 0.5
+    train_loss: 0.718427
+    elapsed_s: 9.49
+  - lr: 0.1
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.682757
+    train_balanced_accuracy: 0.631944
+    train_loss: 0.625597
+    elapsed_s: 9.31
+  - lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.958333
+    val_loss: 0.549036
+    train_balanced_accuracy: 1.0
+    train_loss: 0.002925
+    elapsed_s: 9.37
+  - lr: 0.03
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.701245
+    train_balanced_accuracy: 0.5
+    train_loss: 0.718427
+    elapsed_s: 18.27
+  - lr: 0.1
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.682757
+    train_balanced_accuracy: 0.631944
+    train_loss: 0.625597
+    elapsed_s: 18.29
+  - lr: 0.3
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.958333
+    val_loss: 0.549036
+    train_balanced_accuracy: 1.0
+    train_loss: 0.002925
+    elapsed_s: 17.84
+  bigru:
+  - lr: 0.03
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.895833
+    val_loss: 0.28962
+    train_balanced_accuracy: 1.0
+    train_loss: 0.001659
+    elapsed_s: 0.76
+  - lr: 0.1
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.9375
+    val_loss: 0.209007
+    train_balanced_accuracy: 1.0
+    train_loss: 0.000245
+    elapsed_s: 0.76
+  - lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.895833
+    val_loss: 0.437404
+    train_balanced_accuracy: 0.847222
+    train_loss: 0.43281
+    elapsed_s: 0.77
+  - lr: 0.03
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.895833
+    val_loss: 0.28962
+    train_balanced_accuracy: 1.0
+    train_loss: 0.001659
+    elapsed_s: 1.77
+  - lr: 0.1
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.9375
+    val_loss: 0.209007
+    train_balanced_accuracy: 1.0
+    train_loss: 0.000245
+    elapsed_s: 1.59
+  - lr: 0.3
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.895833
+    val_loss: 0.437404
+    train_balanced_accuracy: 0.847222
+    train_loss: 0.43281
+    elapsed_s: 1.52
+  quantum_exact:
+  - lr: 0.03
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.958333
+    val_loss: 0.199626
+    train_balanced_accuracy: 1.0
+    train_loss: 0.103116
+    elapsed_s: 63.27
+  - lr: 0.1
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.979167
+    val_loss: 0.175015
+    train_balanced_accuracy: 1.0
+    train_loss: 0.106754
+    elapsed_s: 61.97
+  - lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.5625
+    val_loss: 0.717322
+    train_balanced_accuracy: 0.486111
+    train_loss: 0.965623
+    elapsed_s: 64.63
+  - lr: 0.03
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.979167
+    val_loss: 0.165772
+    train_balanced_accuracy: 1.0
+    train_loss: 0.100788
+    elapsed_s: 119.83
+  - lr: 0.1
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.979167
+    val_loss: 0.155728
+    train_balanced_accuracy: 0.993056
+    train_loss: 0.118396
+    elapsed_s: 129.58
+  - lr: 0.3
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.5625
+    val_loss: 0.717322
+    train_balanced_accuracy: 0.486111
+    train_loss: 0.965623
+    elapsed_s: 147.52
+  ablation_scrambled_structure:
+  - lr: 0.03
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.541667
+    val_loss: 0.807544
+    train_balanced_accuracy: 0.701389
+    train_loss: 0.564698
+    elapsed_s: 77.36
+  - lr: 0.1
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.797581
+    train_balanced_accuracy: 0.597222
+    train_loss: 0.805169
+    elapsed_s: 75.42
+  - lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.735331
+    train_balanced_accuracy: 0.548611
+    train_loss: 0.894142
+    elapsed_s: 75.31
+  - lr: 0.03
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.541667
+    val_loss: 0.771947
+    train_balanced_accuracy: 0.652778
+    train_loss: 0.595661
+    elapsed_s: 144.67
+  - lr: 0.1
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.741702
+    train_balanced_accuracy: 0.638889
+    train_loss: 0.713668
+    elapsed_s: 143.76
+  - lr: 0.3
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.604167
+    val_loss: 0.735331
+    train_balanced_accuracy: 0.548611
+    train_loss: 0.894142
+    elapsed_s: 142.74
+  ablation_order_ignored:
+  - lr: 0.03
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.707115
+    train_balanced_accuracy: 0.5
+    train_loss: 0.728937
+    elapsed_s: 50.27
+  - lr: 0.1
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.852892
+    train_balanced_accuracy: 0.5
+    train_loss: 0.896062
+    elapsed_s: 50.06
+  - lr: 0.3
+    epochs: 40
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 1.007179
+    train_balanced_accuracy: 0.5
+    train_loss: 0.91652
+    elapsed_s: 50.15
+  - lr: 0.03
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.707115
+    train_balanced_accuracy: 0.5
+    train_loss: 0.728937
+    elapsed_s: 97.49
+  - lr: 0.1
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 0.817514
+    train_balanced_accuracy: 0.5
+    train_loss: 0.822104
+    elapsed_s: 97.09
+  - lr: 0.3
+    epochs: 80
+    batch_size: 16
+    val_balanced_accuracy: 0.5
+    val_loss: 1.007179
+    train_balanced_accuracy: 0.5
+    train_loss: 0.91652
+    elapsed_s: 97.39
+estimated_full_run_minutes: 122.5
