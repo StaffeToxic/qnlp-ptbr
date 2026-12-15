@@ -31,6 +31,7 @@ from qnlp_ptbr.hardware import (
     select_hardware_items,
     submit_frozen_circuits,
     verify_frozen_bundle,
+    verify_inconclusive_marks,
 )
 from qnlp_ptbr.hardware import submit_ibm
 from qnlp_ptbr.results import ResultValidationError, read_result, validate_result
@@ -522,9 +523,19 @@ def test_hardware_qubits_figure_and_multi_backend_comparison_report(tmp_path: Pa
     assert FIG_HARDWARE_QUBITS.is_file()
     raw_svg = FIG_HARDWARE_QUBITS.read_bytes()
     assert b"\r\n" not in raw_svg
-    root = ET.fromstring(raw_svg.decode("utf-8"))
+    svg_committed = raw_svg.decode("utf-8")
+    root = ET.fromstring(svg_committed)
     assert root.tag.endswith("svg")
     assert REPORT_HARDWARE_V3.is_file()
+    md_committed = REPORT_HARDWARE_V3.read_text(encoding="utf-8")
+
+    # All 7, 8, 9-qubit families are majority-inconclusive and must be visually marked.
+    verify_inconclusive_marks(svg_committed, md_committed, inconclusive_qubits=(7, 8, 9))
+
+    # Sabotage: an SVG drawn without the hatched inconclusive bar for 7q must fail the gate.
+    unmarked_svg = svg_committed.replace("inconclusive-bar-7q-", "solid-bar-7q-")
+    with pytest.raises(ValueError, match="7-qubit"):
+        verify_inconclusive_marks(unmarked_svg, md_committed, inconclusive_qubits=(7, 8, 9))
 
     # Verify multi-backend comparison with two distinct hw-v3-<backend> runs.
     runs_dir = tmp_path / "runs"
@@ -562,6 +573,8 @@ def test_hardware_qubits_figure_and_multi_backend_comparison_report(tmp_path: Pa
     assert "Comparação direta entre backends IBM no pacote v3" in rep.markdown
     assert "`ibm_fez`" in rep.markdown
     assert "`ibm_kingston`" in rep.markdown
+    assert "[inconclusivo]" in rep.markdown
     svg_text = fig_out.read_text(encoding="utf-8")
     assert "ibm_fez" in svg_text
     assert "ibm_kingston" in svg_text
+    verify_inconclusive_marks(svg_text, rep.markdown, inconclusive_qubits=(7, 8, 9))
