@@ -11,7 +11,7 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 1 — Setup
 
-- [ ] Q001 Setup em `pyproject.toml`, `uv.lock`, `LICENSE` (MIT, Anthony Oliveira), `src/qnlp_ptbr/__init__.py`,
+- [x] Q001 Setup em `pyproject.toml`, `uv.lock`, `LICENSE` (MIT, Anthony Oliveira), `src/qnlp_ptbr/__init__.py`,
   `src/qnlp_ptbr/cli.py`, `tests/conftest.py`, `README.md` (esqueleto nas seções da US5, com resumo em
   inglês e marcadores `<!-- results:start/end -->`), `docs/conceitos.md` (para leigos: frase → diagrama →
   circuito, com 1 diagrama Mermaid embutido também no README), `tests/contract/test_readme.py`.
@@ -22,12 +22,12 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 2 — US1 Gramática e dados (P1) 🎯 MVP
 
-- [ ] Q002 [US1] Léxico e analisador em `data/lexicon.yaml`, `src/qnlp_ptbr/grammar/`,
+- [x] Q002 [US1] Léxico e analisador em `data/lexicon.yaml`, `src/qnlp_ptbr/grammar/`,
   `tests/fixtures/gold.yaml`, `tests/unit/test_parser.py`, `docs/gramatica.md`. blockedBy=[Q001];
   conflictKeys=[grammar,lexicon,docs]; risco=médio. As 5 construções (research D3); gabarito com tipos
   esperados; rejeições `lexico`, `concordancia`, `ambigua`, `fora-da-gramatica` com motivo; teste sabotado
   (trocar o tipo do verbo transitivo no léxico faz o gabarito reprovar).
-- [ ] Q003 [US1] Micromundo, gerador e splits em `data/world.yaml`, `src/qnlp_ptbr/dataset/`,
+- [x] Q003 [US1] Micromundo, gerador e splits em `data/world.yaml`, `src/qnlp_ptbr/dataset/`,
   `data/dataset.jsonl`, `tests/unit/test_dataset.py`. blockedBy=[Q002]; conflictKeys=[dataset,data];
   risco=médio. ≥ 120 itens, ≥ 4 famílias (SC-002), pares mínimos, `regra_id` por item, sem duplicatas;
   checks anti-atalho (D4) como gate, sabotado com um corpus em que "não" só aparece na classe 0; 3
@@ -35,17 +35,17 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 3 — US2 Circuitos, treino e baselines (P1)
 
-- [ ] Q004 [P] [US2] Frase → circuito em `src/qnlp_ptbr/circuits.py`, `tests/integration/test_circuits.py`.
+- [x] Q004 [P] [US2] Frase → circuito em `src/qnlp_ptbr/circuits.py`, `tests/integration/test_circuits.py`.
   blockedBy=[Q002]; conflictKeys=[circuits]; risco=médio. Análise → diagrama lambeq → `RemoveCupsRewriter`
   → `IQPAnsatz`; "Ana ajuda Bia" e "Bia ajuda Ana" usam os mesmos símbolos de parâmetro em posições
   diferentes (teste); qubits por construção medidos e registrados (substitui as estimativas UNVERIFIED da
   R5b); frase acima do orçamento é excluída com motivo.
-- [ ] Q005 [P] [US2] Métricas, bootstrap e resultados em `src/qnlp_ptbr/evaluate/`, `src/qnlp_ptbr/results.py`,
+- [x] Q005 [P] [US2] Métricas, bootstrap e resultados em `src/qnlp_ptbr/evaluate/`, `src/qnlp_ptbr/results.py`,
   `tests/unit/test_metrics.py`, `tests/contract/test_results.py`. blockedBy=[Q001];
   conflictKeys=[evaluate,schema]; risco=baixo. Acurácia balanceada, por par, F1, log-loss contra valores
   calculados à mão; bootstrap em bloco por `par_id` reprodutível com semente; esquema do resultado (plan,
   decisão 4) validado; resultado sem `origem` reprova.
-- [ ] Q006 [US2] Treino e baselines em `src/qnlp_ptbr/models/quantum.py`, `src/qnlp_ptbr/models/baselines.py`,
+- [x] Q006 [US2] Treino e baselines em `src/qnlp_ptbr/models/quantum.py`, `src/qnlp_ptbr/models/baselines.py`,
   `src/qnlp_ptbr/cli.py` (`train`, `evaluate`), `configs/base.yaml`, `tests/integration/test_training.py`.
   blockedBy=[Q003,Q004,Q005]; conflictKeys=[models,cli]; risco=alto. Quântico exato e com shots; BoW,
   uni+bigramas, DisCoCat tensorial, BiGRU no mesmo split; treino curto num subconjunto supera o acaso;
@@ -53,7 +53,7 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 4 — US5 Página principal (P1, evolui com as histórias)
 
-- [ ] Q007 [P] [US5] Figuras e relatório em `src/qnlp_ptbr/report/`, `src/qnlp_ptbr/cli.py` (`report`),
+- [x] Q007 [P] [US5] Figuras e relatório em `src/qnlp_ptbr/report/`, `src/qnlp_ptbr/cli.py` (`report`),
   `docs/figures/`, `tests/contract/test_report.py`, `tests/fixtures/results/`. blockedBy=[Q004,Q005];
   conflictKeys=[report,readme,cli]; risco=médio. Figuras 1–3 da research D9 (Okabe-Ito, legenda, texto
   alternativo); bloco de resultados do README; `report --check`; teste sabotado: mudar um resultado de
@@ -61,7 +61,7 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 5 — US3 Generalização e ablações (P2)
 
-- [ ] Q008 [US3] Ablações e retenções em `src/qnlp_ptbr/models/ablations.py`, `configs/ablations.yaml`,
+- [x] Q008 [US3] Ablações e retenções em `src/qnlp_ptbr/models/ablations.py`, `configs/ablations.yaml`,
   `tests/integration/test_ablations.py`. blockedBy=[Q006]; conflictKeys=[models,configs]; risco=médio.
   Estrutura embaralhada (mesmas palavras e parâmetros, ligações permutadas — teste confirma que o circuito
   muda) e ordem ignorada; avaliação em família e léxico retidos com taxa de OOV; bootstrap pareado da
@@ -69,21 +69,21 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 6 — US4 Hardware (P3)
 
-- [ ] Q009 [US4] Congelamento, ruído e envio em `src/qnlp_ptbr/hardware/`, `hardware/frozen/`,
+- [x] Q009 [US4] Congelamento, ruído e envio em `src/qnlp_ptbr/hardware/`, `hardware/frozen/`,
   `tests/integration/test_hardware.py`. blockedBy=[Q006]; conflictKeys=[hardware]; risco=alto. Escolher e
   congelar 4–8 circuitos de SVO/SV (≤ 3 qubits) com manifesto commitado antes de qualquer execução;
   execução em simulador ruidoso offline com todos os artefatos (plan, decisão 5); `submit_ibm.py` testado
   só em modo `--dry-run` com backend falso; sem `QISKIT_IBM_TOKEN` sai com mensagem clara. **Envio real é
   `critical`: não executar; só o mantenedor libera.**
 
-- [ ] Q009b [US4] Segunda rodada em hardware em `hardware/frozen-v2/`, `hardware/runs/`. blockedBy=[Q010];
+- [x] Q009b [US4] Segunda rodada em hardware em `hardware/frozen-v2/`, `hardware/runs/`. blockedBy=[Q010];
   conflictKeys=[hardware]; risco=médio. Congelar as 40 frases SVO (3 qubits) com os parâmetros do modelo
   final da Q010 (split padrão, semente 0, `configs/selected_hparams.yaml`), marcando no manifesto quais
   itens eram de treino e quais de teste; manifesto commitado antes de qualquer execução; simulação ruidosa
   do mesmo pacote; envio real feito pelo mantenedor (`critical`). Relatório separa teste e treino, com IC.
   A rodada v1 (`hardware/runs/2026-12-15-hardware`) permanece registrada.
 
-- [ ] Q009c [US4] Terceira rodada em hardware, frases maiores, em `hardware/frozen-v3/`. blockedBy=[Q009b];
+- [x] Q009c [US4] Terceira rodada em hardware, frases maiores, em `hardware/frozen-v3/`. blockedBy=[Q009b];
   conflictKeys=[hardware]; risco=médio. Mesmo modelo final da Q009b (split padrão, semente 0). Congelar
   as famílias adjetivo (4 qubits), locativo (5 qubits), negação simples (7 qubits) e as combinadas de
   8–9 qubits (decisão do mantenedor em 15/12: cota IBM com folga); no máximo 100 circuitos no total, amostrando pares inteiros por família quando houver mais, com
@@ -93,7 +93,7 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
   partição, com IC, taxa de pós-seleção e contagem de itens inconclusivos; uma figura `fig_hardware_qubits`
   mostrando acurácia e pós-seleção versus número de qubits, juntando v2 (3 qubits) e v3.
 
-- [ ] Q009d [US4] Figuras dos jobs de hardware, geradas por script, em `src/qnlp_ptbr/hardware/job_figures.py`,
+- [x] Q009d [US4] Figuras dos jobs de hardware, geradas por script, em `src/qnlp_ptbr/hardware/job_figures.py`,
   `docs/figures/hardware/`. blockedBy=[Q009b]; relatedTo=[Q009c]; conflictKeys=[hardware-figures]; risco=baixo.
   Pedido do mantenedor em 15/12 após ver as páginas dos jobs na IBM: (1) histograma lado a lado de um par
   mínimo, hardware vs simulação ideal; (2) circuito transpilado que rodou no chip, a partir do QPY salvo,
@@ -105,13 +105,13 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
 
 ## Fase 7 — Experimentos e acabamento
 
-- [ ] Q010 [US2] [US3] Experimentos completos em `configs/`, `results/`. blockedBy=[Q007,Q008];
+- [x] Q010 [US2] [US3] Experimentos completos em `configs/`, `results/`. blockedBy=[Q007,Q008];
   conflictKeys=[results,readme]; risco=alto. 10 sementes, todos os modelos, ablações e splits; árvore
   limpa; `qnlp report` atualiza README e figuras. SC-003, SC-004, SC-006.
-- [ ] Q011 [US5] Documentação final em `README.md`, `docs/`. blockedBy=[Q010,Q009]; conflictKeys=[readme,docs];
+- [x] Q011 [US5] Documentação final em `README.md`, `docs/`. blockedBy=[Q010,Q009]; conflictKeys=[readme,docs];
   risco=médio. Resultado principal no topo, exemplo do par, figuras, limites honestos, resumo em inglês;
   3 perguntas de compreensão (SC-007 é com pessoas: `UNVERIFIED` para o agente).
-- [ ] Q012 Verificação final em `specs/001-qnlp-composicional/verificacao.md`. blockedBy=[Q011];
+- [x] Q012 Verificação final em `specs/001-qnlp-composicional/verificacao.md`. blockedBy=[Q011];
   conflictKeys=[docs]; risco=alto. SC-001..SC-008 em árvore limpa com saída real; `UNVERIFIED` listados;
   autoria e ausência de segredos (token) no histórico.
 
