@@ -1,0 +1,173 @@
+version: "1.0.0"
+description: "Gabarito manual de análises válidas (>= 3 por construção) e rejeições esperadas (>= 10 casos)."
+
+valid:
+  # --- 1. SVO transitivo (3 frases) ---
+  - sentence: "Ana ajuda Bia"
+    construction: "svo"
+    expected_tokens:
+      - { word: "Ana", role: "sujeito", type: "n" }
+      - { word: "ajuda", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "Bia", role: "objeto", type: "n" }
+
+  - sentence: "médica trata paciente"
+    construction: "svo"
+    expected_tokens:
+      - { word: "médica", role: "sujeito", type: "n" }
+      - { word: "trata", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "paciente", role: "objeto", type: "n" }
+
+  - sentence: "técnico conserta sensor"
+    construction: "svo"
+    expected_tokens:
+      - { word: "técnico", role: "sujeito", type: "n" }
+      - { word: "conserta", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "sensor", role: "objeto", type: "n" }
+
+  # --- 2. SV intransitivo (3 frases) ---
+  - sentence: "Ana corre"
+    construction: "sv"
+    expected_tokens:
+      - { word: "Ana", role: "sujeito", type: "n" }
+      - { word: "corre", role: "verbo", type: "n.r @ s" }
+
+  - sentence: "aluna estuda"
+    construction: "sv"
+    expected_tokens:
+      - { word: "aluna", role: "sujeito", type: "n" }
+      - { word: "estuda", role: "verbo", type: "n.r @ s" }
+
+  - sentence: "médicas correm"
+    construction: "sv"
+    expected_tokens:
+      - { word: "médicas", role: "sujeito", type: "n" }
+      - { word: "correm", role: "verbo", type: "n.r @ s" }
+
+  # --- 3. Negação pré-verbal (3 frases: SVO e SV) ---
+  - sentence: "Ana não ajuda Bia"
+    construction: "negacao"
+    expected_tokens:
+      - { word: "Ana", role: "sujeito", type: "n" }
+      - { word: "não", role: "negacao", type: "n.r @ s @ s.l @ n" }
+      - { word: "ajuda", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "Bia", role: "objeto", type: "n" }
+
+  - sentence: "Ana não corre"
+    construction: "negacao"
+    expected_tokens:
+      - { word: "Ana", role: "sujeito", type: "n" }
+      - { word: "não", role: "negacao", type: "n.r @ s @ s.l @ n" }
+      - { word: "corre", role: "verbo", type: "n.r @ s" }
+
+  - sentence: "professora não ensina robô"
+    construction: "negacao"
+    expected_tokens:
+      - { word: "professora", role: "sujeito", type: "n" }
+      - { word: "não", role: "negacao", type: "n.r @ s @ s.l @ n" }
+      - { word: "ensina", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "robô", role: "objeto", type: "n" }
+
+  # --- 4. Adjetivo pós-nominal (3 frases: sujeito, objeto, intransitivo) ---
+  - sentence: "médica calma trata paciente"
+    construction: "adjetivo"
+    expected_tokens:
+      - { word: "médica", role: "sujeito", type: "n" }
+      - { word: "calma", role: "adjetivo_sujeito", type: "n.r @ n" }
+      - { word: "trata", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "paciente", role: "objeto", type: "n" }
+
+  - sentence: "técnico conserta sensor antigo"
+    construction: "adjetivo"
+    expected_tokens:
+      - { word: "técnico", role: "sujeito", type: "n" }
+      - { word: "conserta", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "sensor", role: "objeto", type: "n" }
+      - { word: "antigo", role: "adjetivo_objeto", type: "n.r @ n" }
+
+  - sentence: "aluna atenta estuda"
+    construction: "adjetivo"
+    expected_tokens:
+      - { word: "aluna", role: "sujeito", type: "n" }
+      - { word: "atenta", role: "adjetivo_sujeito", type: "n.r @ n" }
+      - { word: "estuda", role: "verbo", type: "n.r @ s" }
+
+  # --- 5. Locativo pós-verbal (3 frases: na, no, em) ---
+  - sentence: "Ana ajuda Bia na clínica"
+    construction: "locativo"
+    expected_tokens:
+      - { word: "Ana", role: "sujeito", type: "n" }
+      - { word: "ajuda", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "Bia", role: "objeto", type: "n" }
+      - { word: "na", role: "preposicao", type: "s.r @ s @ n.l" }
+      - { word: "clínica", role: "locativo", type: "n" }
+
+  - sentence: "engenheiro trabalha no laboratório"
+    construction: "locativo"
+    expected_tokens:
+      - { word: "engenheiro", role: "sujeito", type: "n" }
+      - { word: "trabalha", role: "verbo", type: "n.r @ s" }
+      - { word: "no", role: "preposicao", type: "s.r @ s @ n.l" }
+      - { word: "laboratório", role: "locativo", type: "n" }
+
+  - sentence: "aluna estuda em casa"
+    construction: "locativo"
+    expected_tokens:
+      - { word: "aluna", role: "sujeito", type: "n" }
+      - { word: "estuda", role: "verbo", type: "n.r @ s" }
+      - { word: "em", role: "preposicao", type: "s.r @ s @ n.l" }
+      - { word: "casa", role: "locativo", type: "n" }
+
+  # --- Composições (para generalização em famílias retidas) ---
+  - sentence: "médica calma não trata paciente"
+    construction: "adjetivo+negacao"
+    expected_tokens:
+      - { word: "médica", role: "sujeito", type: "n" }
+      - { word: "calma", role: "adjetivo_sujeito", type: "n.r @ n" }
+      - { word: "não", role: "negacao", type: "n.r @ s @ s.l @ n" }
+      - { word: "trata", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "paciente", role: "objeto", type: "n" }
+
+  - sentence: "Ana não ajuda Bia na clínica"
+    construction: "locativo+negacao"
+    expected_tokens:
+      - { word: "Ana", role: "sujeito", type: "n" }
+      - { word: "não", role: "negacao", type: "n.r @ s @ s.l @ n" }
+      - { word: "ajuda", role: "verbo", type: "n.r @ s @ n.l" }
+      - { word: "Bia", role: "objeto", type: "n" }
+      - { word: "na", role: "preposicao", type: "s.r @ s @ n.l" }
+      - { word: "clínica", role: "locativo", type: "n" }
+
+invalid:
+  # --- Rejeição: lexico (3 casos) ---
+  - sentence: "astronauta ajuda Bia"
+    expected_code: "lexico"
+  - sentence: "Ana programa sensor"
+    expected_code: "lexico"
+  - sentence: "Ana corre depressa"
+    expected_code: "lexico"
+
+  # --- Rejeição: concordancia (4 casos) ---
+  - sentence: "médicas trata paciente"
+    expected_code: "concordancia"
+  - sentence: "médica tratam paciente"
+    expected_code: "concordancia"
+  - sentence: "médica calmo trata paciente"
+    expected_code: "concordancia"
+  - sentence: "Ana ajuda Bia no clínica"
+    expected_code: "concordancia"
+
+  # --- Rejeição: ambigua (2 casos) ---
+  - sentence: "médica limpa cura"
+    expected_code: "ambigua"
+  - sentence: "Ana limpa cura"
+    expected_code: "ambigua"
+
+  # --- Rejeição: fora-da-gramatica (4 casos) ---
+  - sentence: ""
+    expected_code: "fora-da-gramatica"
+  - sentence: "Ana ajuda"
+    expected_code: "fora-da-gramatica"
+  - sentence: "Ana corre Bia"
+    expected_code: "fora-da-gramatica"
+  - sentence: "calma médica trata paciente"
+    expected_code: "fora-da-gramatica"
