@@ -93,6 +93,16 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
   partição, com IC, taxa de pós-seleção e contagem de itens inconclusivos; uma figura `fig_hardware_qubits`
   mostrando acurácia e pós-seleção versus número de qubits, juntando v2 (3 qubits) e v3.
 
+- [ ] Q009d [US4] Figuras dos jobs de hardware, geradas por script, em `src/qnlp_ptbr/hardware/job_figures.py`,
+  `docs/figures/hardware/`. blockedBy=[Q009b]; relatedTo=[Q009c]; conflictKeys=[hardware-figures]; risco=baixo.
+  Pedido do mantenedor em 15/12 após ver as páginas dos jobs na IBM: (1) histograma lado a lado de um par
+  mínimo, hardware vs simulação ideal; (2) circuito transpilado que rodou no chip, a partir do QPY salvo,
+  ao lado do circuito lógico; (3) mapa do chip com os qubits físicos usados; (4) metadados do job (fila,
+  tempo de QPU, uso em RU, calibração no instante da execução) buscados por um comando só de leitura,
+  `python -m qnlp_ptbr.hardware.fetch_job_metadata --run-dir ...`, que lê o token só do ambiente e grava
+  `ibm_job_metadata.json` na pasta da rodada; figuras saem offline desses arquivos. Sem prints do site da
+  IBM. Paleta Okabe-Ito, SVG com título e descrição, para v1, v2 e as rodadas v3 quando existirem.
+
 ## Fase 7 — Experimentos e acabamento
 
 - [ ] Q010 [US2] [US3] Experimentos completos em `configs/`, `results/`. blockedBy=[Q007,Q008];
