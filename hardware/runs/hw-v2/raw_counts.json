@@ -1,0 +1,1610 @@
+{
+  "backend": "ibm_kingston",
+  "executed_at": "2026-12-15T17:31:46Z",
+  "items": [
+    {
+      "familia": "svo",
+      "frase": "Ana ajuda Bia",
+      "item_id": "item-0001",
+      "par_id": "F01-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 63,
+          "1": 448
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8767123287671232,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.124755859375,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 511
+      },
+      "raw_counts": {
+        "000": 63,
+        "001": 458,
+        "010": 448,
+        "011": 131,
+        "100": 335,
+        "101": 973,
+        "110": 1343,
+        "111": 345
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "Bia ajuda Ana",
+      "item_id": "item-0002",
+      "par_id": "F01-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 723,
+          "1": 110
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.13205282112845138,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.203369140625,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 833
+      },
+      "raw_counts": {
+        "000": 723,
+        "001": 144,
+        "010": 110,
+        "011": 890,
+        "100": 908,
+        "101": 129,
+        "110": 181,
+        "111": 1011
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "Carlos ajuda Daniel",
+      "item_id": "item-0013",
+      "par_id": "F02-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 54,
+          "1": 847
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.9400665926748057,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.219970703125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 901
+      },
+      "raw_counts": {
+        "000": 54,
+        "001": 788,
+        "010": 847,
+        "011": 119,
+        "100": 181,
+        "101": 888,
+        "110": 1066,
+        "111": 153
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "Daniel ajuda Carlos",
+      "item_id": "item-0014",
+      "par_id": "F02-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 794,
+          "1": 258
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.24524714828897337,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.2568359375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1052
+      },
+      "raw_counts": {
+        "000": 794,
+        "001": 249,
+        "010": 258,
+        "011": 975,
+        "100": 744,
+        "101": 150,
+        "110": 218,
+        "111": 708
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "médica trata paciente",
+      "item_id": "item-0025",
+      "par_id": "F03-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 203,
+          "1": 1274
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8625592417061612,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.360595703125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1477
+      },
+      "raw_counts": {
+        "000": 203,
+        "001": 500,
+        "010": 1274,
+        "011": 502,
+        "100": 145,
+        "101": 603,
+        "110": 747,
+        "111": 122
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "paciente trata médica",
+      "item_id": "item-0026",
+      "par_id": "F03-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 824,
+          "1": 233
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.22043519394512773,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.258056640625,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1057
+      },
+      "raw_counts": {
+        "000": 824,
+        "001": 192,
+        "010": 233,
+        "011": 952,
+        "100": 244,
+        "101": 248,
+        "110": 512,
+        "111": 891
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "médico trata paciente",
+      "item_id": "item-0037",
+      "par_id": "F04-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 218,
+          "1": 1358
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8616751269035533,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.384765625,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1576
+      },
+      "raw_counts": {
+        "000": 218,
+        "001": 423,
+        "010": 1358,
+        "011": 450,
+        "100": 142,
+        "101": 627,
+        "110": 753,
+        "111": 125
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "paciente trata médico",
+      "item_id": "item-0038",
+      "par_id": "F04-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 875,
+          "1": 268
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.23447069116360456,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.279052734375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1143
+      },
+      "raw_counts": {
+        "000": 875,
+        "001": 169,
+        "010": 268,
+        "011": 911,
+        "100": 250,
+        "101": 256,
+        "110": 497,
+        "111": 870
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "médica examina paciente",
+      "item_id": "item-0049",
+      "par_id": "F05-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 335,
+          "1": 1200
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7817589576547231,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.374755859375,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1535
+      },
+      "raw_counts": {
+        "000": 335,
+        "001": 85,
+        "010": 1200,
+        "011": 820,
+        "100": 544,
+        "101": 633,
+        "110": 404,
+        "111": 75
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "paciente examina médica",
+      "item_id": "item-0050",
+      "par_id": "F05-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 712,
+          "1": 254
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.2629399585921325,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.23583984375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 966
+      },
+      "raw_counts": {
+        "000": 712,
+        "001": 424,
+        "010": 254,
+        "011": 742,
+        "100": 44,
+        "101": 500,
+        "110": 716,
+        "111": 704
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "médico examina paciente",
+      "item_id": "item-0061",
+      "par_id": "F06-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 319,
+          "1": 1330
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8065494238932687,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.402587890625,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1649
+      },
+      "raw_counts": {
+        "000": 319,
+        "001": 86,
+        "010": 1330,
+        "011": 714,
+        "100": 568,
+        "101": 588,
+        "110": 414,
+        "111": 77
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "paciente examina médico",
+      "item_id": "item-0062",
+      "par_id": "F06-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 740,
+          "1": 248
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.25101214574898784,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.2412109375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 988
+      },
+      "raw_counts": {
+        "000": 740,
+        "001": 434,
+        "010": 248,
+        "011": 659,
+        "100": 38,
+        "101": 450,
+        "110": 740,
+        "111": 787
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "professora ensina aluna",
+      "item_id": "item-0073",
+      "par_id": "F07-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 172,
+          "1": 731
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8095238095238095,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.220458984375,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 903
+      },
+      "raw_counts": {
+        "000": 172,
+        "001": 297,
+        "010": 731,
+        "011": 305,
+        "100": 143,
+        "101": 752,
+        "110": 1164,
+        "111": 532
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "aluna ensina professora",
+      "item_id": "item-0074",
+      "par_id": "F07-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 574,
+          "1": 212
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.2697201017811705,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.19189453125,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 786
+      },
+      "raw_counts": {
+        "000": 574,
+        "001": 127,
+        "010": 212,
+        "011": 952,
+        "100": 548,
+        "101": 155,
+        "110": 244,
+        "111": 1284
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "professor ensina aluno",
+      "item_id": "item-0085",
+      "par_id": "F08-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 245,
+          "1": 890
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7841409691629956,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.277099609375,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1135
+      },
+      "raw_counts": {
+        "000": 245,
+        "001": 398,
+        "010": 890,
+        "011": 489,
+        "100": 120,
+        "101": 589,
+        "110": 849,
+        "111": 516
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "aluno ensina professor",
+      "item_id": "item-0086",
+      "par_id": "F08-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 602,
+          "1": 252
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.29508196721311475,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.20849609375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 854
+      },
+      "raw_counts": {
+        "000": 602,
+        "001": 47,
+        "010": 252,
+        "011": 768,
+        "100": 615,
+        "101": 201,
+        "110": 402,
+        "111": 1209
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "professora orienta aluna",
+      "item_id": "item-0097",
+      "par_id": "F09-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 350,
+          "1": 1001
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7409326424870466,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.329833984375,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1351
+      },
+      "raw_counts": {
+        "000": 350,
+        "001": 110,
+        "010": 1001,
+        "011": 910,
+        "100": 365,
+        "101": 581,
+        "110": 401,
+        "111": 378
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "aluna orienta professora",
+      "item_id": "item-0098",
+      "par_id": "F09-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 466,
+          "1": 123
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.20882852292020374,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.143798828125,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 589
+      },
+      "raw_counts": {
+        "000": 466,
+        "001": 740,
+        "010": 123,
+        "011": 551,
+        "100": 41,
+        "101": 325,
+        "110": 588,
+        "111": 1262
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "professor orienta aluno",
+      "item_id": "item-0109",
+      "par_id": "F10-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 304,
+          "1": 946
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7568,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.30517578125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1250
+      },
+      "raw_counts": {
+        "000": 304,
+        "001": 100,
+        "010": 946,
+        "011": 1087,
+        "100": 379,
+        "101": 646,
+        "110": 331,
+        "111": 303
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "aluno orienta professor",
+      "item_id": "item-0110",
+      "par_id": "F10-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 633,
+          "1": 126
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.16600790513833993,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.185302734375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 759
+      },
+      "raw_counts": {
+        "000": 633,
+        "001": 610,
+        "010": 126,
+        "011": 353,
+        "100": 35,
+        "101": 242,
+        "110": 946,
+        "111": 1151
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "técnico conserta sensor",
+      "item_id": "item-0121",
+      "par_id": "F11-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 231,
+          "1": 708
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7539936102236422,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.229248046875,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 939
+      },
+      "raw_counts": {
+        "000": 231,
+        "001": 463,
+        "010": 708,
+        "011": 47,
+        "100": 206,
+        "101": 1172,
+        "110": 1042,
+        "111": 227
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "sensor conserta técnico",
+      "item_id": "item-0122",
+      "par_id": "F11-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 912,
+          "1": 374
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.29082426127527217,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.31396484375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1286
+      },
+      "raw_counts": {
+        "000": 912,
+        "001": 342,
+        "010": 374,
+        "011": 769,
+        "100": 494,
+        "101": 319,
+        "110": 154,
+        "111": 732
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "engenheiro conserta robô",
+      "item_id": "item-0133",
+      "par_id": "F12-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 64,
+          "1": 875
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.9318423855165069,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.229248046875,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 939
+      },
+      "raw_counts": {
+        "000": 64,
+        "001": 814,
+        "010": 875,
+        "011": 37,
+        "100": 176,
+        "101": 993,
+        "110": 1076,
+        "111": 61
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "robô conserta engenheiro",
+      "item_id": "item-0134",
+      "par_id": "F12-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 1078,
+          "1": 71
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.06179286335944299,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.280517578125,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1149
+      },
+      "raw_counts": {
+        "000": 1078,
+        "001": 168,
+        "010": 71,
+        "011": 984,
+        "100": 860,
+        "101": 29,
+        "110": 82,
+        "111": 824
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "técnico revisa sensor",
+      "item_id": "item-0145",
+      "par_id": "F13-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 186,
+          "1": 1000
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8431703204047217,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.28955078125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1186
+      },
+      "raw_counts": {
+        "000": 186,
+        "001": 91,
+        "010": 1000,
+        "011": 898,
+        "100": 790,
+        "101": 924,
+        "110": 131,
+        "111": 76
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "sensor revisa técnico",
+      "item_id": "item-0146",
+      "par_id": "F13-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 922,
+          "1": 135
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.12771996215704826,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.258056640625,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1057
+      },
+      "raw_counts": {
+        "000": 922,
+        "001": 894,
+        "010": 135,
+        "011": 283,
+        "100": 89,
+        "101": 216,
+        "110": 812,
+        "111": 745
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "engenheiro revisa relatório",
+      "item_id": "item-0157",
+      "par_id": "F14-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 300,
+          "1": 981
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.765807962529274,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.312744140625,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1281
+      },
+      "raw_counts": {
+        "000": 300,
+        "001": 110,
+        "010": 981,
+        "011": 771,
+        "100": 912,
+        "101": 687,
+        "110": 278,
+        "111": 57
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "relatório revisa engenheiro",
+      "item_id": "item-0158",
+      "par_id": "F14-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 589,
+          "1": 193
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.24680306905370844,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.19091796875,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 782
+      },
+      "raw_counts": {
+        "000": 589,
+        "001": 698,
+        "010": 193,
+        "011": 708,
+        "100": 121,
+        "101": 706,
+        "110": 487,
+        "111": 594
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "engenheira acompanha técnica",
+      "item_id": "item-0169",
+      "par_id": "F15-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 78,
+          "1": 580
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.8814589665653495,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.16064453125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 658
+      },
+      "raw_counts": {
+        "000": 78,
+        "001": 376,
+        "010": 580,
+        "011": 45,
+        "100": 251,
+        "101": 1077,
+        "110": 1620,
+        "111": 69
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "técnica acompanha engenheira",
+      "item_id": "item-0170",
+      "par_id": "F15-svo",
+      "particao": "train",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 962,
+          "1": 162
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.14412811387900357,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.2744140625,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1124
+      },
+      "raw_counts": {
+        "000": 962,
+        "001": 352,
+        "010": 162,
+        "011": 1410,
+        "100": 356,
+        "101": 153,
+        "110": 58,
+        "111": 643
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "médica acompanha aluna",
+      "item_id": "item-0181",
+      "par_id": "F16-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 60,
+          "1": 587
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.9072642967542504,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.157958984375,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 647
+      },
+      "raw_counts": {
+        "000": 60,
+        "001": 389,
+        "010": 587,
+        "011": 54,
+        "100": 152,
+        "101": 1158,
+        "110": 1565,
+        "111": 131
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "aluna acompanha médica",
+      "item_id": "item-0182",
+      "par_id": "F16-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 778,
+          "1": 165
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.17497348886532343,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.230224609375,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 943
+      },
+      "raw_counts": {
+        "000": 778,
+        "001": 337,
+        "010": 165,
+        "011": 1154,
+        "100": 498,
+        "101": 197,
+        "110": 118,
+        "111": 849
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "professor revisa livro",
+      "item_id": "item-0193",
+      "par_id": "F17-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 383,
+          "1": 817
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.6808333333333333,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.29296875,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1200
+      },
+      "raw_counts": {
+        "000": 383,
+        "001": 80,
+        "010": 817,
+        "011": 837,
+        "100": 598,
+        "101": 1020,
+        "110": 152,
+        "111": 209
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "livro revisa professor",
+      "item_id": "item-0194",
+      "par_id": "F17-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 501,
+          "1": 77
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.13321799307958476,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.14111328125,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 578
+      },
+      "raw_counts": {
+        "000": 501,
+        "001": 1270,
+        "010": 77,
+        "011": 291,
+        "100": 67,
+        "101": 231,
+        "110": 527,
+        "111": 1132
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "técnico examina robô",
+      "item_id": "item-0205",
+      "par_id": "F18-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 452,
+          "1": 697
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.6066144473455178,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.280517578125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1149
+      },
+      "raw_counts": {
+        "000": 452,
+        "001": 101,
+        "010": 697,
+        "011": 837,
+        "100": 303,
+        "101": 697,
+        "110": 648,
+        "111": 361
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "robô examina técnico",
+      "item_id": "item-0206",
+      "par_id": "F18-svo",
+      "particao": "val",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 729,
+          "1": 82
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.10110974106041924,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.197998046875,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 811
+      },
+      "raw_counts": {
+        "000": 729,
+        "001": 556,
+        "010": 82,
+        "011": 429,
+        "100": 84,
+        "101": 299,
+        "110": 897,
+        "111": 1020
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "Ana orienta Bia",
+      "item_id": "item-0217",
+      "par_id": "F19-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 300,
+          "1": 852
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.7395833333333334,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.28125,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1152
+      },
+      "raw_counts": {
+        "000": 300,
+        "001": 132,
+        "010": 852,
+        "011": 1125,
+        "100": 269,
+        "101": 718,
+        "110": 331,
+        "111": 369
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "Bia orienta Ana",
+      "item_id": "item-0218",
+      "par_id": "F19-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 464,
+          "1": 126
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.2135593220338983,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.14404296875,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 590
+      },
+      "raw_counts": {
+        "000": 464,
+        "001": 695,
+        "010": 126,
+        "011": 500,
+        "100": 60,
+        "101": 303,
+        "110": 714,
+        "111": 1234
+      },
+      "rotulo": 0
+    },
+    {
+      "familia": "svo",
+      "frase": "Carlos acompanha Daniel",
+      "item_id": "item-0229",
+      "par_id": "F20-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 106,
+          "1": 1008
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.9048473967684022,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.27197265625,
+        "predicted_label": 1,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1114
+      },
+      "raw_counts": {
+        "000": 106,
+        "001": 685,
+        "010": 1008,
+        "011": 151,
+        "100": 112,
+        "101": 842,
+        "110": 1048,
+        "111": 144
+      },
+      "rotulo": 1
+    },
+    {
+      "familia": "svo",
+      "frase": "Daniel acompanha Carlos",
+      "item_id": "item-0230",
+      "par_id": "F20-svo",
+      "particao": "test",
+      "post_selection_summary": {
+        "class_counts": {
+          "0": 740,
+          "1": 319
+        },
+        "inconclusive": false,
+        "min_valid_shots": 100,
+        "n_postselected_bits": 2,
+        "open_bits": [
+          1
+        ],
+        "p1": 0.3012275731822474,
+        "post_selection": {
+          "0": 0,
+          "2": 0
+        },
+        "post_selection_rate": 0.258544921875,
+        "predicted_label": 0,
+        "shots": 4096,
+        "total_counts": 4096,
+        "valid_shots": 1059
+      },
+      "raw_counts": {
+        "000": 740,
+        "001": 234,
+        "010": 319,
+        "011": 894,
+        "100": 611,
+        "101": 202,
+        "110": 268,
+        "111": 828
+      },
+      "rotulo": 0
+    }
+  ],
+  "job_id": "dcgngmoo52fc7384a5n0",
+  "origem": "hardware",
+  "run_id": "hw-v2",
+  "shots": 4096
+}
