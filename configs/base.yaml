@@ -1,0 +1,40 @@
+schema_version: 1
+experiment: base
+dataset: data/dataset.jsonl
+lexicon: data/lexicon.yaml
+results_dir: results
+
+split:
+  kind: standard
+  seed: 42
+  train_ratio: 0.6
+  val_ratio: 0.2
+
+circuit:
+  n_qubits_n: 1
+  n_qubits_s: 1
+  n_layers: 1
+  n_single_qubit_params: 3
+  max_qubits: 10
+
+training:
+  epochs: 40
+  lr: 0.1
+  baseline_lr: 0.05
+  batch_size: 16
+  shots: 1024
+
+bootstrap:
+  n_resamples: 5000
+  confidence: 0.95
+
+seeds:
+  - 42
+
+models:
+  - quantum_exact
+  - quantum_shots
+  - bow_unigram
+  - ngram_12
+  - discocat_tensor
+  - bigru
