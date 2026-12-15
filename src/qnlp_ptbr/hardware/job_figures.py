@@ -3,6 +3,7 @@
 from collections import defaultdict
 from html import escape
 from io import StringIO
+from math import ceil
 from pathlib import Path
 import sys
 
@@ -72,6 +73,7 @@ def _histogram(pair, logical, entries, shots):
         counts = evaluate_postselected_counts(
             item["raw_counts"], n_clbits=entry["n_clbits"],
             post_selection=entry["post_selection"], open_bits=entry["open_bits"], shots=shots,
+            min_valid_shots=item["post_selection_summary"]["min_valid_shots"],
         )
         valid = counts["valid_shots"]
         hardware = [counts["class_counts"][str(i)] / valid for i in range(2)] if valid else None
@@ -84,7 +86,8 @@ def _histogram(pair, logical, entries, shots):
         ax.set_title(item["frase"])
         ax.set_xticks([0, 1], ["Falsa (0)", "Verdadeira (1)"])
         ax.set_ylim(0, 1.1)
-        ax.set_xlabel(f"Pós-seleção: IBM {valid}/{shots} · ideal {survival:.1%}")
+        status = " · Inconclusivo" if counts["inconclusive"] else ""
+        ax.set_xlabel(f"IBM: {valid}/{shots} válidas{status}\nPós-seleção ideal: {survival:.1%}")
         if ax.get_legend_handles_labels()[0]:
             ax.legend(loc="upper center", fontsize=8)
     axes[0].set_ylabel("Probabilidade após pós-seleção")
@@ -114,35 +117,73 @@ def _circuit_columns(circuit):
     return used, operations, max(next_column)
 
 
+def _physical_labels(circuit, used):
+    layout = circuit.layout
+    if layout is None:
+        raise ValueError("QPY transpilado sem layout físico.")
+    # Operations already address physical output wires. The final layout describes
+    # where logical states ended up after routing, not a renumbering of these wires.
+    physical = layout.initial_layout.get_physical_bits()
+    if any(bit not in physical for bit in used):
+        raise ValueError("O layout do QPY não cobre todos os fios utilizados.")
+    return [f"físico {bit}" for bit in used]
+
+
 def _circuit_figure(logical, transpiled, sentence):
-    panels = [_circuit_columns(circuit) for circuit in (logical, transpiled)]
-    fig = Figure(figsize=(sum(panel[2] for panel in panels) * 0.54 + 2, 4.2),
+    logical_panel = _circuit_columns(logical)
+    physical_panel = _circuit_columns(transpiled)
+    columns = 16
+    rows = ceil(max(logical_panel[2], physical_panel[2]) / columns)
+    wire_count = max(len(logical_panel[0]), len(physical_panel[0]))
+    fig = Figure(figsize=(13.5, rows * (1.0 + wire_count * 0.35) + 0.45),
                  layout="constrained")
-    fig.suptitle(sentence)
-    axes = fig.subplots(1, 2, gridspec_kw={"width_ratios": [panel[2] for panel in panels]})
-    for ax, (used, operations, width), prefix, title, color in zip(
-        axes, panels, ("q", "físico"), ("Circuito lógico", "Circuito transpilado"),
-        (BLUE, ORANGE), strict=True,
-    ):
-        ax.set_title(title)
-        for row, bit in enumerate(used):
-            ax.hlines(row, -0.5, width - 0.5, color="#999999", linewidth=0.8)
-            ax.text(-0.6, row, f"{prefix} {bit}", va="center", ha="right", fontsize=8)
-        for col, wires, operation, classical in operations:
-            if len(wires) > 1:
-                ax.vlines(col, min(wires), max(wires), colors=color, linewidth=1.5)
-                ax.scatter([col] * len(wires), wires, color=color, s=12, zorder=3)
-            name = operation.name
-            if classical:
-                name = f"med. c{classical[0]}"
-            elif operation.params:
-                name += "\n" + ", ".join(f"{float(value):.2f}" for value in operation.params)
-            ax.text(col, wires[-1], name, ha="center", va="center", fontsize=6,
-                    color="white", bbox={"boxstyle": "round,pad=0.2", "fc": color, "ec": "none"})
-        ax.set_xlim(-1.7, width - 0.4)
-        ax.set_ylim(len(used) - 0.5, -0.5)
-        ax.axis("off")
+    fig.suptitle(sentence, fontsize=16)
+    axes = fig.subplots(rows, 2, squeeze=False)
+    for column, (panel, labels, title, color) in enumerate((
+        (logical_panel, [f"q {bit}" for bit in logical_panel[0]], "Circuito lógico", BLUE),
+        (physical_panel, _physical_labels(transpiled, physical_panel[0]), "Circuito transpilado", ORANGE),
+    )):
+        _, operations, width = panel
+        for block, ax in enumerate(axes[:, column]):
+            ax.axis("off")
+            start = block * columns
+            if start >= width:
+                continue
+            end = min(start + columns, width)
+            ax.set_title(f"{title} · etapas {start + 1}–{end}", fontsize=13)
+            ax.set_xlim(-2.7, columns - 0.45)
+            ax.set_ylim(len(labels) - 0.5, -0.5)
+            for row, label in enumerate(labels):
+                ax.hlines(row, -0.5, end - start - 0.5, color="#999999", linewidth=0.8)
+                ax.text(-0.62, row, label, va="center", ha="right", fontsize=11)
+            for col, wires, operation, classical in operations:
+                if not start <= col < end:
+                    continue
+                x = col - start
+                if len(wires) > 1:
+                    ax.vlines(x, min(wires), max(wires), colors=color, linewidth=1.5)
+                    ax.scatter([x] * len(wires), wires, color=color, s=12, zorder=3)
+                name = f"m{classical[0]}" if classical else operation.name
+                ax.text(x, wires[-1], name, ha="center", va="center", fontsize=11,
+                        color="white", bbox={"boxstyle": "round,pad=0.16", "fc": color, "ec": "none"})
     return fig
+
+
+def _circuit_description(logical, physical):
+    parts = [
+        "Circuito lógico à esquerda e transpilado à direita, com índices físicos do QPY.",
+        "Leia as faixas de cima para baixo. mN mede no bit clássico N.",
+    ]
+    initial = physical.layout.initial_index_layout(filter_ancillas=True)
+    final = physical.layout.final_index_layout()
+    parts.append(f"Posições dos qubits lógicos no chip, no início: {initial}; no fim: {final}.")
+    for label, circuit in (("Lógico", logical), ("Transpilado", physical)):
+        angles = [
+            f"{item.operation.name}({', '.join(f'{float(value):.4g}' for value in item.operation.params)})"
+            for item in circuit.data if item.operation.params
+        ]
+        parts.append(f"{label}, parâmetros em radianos na ordem do QPY: {', '.join(angles)}.")
+    return " ".join(parts)
 
 
 def _map(data):
@@ -232,27 +273,42 @@ def _load_run(run_dir, frozen_root, run):
              and {item["rotulo"] for item in items} == {0, 1}]
     if not pairs:
         raise ValueError(f"{run_dir.name}: nenhum par mínimo completo.")
-    pair = min(pairs, key=lambda items: (items[0].get("particao") != "test", items[0]["par_id"]))
-    pair = sorted(pair, key=lambda item: item["rotulo"], reverse=True)
-    logical = {item["item_id"]: read_circuit(frozen_dir, entries[item["item_id"]]) for item in pair}
-    return pair, logical, entries
+    if {3} == {entry["n_qubits"] for entry in entries.values()}:
+        families = {"svo"}
+    else:
+        families = {family for family in ("adjetivo", "locativo", "negacao")
+                    if any(entry["familia"] == family for entry in entries.values())}
+    selected = {}
+    for family in sorted(families):
+        candidates = [items for items in pairs if items[0]["familia"] == family]
+        if not candidates:
+            raise ValueError(f"{run_dir.name}: nenhum par mínimo completo para {family}.")
+        pair = min(candidates, key=lambda items: (items[0].get("particao") != "test", items[0]["par_id"]))
+        selected[family] = sorted(pair, key=lambda item: item["rotulo"], reverse=True)
+    return frozen_dir, selected, entries
 
 
 def _run_figures(run_dir, frozen_root, run):
-    pair, logical, entries = _load_run(run_dir, frozen_root, run)
-    first = pair[0]
-    item_id = first["item_id"]
-    transpiled = next(record for record in run["transpiled_circuits"] if record["item_id"] == item_id)
-    physical = read_circuit(run_dir, transpiled)
+    frozen_dir, pairs, entries = _load_run(run_dir, frozen_root, run)
     identity = f"{run['backend']} · {run['job_id']}"
-    yield "histograma.svg", _svg(
-        _histogram(pair, logical, entries, run["shots"]), f"Par mínimo · {identity}",
-        "Probabilidades das classes após pós-seleção, em hardware e simulação ideal, para as duas frases.",
-    )
-    yield "circuitos.svg", _svg(
-        _circuit_figure(logical[item_id], physical, first["frase"]), f"Circuitos · {identity}",
-        "Circuito lógico à esquerda e QPY transpilado à direita, com índices físicos e medições. Ângulos arredondados em radianos.",
-    )
+    transpiled = {record["item_id"]: record for record in run["transpiled_circuits"]}
+    used = set()
+    for family, pair in pairs.items():
+        logical = {item["item_id"]: read_circuit(frozen_dir, entries[item["item_id"]]) for item in pair}
+        first = pair[0]
+        item_id = first["item_id"]
+        physical = read_circuit(run_dir, transpiled[item_id])
+        used.update(physical_qubits(physical))
+        prefix = "" if family == "svo" else f"{family}/"
+        yield f"{prefix}histograma.svg", _svg(
+            _histogram(pair, logical, entries, run["shots"]), f"Par mínimo · {identity}",
+            "Probabilidades após pós-seleção em hardware e no simulador ideal. Cada frase mostra "
+            "as medições válidas e sinaliza quando o total é insuficiente.",
+        )
+        yield f"{prefix}circuitos.svg", _svg(
+            _circuit_figure(logical[item_id], physical, first["frase"]), f"Circuitos · {identity}",
+            _circuit_description(logical[item_id], physical),
+        )
 
     path = run_dir / "ibm_job_metadata.json"
     if not path.is_file():
@@ -264,7 +320,7 @@ def _run_figures(run_dir, frozen_root, run):
     if metadata["fonte"] != "api":
         print(f"Aviso: {run_dir.name} usa painel_web. Mapa e calibração omitidos.", file=sys.stderr)
     elif metadata["topology"]["coupling_map"] is not None:
-        if not physical_qubits(physical) <= set(metadata["physical_qubits"]):
+        if not used <= set(metadata["physical_qubits"]):
             raise ValueError(f"{run_dir.name}: os metadados não incluem os qubits do QPY.")
         yield "mapa.svg", _svg(
             _map(metadata), f"Mapa do chip · {identity}",

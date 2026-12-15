@@ -133,3 +133,30 @@ def test_ideal_probabilities_preserve_intermediate_measurements_and_overwrites()
     circuit.measure(0, 0)
     circuit.measure(1, 0)
     assert ideal_probabilities(circuit) == pytest.approx({"0": 1})
+
+@pytest.mark.parametrize(
+    ("backend", "negation_counts"),
+    [("ibm_fez", (75, 69)), ("ibm_kingston", (84, 48))],
+)
+def test_v3_figures_keep_physical_wires_and_label_inconclusive_samples(backend, negation_counts):
+    from qnlp_ptbr.hardware.fetch_job_metadata import physical_qubits, read_circuit
+
+    run_id = f"hw-v3-{backend}"
+    run_dir = ROOT / "hardware" / "runs" / run_id
+    raw = json.loads((run_dir / "raw_counts.json").read_bytes())
+    run = json.loads((run_dir / "run_metadata.json").read_bytes())
+    figures_dir = ROOT / "docs" / "figures" / "hardware" / run_id
+    for family, pair_id in (("adjetivo", "F01"), ("locativo", "F04"), ("negacao", "F06")):
+        first = next(item for item in raw["items"]
+                     if item["par_id"] == f"{pair_id}-{family}" and item["rotulo"] == 1)
+        record = next(item for item in run["transpiled_circuits"] if item["item_id"] == first["item_id"])
+        physical = read_circuit(run_dir, record)
+        assert min(physical_qubits(physical)) > 2
+        svg = ElementTree.parse(figures_dir / family / "circuitos.svg").getroot()
+        labels = {text.text for text in svg.iter(f"{SVG}text") if text.text and text.text.startswith("físico ")}
+        assert labels == {f"físico {qubit}" for qubit in physical_qubits(physical)}
+        assert "radianos" in svg.find(f"{SVG}desc").text
+
+    histogram = (figures_dir / "negacao" / "histograma.svg").read_text(encoding="utf-8")
+    for count in negation_counts:
+        assert f"{count}/{run['shots']} válidas · Inconclusivo" in histogram
