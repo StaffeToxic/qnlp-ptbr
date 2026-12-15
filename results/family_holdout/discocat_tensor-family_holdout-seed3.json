@@ -1,31 +1,35 @@
 {
   "backend": "lambeq-tensor-dim2-cpu",
-  "data": "2026-12-15T09:35:06Z",
+  "data": "2026-12-15T11:41:20Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.6,
-      "lower": 0.5125,
+      "estimate": 0.95,
+      "lower": 0.875,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.6875
+      "upper": 1.0
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.3,
-      "lower": 0.15,
+      "estimate": 0.95,
+      "lower": 0.875,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.45
+      "upper": 1.0
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.3,
     "n_params": 190,
     "split_metadata": {
       "held_out_families": [
@@ -34,28 +38,30 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 0.9416666666666667,
+    "train_loss": 0.5538209080696106
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.6,
-    "f1_macro": 0.5936507936507937,
-    "log_loss": 0.6686047841270618,
-    "pair_accuracy": 0.3
+    "balanced_accuracy": 0.95,
+    "f1_macro": 0.95,
+    "log_loss": 1.48208704795112,
+    "pair_accuracy": 0.95
   },
   "metricas_por_familia": {
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.6000000000000001,
-      "f1_macro": 0.5833333333333333,
-      "log_loss": 0.6861446647919284,
+      "balanced_accuracy": 0.95,
+      "f1_macro": 0.95,
+      "log_loss": 1.2372152862209496,
       "n": 40,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 0.95
     },
     "locativo+negacao": {
-      "balanced_accuracy": 0.6000000000000001,
-      "f1_macro": 0.5989974937343359,
-      "log_loss": 0.6510649034621954,
+      "balanced_accuracy": 0.95,
+      "f1_macro": 0.95,
+      "log_loss": 1.7269588096812896,
       "n": 40,
-      "pair_accuracy": 0.35
+      "pair_accuracy": 0.95
     }
   },
   "modelo": "discocat_tensor",

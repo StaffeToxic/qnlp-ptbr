@@ -1,8 +1,8 @@
 {
   "backend": "sklearn-tfidf-ngram12-logreg",
-  "data": "2026-12-15T09:56:21Z",
+  "data": "2026-12-15T17:17:07Z",
   "experiment": "lexical_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "248d7eef543ec28750b7563ef34c774fd2c42c6d",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
@@ -26,6 +26,7 @@
   },
   "job_id": null,
   "metadata": {
+    "hparams_source": "configs/selected_hparams.yaml",
     "n_params": 184,
     "oov_item_rate": 1.0,
     "oov_strategy": "untrained_initial_weights",
@@ -60,7 +61,9 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 0.8541666666666667,
+    "train_loss": 0.5952453869372866
   },
   "metricas_globais": {
     "balanced_accuracy": 0.5,

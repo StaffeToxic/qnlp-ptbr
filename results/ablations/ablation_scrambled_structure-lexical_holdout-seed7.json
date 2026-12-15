@@ -1,32 +1,36 @@
 {
   "backend": "lambeq-pytorch-exact-scrambled_structure",
-  "data": "2026-12-15T09:55:57Z",
+  "data": "2026-12-15T17:22:47Z",
   "experiment": "ablations",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "248d7eef543ec28750b7563ef34c774fd2c42c6d",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.5625,
-      "lower": 0.4375,
+      "estimate": 0.5833333333333333,
+      "lower": 0.4583333333333333,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 7,
-      "upper": 0.6875
+      "upper": 0.7083333333333333
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.25,
-      "lower": 0.08333333333333333,
+      "estimate": 0.2916666666666667,
+      "lower": 0.125,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 7,
-      "upper": 0.4166666666666667
+      "upper": 0.4593749999999848
     }
   },
   "job_id": null,
   "metadata": {
     "ablation": "scrambled_structure",
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.3,
     "max_qubits": 10,
     "n_params": 109,
     "oov_item_rate": 1.0,
@@ -45,8 +49,8 @@
     "paired_diff_vs_quantum_exact": {
       "balanced_accuracy_diff": {
         "confidence": 0.95,
-        "estimate": 0.0,
-        "lower": -0.20833333333333337,
+        "estimate": 1.1102230246251565e-16,
+        "lower": -0.20833333333333326,
         "n_blocks": 24,
         "n_resamples": 5000,
         "seed": 7,
@@ -56,8 +60,8 @@
       "model_b": "ablation_scrambled_structure",
       "pair_accuracy_diff": {
         "confidence": 0.95,
-        "estimate": 0.08333333333333331,
-        "lower": -0.20833333333333331,
+        "estimate": 0.04166666666666663,
+        "lower": -0.29166666666666663,
         "n_blocks": 24,
         "n_resamples": 5000,
         "seed": 7,
@@ -86,60 +90,62 @@
       "val_ratio": 0.25
     },
     "taxa_pos_selecao_por_familia": {
-      "adjetivo": 0.12850807027708222,
-      "adjetivo+negacao": 0.01874641343870013,
-      "locativo": 0.061727076381091324,
-      "locativo+negacao": 0.011352611184447352,
-      "negacao": 0.038490786992396456,
-      "svo": 0.2082489431011117
-    }
+      "adjetivo": 0.10687680780335601,
+      "adjetivo+negacao": 0.0371932069558869,
+      "locativo": 0.05771525684504789,
+      "locativo+negacao": 0.022862841639803008,
+      "negacao": 0.08730301735896787,
+      "svo": 0.17558487824840666
+    },
+    "train_balanced_accuracy": 0.5277777777777778,
+    "train_loss": 0.9280302674328359
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.5625,
-    "f1_macro": 0.5623100303951367,
-    "log_loss": 0.8238375751525732,
-    "pair_accuracy": 0.25
+    "balanced_accuracy": 0.5833333333333333,
+    "f1_macro": 0.5804195804195804,
+    "log_loss": 0.7368480633447486,
+    "pair_accuracy": 0.2916666666666667
   },
   "metricas_por_familia": {
     "adjetivo": {
-      "balanced_accuracy": 0.375,
-      "f1_macro": 0.36507936507936506,
-      "log_loss": 0.9610156875611241,
-      "n": 8,
-      "pair_accuracy": 0.0
-    },
-    "adjetivo+negacao": {
       "balanced_accuracy": 0.5,
       "f1_macro": 0.5,
-      "log_loss": 0.962636470452273,
+      "log_loss": 0.8207514010577311,
       "n": 8,
       "pair_accuracy": 0.25
+    },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.75,
+      "log_loss": 0.4303592482035977,
+      "n": 8,
+      "pair_accuracy": 0.75
     },
     "locativo": {
-      "balanced_accuracy": 0.625,
-      "f1_macro": 0.6190476190476191,
-      "log_loss": 0.5919238079660906,
-      "n": 8,
-      "pair_accuracy": 0.5
-    },
-    "locativo+negacao": {
-      "balanced_accuracy": 0.625,
-      "f1_macro": 0.5636363636363637,
-      "log_loss": 0.7196877473997573,
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 0.7228901218199637,
       "n": 8,
       "pair_accuracy": 0.25
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.5,
+      "log_loss": 1.0636480517337052,
+      "n": 8,
+      "pair_accuracy": 0.0
     },
     "negacao": {
       "balanced_accuracy": 0.5,
       "f1_macro": 0.4666666666666667,
-      "log_loss": 1.210600513444974,
+      "log_loss": 0.8671430281100958,
       "n": 8,
       "pair_accuracy": 0.0
     },
     "svo": {
       "balanced_accuracy": 0.75,
-      "f1_macro": 0.75,
-      "log_loss": 0.49716122409121993,
+      "f1_macro": 0.7333333333333334,
+      "log_loss": 0.5162965291433983,
       "n": 8,
       "pair_accuracy": 0.5
     }
@@ -151,7 +157,7 @@
   "semente": 7,
   "shots": null,
   "split": "lexical_holdout",
-  "taxa_pos_selecao": 0.0778456502291382,
+  "taxa_pos_selecao": 0.08125600147524471,
   "versoes": {
     "lambeq": "0.5.0",
     "python": "3.12.13",

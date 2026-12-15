@@ -1,86 +1,92 @@
 {
   "backend": "lambeq-tensor-dim2-cpu",
-  "data": "2026-12-15T09:19:23Z",
+  "data": "2026-12-15T10:59:26Z",
   "experiment": "base",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.5833333333333333,
-      "lower": 0.4583333333333333,
+      "estimate": 0.9375,
+      "lower": 0.8333333333333333,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.7291666666666666
+      "upper": 1.0
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.3333333333333333,
-      "lower": 0.16666666666666666,
+      "estimate": 0.9166666666666666,
+      "lower": 0.7916666666666666,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.5416666666666666
+      "upper": 1.0
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.3,
     "n_params": 190,
     "split_metadata": {
       "seed": 42,
       "train_ratio": 0.6,
       "val_ratio": 0.2
-    }
+    },
+    "train_balanced_accuracy": 0.9375,
+    "train_loss": 0.11597388237714767
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.5833333333333333,
-    "f1_macro": 0.5826086956521739,
-    "log_loss": 0.7112892705457368,
-    "pair_accuracy": 0.3333333333333333
+    "balanced_accuracy": 0.9375,
+    "f1_macro": 0.9374728614850196,
+    "log_loss": 0.30099872527610233,
+    "pair_accuracy": 0.9166666666666666
   },
   "metricas_por_familia": {
     "adjetivo": {
-      "balanced_accuracy": 0.75,
-      "f1_macro": 0.7333333333333334,
-      "log_loss": 0.6185775905577436,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.12922238294277416,
       "n": 8,
-      "pair_accuracy": 0.5
+      "pair_accuracy": 1.0
     },
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.5,
-      "log_loss": 1.0821253776485986,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.003397759451330616,
       "n": 8,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 1.0
     },
     "locativo": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.4666666666666667,
-      "log_loss": 0.6395311096597063,
+      "balanced_accuracy": 0.875,
+      "f1_macro": 0.873015873015873,
+      "log_loss": 0.6463069713524905,
       "n": 8,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 0.75
     },
     "locativo+negacao": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.4666666666666667,
-      "log_loss": 0.695270227469343,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 9.992007221626415e-16,
       "n": 8,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 1.0
     },
     "negacao": {
       "balanced_accuracy": 0.75,
       "f1_macro": 0.75,
-      "log_loss": 0.5441114391503203,
+      "log_loss": 0.8357040475104008,
       "n": 8,
-      "pair_accuracy": 0.5
+      "pair_accuracy": 0.75
     },
     "svo": {
-      "balanced_accuracy": 0.5,
-      "f1_macro": 0.5,
-      "log_loss": 0.6881198787887095,
+      "balanced_accuracy": 1.0,
+      "f1_macro": 1.0,
+      "log_loss": 0.1913611903996169,
       "n": 8,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 1.0
     }
   },
   "modelo": "discocat_tensor",

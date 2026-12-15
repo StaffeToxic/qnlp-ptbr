@@ -1,31 +1,35 @@
 {
   "backend": "pytorch-bigru-cpu",
-  "data": "2026-12-15T09:35:07Z",
+  "data": "2026-12-15T11:41:21Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.8875,
-      "lower": 0.7875000000000001,
+      "estimate": 0.65,
+      "lower": 0.5375,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.9625
+      "upper": 0.7625
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.85,
-      "lower": 0.725,
+      "estimate": 0.475,
+      "lower": 0.325,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.95
+      "upper": 0.625
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.1,
     "n_params": 588,
     "split_metadata": {
       "held_out_families": [
@@ -34,28 +38,30 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 0.9416666666666667,
+    "train_loss": 0.14184744656085968
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.8875,
-    "f1_macro": 0.887341574088562,
-    "log_loss": 0.4914231293200208,
-    "pair_accuracy": 0.85
+    "balanced_accuracy": 0.65,
+    "f1_macro": 0.6464646464646464,
+    "log_loss": 0.8004071660949134,
+    "pair_accuracy": 0.475
   },
   "metricas_por_familia": {
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.7749999999999999,
-      "f1_macro": 0.7737272155876807,
-      "log_loss": 0.9441571615737325,
+      "balanced_accuracy": 0.425,
+      "f1_macro": 0.40683430045132174,
+      "log_loss": 1.2653240378199733,
       "n": 40,
-      "pair_accuracy": 0.7
+      "pair_accuracy": 0.2
     },
     "locativo+negacao": {
-      "balanced_accuracy": 1.0,
-      "f1_macro": 1.0,
-      "log_loss": 0.03868909706630912,
+      "balanced_accuracy": 0.875,
+      "f1_macro": 0.8749218261413383,
+      "log_loss": 0.3354902943698536,
       "n": 40,
-      "pair_accuracy": 1.0
+      "pair_accuracy": 0.75
     }
   },
   "modelo": "bigru",

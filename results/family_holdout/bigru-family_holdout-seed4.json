@@ -1,31 +1,35 @@
 {
   "backend": "pytorch-bigru-cpu",
-  "data": "2026-12-15T09:36:26Z",
+  "data": "2026-12-15T11:44:44Z",
   "experiment": "family_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.6625000000000001,
-      "lower": 0.525,
+      "estimate": 0.7375,
+      "lower": 0.625,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 4,
-      "upper": 0.7875
+      "upper": 0.8375
     },
     "pair_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.55,
-      "lower": 0.4,
+      "estimate": 0.575,
+      "lower": 0.425,
       "n_blocks": 40,
       "n_resamples": 5000,
       "seed": 4,
-      "upper": 0.7
+      "upper": 0.725
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.1,
     "n_params": 588,
     "split_metadata": {
       "held_out_families": [
@@ -34,26 +38,28 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 1.0,
+    "train_loss": 0.00022294027439784259
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.6625000000000001,
-    "f1_macro": 0.6624472573839661,
-    "log_loss": 1.5069162385449832,
-    "pair_accuracy": 0.55
+    "balanced_accuracy": 0.7375,
+    "f1_macro": 0.7364705882352941,
+    "log_loss": 1.2339228072717952,
+    "pair_accuracy": 0.575
   },
   "metricas_por_familia": {
     "adjetivo+negacao": {
-      "balanced_accuracy": 0.4,
-      "f1_macro": 0.39849624060150374,
-      "log_loss": 2.8303324623241437,
+      "balanced_accuracy": 0.55,
+      "f1_macro": 0.5488721804511278,
+      "log_loss": 2.2536927956013573,
       "n": 40,
-      "pair_accuracy": 0.25
+      "pair_accuracy": 0.3
     },
     "locativo+negacao": {
       "balanced_accuracy": 0.925,
-      "f1_macro": 0.9249530956848031,
-      "log_loss": 0.18350001476582295,
+      "f1_macro": 0.9245757385292269,
+      "log_loss": 0.21415281894223243,
       "n": 40,
       "pair_accuracy": 0.85
     }

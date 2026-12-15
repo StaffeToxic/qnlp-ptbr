@@ -1,31 +1,35 @@
 {
   "backend": "lambeq-tensor-dim2-cpu",
-  "data": "2026-12-15T09:49:48Z",
+  "data": "2026-12-15T12:15:47Z",
   "experiment": "lexical_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "b3fab65c9131c07cb9e9fc428bdf23aef33f6a9e",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
       "confidence": 0.95,
-      "estimate": 0.5416666666666667,
-      "lower": 0.39583333333333337,
-      "n_blocks": 24,
-      "n_resamples": 5000,
-      "seed": 3,
-      "upper": 0.6875
-    },
-    "pair_accuracy": {
-      "confidence": 0.95,
-      "estimate": 0.2916666666666667,
+      "estimate": 0.29166666666666663,
       "lower": 0.125,
       "n_blocks": 24,
       "n_resamples": 5000,
       "seed": 3,
-      "upper": 0.5
+      "upper": 0.47916666666666663
+    },
+    "pair_accuracy": {
+      "confidence": 0.95,
+      "estimate": 0.25,
+      "lower": 0.08333333333333333,
+      "n_blocks": 24,
+      "n_resamples": 5000,
+      "seed": 3,
+      "upper": 0.4166666666666667
     }
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.3,
     "n_params": 190,
     "oov_item_rate": 1.0,
     "oov_strategy": "untrained_initial_weights",
@@ -60,54 +64,56 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 0.9236111111111112,
+    "train_loss": 0.560868501663208
   },
   "metricas_globais": {
-    "balanced_accuracy": 0.5416666666666667,
-    "f1_macro": 0.5408695652173914,
-    "log_loss": 0.8761301330913659,
-    "pair_accuracy": 0.2916666666666667
+    "balanced_accuracy": 0.29166666666666663,
+    "f1_macro": 0.29043478260869565,
+    "log_loss": 10.569250444276477,
+    "pair_accuracy": 0.25
   },
   "metricas_por_familia": {
     "adjetivo": {
-      "balanced_accuracy": 0.75,
-      "f1_macro": 0.75,
-      "log_loss": 1.0098873486752848,
-      "n": 8,
-      "pair_accuracy": 0.75
-    },
-    "adjetivo+negacao": {
-      "balanced_accuracy": 0.625,
-      "f1_macro": 0.6190476190476191,
-      "log_loss": 0.743975793680754,
-      "n": 8,
-      "pair_accuracy": 0.5
-    },
-    "locativo": {
-      "balanced_accuracy": 0.75,
-      "f1_macro": 0.75,
-      "log_loss": 0.6429356465576018,
-      "n": 8,
-      "pair_accuracy": 0.5
-    },
-    "locativo+negacao": {
-      "balanced_accuracy": 0.375,
-      "f1_macro": 0.36507936507936506,
-      "log_loss": 1.012665147571729,
+      "balanced_accuracy": 0.0,
+      "f1_macro": 0.0,
+      "log_loss": 6.106395365212284,
       "n": 8,
       "pair_accuracy": 0.0
     },
+    "adjetivo+negacao": {
+      "balanced_accuracy": 0.0,
+      "f1_macro": 0.0,
+      "log_loss": 18.508905409495938,
+      "n": 8,
+      "pair_accuracy": 0.0
+    },
+    "locativo": {
+      "balanced_accuracy": 0.875,
+      "f1_macro": 0.873015873015873,
+      "log_loss": 4.320143987870731,
+      "n": 8,
+      "pair_accuracy": 0.75
+    },
+    "locativo+negacao": {
+      "balanced_accuracy": 0.75,
+      "f1_macro": 0.75,
+      "log_loss": 8.635858924994139,
+      "n": 8,
+      "pair_accuracy": 0.75
+    },
     "negacao": {
-      "balanced_accuracy": 0.375,
-      "f1_macro": 0.36507936507936506,
-      "log_loss": 0.9809684719301549,
+      "balanced_accuracy": 0.0,
+      "f1_macro": 0.0,
+      "log_loss": 21.723917694501097,
       "n": 8,
       "pair_accuracy": 0.0
     },
     "svo": {
-      "balanced_accuracy": 0.375,
-      "f1_macro": 0.36507936507936506,
-      "log_loss": 0.8663483901326705,
+      "balanced_accuracy": 0.125,
+      "f1_macro": 0.1111111111111111,
+      "log_loss": 4.120281283584669,
       "n": 8,
       "pair_accuracy": 0.0
     }

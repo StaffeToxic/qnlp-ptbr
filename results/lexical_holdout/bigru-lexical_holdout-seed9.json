@@ -1,8 +1,8 @@
 {
   "backend": "pytorch-bigru-cpu",
-  "data": "2026-12-15T09:59:46Z",
+  "data": "2026-12-15T17:30:19Z",
   "experiment": "lexical_holdout",
-  "git_commit": "bdcdb190a8851e9c658e5df1e771088b8635e756",
+  "git_commit": "248d7eef543ec28750b7563ef34c774fd2c42c6d",
   "git_dirty": false,
   "ic": {
     "balanced_accuracy": {
@@ -26,6 +26,10 @@
   },
   "job_id": null,
   "metadata": {
+    "batch_size": 16,
+    "epochs": 40,
+    "hparams_source": "configs/selected_hparams.yaml",
+    "lr": 0.1,
     "n_params": 546,
     "oov_item_rate": 1.0,
     "oov_strategy": "untrained_initial_weights",
@@ -60,54 +64,56 @@
       ],
       "seed": 42,
       "val_ratio": 0.25
-    }
+    },
+    "train_balanced_accuracy": 1.0,
+    "train_loss": 0.0023293730337172747
   },
   "metricas_globais": {
     "balanced_accuracy": 0.625,
-    "f1_macro": 0.625,
-    "log_loss": 1.693540880304802,
+    "f1_macro": 0.6243478260869566,
+    "log_loss": 3.2586055522421162,
     "pair_accuracy": 0.25
   },
   "metricas_por_familia": {
     "adjetivo": {
       "balanced_accuracy": 0.625,
       "f1_macro": 0.5636363636363637,
-      "log_loss": 1.8815423863121816,
+      "log_loss": 3.5106600114308444,
       "n": 8,
       "pair_accuracy": 0.25
     },
     "adjetivo+negacao": {
       "balanced_accuracy": 0.625,
-      "f1_macro": 0.5636363636363637,
-      "log_loss": 1.1829456130838374,
+      "f1_macro": 0.6190476190476191,
+      "log_loss": 2.50542731545022,
       "n": 8,
       "pair_accuracy": 0.25
     },
     "locativo": {
       "balanced_accuracy": 0.625,
       "f1_macro": 0.5636363636363637,
-      "log_loss": 1.9437076753161846,
+      "log_loss": 3.4284406469794186,
       "n": 8,
       "pair_accuracy": 0.25
     },
     "locativo+negacao": {
       "balanced_accuracy": 0.625,
       "f1_macro": 0.5636363636363637,
-      "log_loss": 1.576600990674313,
+      "log_loss": 3.3270315556864434,
       "n": 8,
       "pair_accuracy": 0.25
     },
     "negacao": {
       "balanced_accuracy": 0.625,
       "f1_macro": 0.5636363636363637,
-      "log_loss": 1.7749695139495194,
+      "log_loss": 3.2794245301284874,
       "n": 8,
       "pair_accuracy": 0.25
     },
     "svo": {
       "balanced_accuracy": 0.625,
       "f1_macro": 0.5636363636363637,
-      "log_loss": 1.8014791024927754,
+      "log_loss": 3.5006492537772846,
       "n": 8,
       "pair_accuracy": 0.25
     }

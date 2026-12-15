@@ -83,6 +83,16 @@ pytket, qiskit); o que não verificar é `UNVERIFIED`.
   do mesmo pacote; envio real feito pelo mantenedor (`critical`). Relatório separa teste e treino, com IC.
   A rodada v1 (`hardware/runs/2026-12-15-hardware`) permanece registrada.
 
+- [ ] Q009c [US4] Terceira rodada em hardware, frases maiores, em `hardware/frozen-v3/`. blockedBy=[Q009b];
+  conflictKeys=[hardware]; risco=médio. Mesmo modelo final da Q009b (split padrão, semente 0). Congelar
+  as famílias adjetivo (4 qubits), locativo (5 qubits), negação simples (7 qubits) e as combinadas de
+  8–9 qubits (decisão do mantenedor em 15/12: cota IBM com folga); no máximo 100 circuitos no total, amostrando pares inteiros por família quando houver mais, com
+  semente fixa. Partição (treino/val/teste) marcada por item; manifesto commitado antes de qualquer execução;
+  simulação ruidosa offline do pacote; envio real pelo mantenedor (`critical`), duas vezes, em dois backends distintos da instância (ex.: `ibm_fez`
+  e `ibm_kingston`), com `--run-id hw-v3-<backend>`; relatório compara os backends. Relatório por família e por
+  partição, com IC, taxa de pós-seleção e contagem de itens inconclusivos; uma figura `fig_hardware_qubits`
+  mostrando acurácia e pós-seleção versus número de qubits, juntando v2 (3 qubits) e v3.
+
 ## Fase 7 — Experimentos e acabamento
 
 - [ ] Q010 [US2] [US3] Experimentos completos em `configs/`, `results/`. blockedBy=[Q007,Q008];
