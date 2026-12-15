@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>qnlp-ptbr — Guia didático do projeto</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 11pt; line-height: 1.5; color: #222; }
+  h1, h2, h3 { font-family: "Segoe UI", Arial, sans-serif; color: #0b3d63; line-height: 1.2; }
+  h1 { font-size: 26pt; margin: 0 0 6mm 0; }
+  h2 { font-size: 16pt; margin: 0 0 4mm 0; padding-bottom: 2mm; border-bottom: 2px solid #0072B2; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm 0; }
+  p { margin: 0 0 3mm 0; text-align: justify; }
+  .capitulo { page-break-before: always; }
+  .capa { height: 245mm; display: flex; flex-direction: column; justify-content: center; }
+  .capa .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 14pt; color: #444; margin-bottom: 18mm; }
+  .capa .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; color: #555; }
+  .caixa { border-left: 4px solid #0072B2; background: #eef5fb; padding: 3mm 4mm; margin: 4mm 0; page-break-inside: avoid; }
+  .caixa.lembrar { border-color: #009E73; background: #eaf7f2; }
+  .caixa.atencao { border-color: #D55E00; background: #fdf0e8; }
+  .caixa b.t { font-family: "Segoe UI", Arial, sans-serif; display: block; margin-bottom: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 3mm 0 4mm 0; font-size: 9.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #c9d3dc; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #e4edf5; font-family: "Segoe UI", Arial, sans-serif; }
+  td.n { text-align: right; white-space: nowrap; }
+  figure { margin: 4mm 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 105mm; }
+  figcaption { font-size: 9.5pt; color: #444; margin-top: 2mm; text-align: left; }
+  .exemplo { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #0b3d63; }
+  ol, ul { margin: 0 0 3mm 0; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  .sumario li { margin-bottom: 0.8mm; }
+  .grafico { position: relative; margin: 2mm 0 0 0; padding: 2mm 0 1mm 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5pt; }
+  .grafico .linha { display: flex; align-items: center; margin: 2.5mm 0; }
+  .grafico .rot { width: 52mm; text-align: right; padding-right: 3mm; }
+  .grafico .par { flex: 1; position: relative; }
+  .grafico .b { height: 5mm; margin: 0.8mm 0; position: relative; }
+  .grafico .b i { position: absolute; right: -11mm; top: 0; font-style: normal; color: #333; }
+  .grafico .pad, .q.pad { background: #0072B2; }
+  .grafico .fam, .q.fam { background: #E69F00; }
+  .grafico .acaso { position: absolute; top: 0; bottom: 8mm; left: calc(55mm + (100% - 55mm - 14mm) * 0.5); border-left: 2px dashed #555; }
+  .grafico .acaso span { position: absolute; top: -4mm; left: -9mm; font-size: 8.5pt; color: #555; white-space: nowrap; }
+  .grafico .par { margin-right: 14mm; }
+  .grafico .legenda { margin-left: 55mm; margin-top: 2mm; }
+  .q { display: inline-block; width: 4mm; height: 3mm; vertical-align: middle; }
+  .sumario-pag { page-break-before: always; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f2f2f2; padding: 0 1mm; }
+  .peq { font-size: 9.5pt; color: #555; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="capa">
+  <h1>Ensinando gramática a um computador quântico</h1>
+  <div class="sub">Guia didático do projeto <b>qnlp-ptbr</b> — processamento de linguagem natural quântico e composicional em português brasileiro</div>
+  <div class="meta">
+    Anthony Oliveira<br>
+    Dezembro de 2026<br><br>
+    Código, dados e resultados: github.com/StaffeToxic/qnlp-ptbr
+  </div>
+</section>
+
+<section class="capitulo">
+  <h2>Sumário</h2>
+  <ol class="sumario">
+    <li>O problema: quem fez o quê?</li>
+    <li>Quatro ideias para entender o resto</li>
+    <li>Da frase ao circuito</li>
+    <li>O micromundo e as 240 frases</li>
+    <li>Como o modelo foi treinado e avaliado</li>
+    <li>Resultados na simulação</li>
+    <li>No computador quântico de verdade</li>
+    <li>O que aprendemos e os limites</li>
+    <li>Como o projeto foi construído</li>
+    <li>Glossário e perguntas para fixar</li>
+  </ol>
+</section>
+
+<!-- RESUMO -->
+<section class="capitulo">
+  <h2>O projeto em uma página</h2>
+  <p>Leia as frases <span class="exemplo">“Ana ajuda Bia”</span> e <span class="exemplo">“Bia ajuda Ana”</span>. As palavras são exatamente as mesmas, mas o sentido muda: quem ajuda e quem recebe a ajuda trocaram de lugar. Um programa que só conta palavras não vê diferença nenhuma entre as duas.</p>
+  <p>Este projeto testa uma ideia: se cada frase for transformada em um <b>circuito quântico</b> desenhado a partir da <b>gramática</b> da frase, o modelo passa a enxergar <b>quem fez o quê</b>. Para medir isso com honestidade, o projeto criou um pequeno mundo fictício em português, com 240 frases verdadeiras ou falsas, treinou o modelo quântico em um simulador, comparou com modelos clássicos e, no fim, rodou os circuitos em <b>computadores quânticos reais da IBM</b>.</p>
+
+  <div class="caixa lembrar"><b class="t">O que o projeto mostrou</b>
+  <ul>
+    <li><b>A gramática é o que funciona.</b> O modelo quântico acerta cerca de 95% das frases. Quando a estrutura gramatical é removida ou embaralhada, ele cai para o nível de um palpite (50%).</li>
+    <li><b>Empate com o clássico.</b> Nas frases do tipo já visto no treino, uma rede neural clássica pequena (BiGRU) empata com o modelo quântico.</li>
+    <li><b>Vantagem da estrutura em construções novas.</b> Quando um tipo inteiro de frase fica fora do treino, os dois modelos que usam gramática (o quântico e um equivalente clássico) generalizam melhor que a rede neural.</li>
+    <li><b>Limite honesto.</b> Com palavras nunca vistas no treino, nenhum modelo passa muito do acaso.</li>
+    <li><b>Hardware real.</b> Em dois processadores da IBM, frases de 3 a 5 qubits deram resultados iguais aos da simulação. De 7 a 9 qubits, quase todas as medições são descartadas por um filtro necessário ao método, e o resultado fica inconclusivo. Esse limite cresce exponencialmente com o tamanho da frase.</li>
+  </ul></div>
+
+  <div class="caixa atencao"><b class="t">O que o projeto não afirma</b>
+  Não há “vantagem quântica” aqui. O objetivo é entender, com medidas cuidadosas, o que a estrutura gramatical acrescenta e até onde o hardware atual aguenta, e não provar que o computador quântico é melhor.</div>
+
+
+</section>
+
+<!-- 1 -->
+<section class="capitulo">
+  <h2>1. O problema: quem fez o quê?</h2>
+  <p>Grande parte do processamento de linguagem por computador começa transformando o texto em números. A forma mais simples é a <b>“sacola de palavras”</b>: conta-se quantas vezes cada palavra aparece e ignora-se a ordem. Para muitas tarefas isso funciona surpreendentemente bem — saber se um comentário é elogio ou reclamação, por exemplo.</p>
+  <p>Mas a sacola de palavras falha justamente no que mais importa para entender uma frase: <b>os papéis</b>. Em “Ana ajuda Bia”, Ana é quem age (o sujeito) e Bia é quem recebe a ação (o objeto). Trocar as duas de lugar não muda a sacola, mas muda completamente o fato descrito.</p>
+
+  <figure>
+    <img src="../figures/fig1_par_exemplo.svg" alt="As frases Ana ajuda Bia e Bia ajuda Ana com sujeito, verbo e objeto coloridos">
+    <figcaption><b>Figura 1.</b> Um <b>par mínimo</b>: duas frases com as mesmas palavras e papéis trocados. O azul acompanha quem ajuda; o verde, quem recebe a ajuda.</figcaption>
+  </figure>
+
+  <p>Modelos modernos, como os grandes modelos de linguagem, resolvem isso aprendendo a ordem das palavras a partir de quantidades enormes de texto. Este projeto segue outro caminho, mais antigo e mais explícito: <b>dar ao modelo a gramática pronta</b> e deixar que ela determine como as palavras se combinam.</p>
+
+  <div class="caixa"><b class="t">A pergunta do projeto</b>
+  Ligar as palavras de acordo com seus papéis gramaticais ajuda o modelo a distinguir quem faz a ação de quem a recebe? E essa ajuda continua quando o teste traz construções ou palavras que o modelo não viu no treino?</div>
+</section>
+
+<!-- 2 -->
+<section class="capitulo">
+  <h2>2. Quatro ideias para entender o resto</h2>
+
+  <h3>Ideia 1 — Gramática como peças de encaixe</h3>
+  <p>Imagine cada palavra como uma peça de quebra-cabeça com pontos de ligação. Um nome, como <i>Ana</i>, é uma peça simples, do tipo <b>n</b> (nome). O verbo <i>ajuda</i> é uma peça com <b>dois encaixes</b>: um à esquerda, que espera o nome de quem ajuda, e um à direita, que espera o nome de quem recebe a ajuda. Quando todos os encaixes se completam, sobra uma única saída, do tipo <b>s</b> (sentença): a frase está completa.</p>
+  <p>Essa forma de ver a gramática se chama <b>gramática de pregrupos</b>, proposta pelo matemático Joachim Lambek. No projeto, o tipo do verbo transitivo é escrito <code>n.r · s · n.l</code>: “espera um nome à direita do sujeito, entrega uma sentença, espera um nome à esquerda do objeto”. Adjetivos, a palavra <i>não</i> e expressões de lugar (“em casa”) também ganharam suas peças.</p>
+
+  <h3>Ideia 2 — O qubit</h3>
+  <p>Um bit clássico vale 0 ou 1. Um <b>qubit</b> pode estar numa combinação dos dois, com “pesos” que definem a chance de dar 0 ou 1 quando é medido. Medir é como jogar uma moeda viciada: cada medição dá um resultado só, mas repetindo muitas vezes descobrimos o viés. Por isso os circuitos foram executados <b>4.096 vezes</b> cada (cada execução é um <i>shot</i>).</p>
+
+  <h3>Ideia 3 — O circuito quântico</h3>
+  <p>Um circuito quântico é uma sequência de operações sobre qubits, desenhada como fios (os qubits) e caixinhas (as operações). Algumas operações giram um qubit; outras ligam dois qubits, fazendo com que o resultado de um dependa do outro. As rotações têm <b>ângulos ajustáveis</b> — e são esses ângulos que o treino aprende, assim como uma rede neural aprende seus pesos.</p>
+
+  <h3>Ideia 4 — Por que quântico?</h3>
+  <p>A ponte entre gramática e física quântica vem da teoria <b>DisCoCat</b> (de Coecke, Sadrzadeh e Clark, 2010). Ela mostrou que a forma como as palavras se combinam numa gramática de pregrupos usa a <b>mesma matemática</b> — vetores e produtos tensoriais — que descreve como qubits se combinam. Por isso uma frase pode ser “traduzida” diretamente em um circuito, com fios que seguem os encaixes da gramática.</p>
+
+  <div class="caixa lembrar"><b class="t">Para lembrar</b>
+  A gramática diz <b>quais palavras se ligam</b>. O circuito <b>copia essas ligações</b> com qubits. O treino ajusta os <b>ângulos</b> de cada palavra. A medição repetida dá a <b>probabilidade</b> de a frase ser verdadeira.</div>
+</section>
+
+<!-- 3 -->
+<section class="capitulo">
+  <h2>3. Da frase ao circuito</h2>
+  <p>A conversão acontece em quatro passos, todos automáticos e testados:</p>
+  <ol>
+    <li><b>Análise gramatical.</b> Um analisador próprio consulta um vocabulário e regras do português para identificar sujeito, verbo, objeto, adjetivos, negação e lugar. Frases fora da gramática são rejeitadas com uma mensagem de erro, em vez de serem “adivinhadas”.</li>
+    <li><b>Diagrama.</b> As peças são encaixadas; o resultado é um diagrama de fios em que cada ligação gramatical vira um fio.</li>
+    <li><b>Circuito.</b> A biblioteca <b>lambeq</b> (da empresa Quantinuum) simplifica o diagrama e o traduz em um circuito do tipo <b>IQP</b>, com um ou mais qubits por palavra e rotações com ângulos treináveis.</li>
+    <li><b>Leitura.</b> O circuito é executado; um dos qubits é a “saída da frase”, e a fração de vezes em que ele dá 1 é a probabilidade de a frase ser verdadeira.</li>
+  </ol>
+
+  <figure>
+    <img src="../figures/fig2_diagrama_circuito.svg" alt="Diagrama gramatical de Ana ajuda Bia ao lado do circuito correspondente">
+    <figcaption><b>Figura 2.</b> À esquerda, o diagrama gramatical de “Ana ajuda Bia”; à direita, o circuito gerado. As cores mostram que as mesmas palavras ocupam os mesmos lugares nos dois desenhos.</figcaption>
+  </figure>
+
+  <h3>O detalhe que vai importar no fim: a pós-seleção</h3>
+  <p>Na teoria, cada encaixe gramatical é uma ligação “perfeita” entre dois fios. Um computador quântico não tem essa operação diretamente. O truque é medir alguns qubits auxiliares e <b>aceitar só as execuções em que eles deram o resultado esperado</b> (por exemplo, 0); as demais são descartadas. Isso se chama <b>pós-seleção</b>.</p>
+  <p>Pense num sorteio em que você só aceita o resultado se várias moedas caírem cara ao mesmo tempo. Com duas moedas, isso acontece com frequência. Com sete, quase nunca. Cada palavra a mais traz mais encaixes, mais qubits a filtrar — e a fração de execuções aproveitadas <b>cai exponencialmente</b>. Esse efeito aparece com clareza no capítulo 7.</p>
+</section>
+
+<!-- 4 -->
+<section class="capitulo">
+  <h2>4. O micromundo e as 240 frases</h2>
+  <p>Para medir se o modelo entende papéis, é preciso saber com certeza se cada frase é verdadeira. Por isso o projeto não usa textos da internet: ele usa um <b>micromundo fictício</b>, com poucas pessoas, poucas ações e regras explícitas (por exemplo, “Ana ajuda Bia”, mas “Bia não ajuda Ana”). Cada frase recebe o rótulo verdadeiro ou falso calculado pelas regras, e cada rótulo pode ser conferido.</p>
+  <p>As frases vêm sempre em <b>pares mínimos</b>: duas frases com as mesmas palavras, uma verdadeira e outra falsa. Assim, quem só conta palavras fica no acaso por construção.</p>
+
+  <table>
+    <tr><th>Família</th><th>Exemplo verdadeiro</th><th>Exemplo falso</th><th class="n">Qubits</th></tr>
+    <tr><td>Sujeito–verbo–objeto</td><td>Ana ajuda Bia</td><td>Bia ajuda Ana</td><td class="n">3</td></tr>
+    <tr><td>Com adjetivo</td><td>Ana calma ajuda Bia</td><td>Bia calma ajuda Ana</td><td class="n">4</td></tr>
+    <tr><td>Com lugar</td><td>Ana ajuda Bia em casa</td><td>Bia ajuda Ana em casa</td><td class="n">5</td></tr>
+    <tr><td>Com negação</td><td>Bia não ajuda Ana</td><td>Ana não ajuda Bia</td><td class="n">7</td></tr>
+    <tr><td>Adjetivo + negação</td><td>Bia calma não ajuda Ana</td><td>Ana calma não ajuda Bia</td><td class="n">8</td></tr>
+    <tr><td>Lugar + negação</td><td>Bia não ajuda Ana em casa</td><td>Ana não ajuda Bia em casa</td><td class="n">9</td></tr>
+  </table>
+  <p class="peq">São seis famílias com 40 frases cada (20 pares), 240 frases no total. A coluna “Qubits” é o tamanho do circuito de cada frase.</p>
+
+  <div class="caixa"><b class="t">Por que um mundo tão pequeno?</b>
+  Porque o objetivo é um <b>experimento controlado</b>, como num laboratório: tudo o que não interessa fica fixo, para que a diferença entre os modelos venha só da estrutura gramatical. O preço é que o resultado vale para esse micromundo, não para o português do dia a dia.</div>
+</section>
+
+<!-- 5 -->
+<section class="capitulo">
+  <h2>5. Como o modelo foi treinado e avaliado</h2>
+
+  <h3>Treino</h3>
+  <p>O modelo quântico foi treinado em um <b>simulador</b> no computador comum, que calcula exatamente o que um computador quântico perfeito faria. O treino ajusta os ângulos de cada palavra para que as frases verdadeiras deem probabilidade alta e as falsas, baixa. A taxa de aprendizado e o número de épocas de cada modelo foram escolhidos numa parte separada dos dados (a <b>validação</b>), nunca no teste, para não “colar na prova”.</p>
+
+  <h3>Três provas diferentes</h3>
+  <table>
+    <tr><th>Divisão</th><th>O que fica fora do treino</th><th>O que ela testa</th></tr>
+    <tr><td><b>Padrão</b></td><td>Algumas frases de cada família</td><td>Se o modelo aprendeu o tipo de frase que já viu</td></tr>
+    <tr><td><b>Famílias inéditas</b></td><td>Uma família inteira de construção</td><td>Se a estrutura ajuda a entender uma construção nova</td></tr>
+    <tr><td><b>Palavras inéditas</b></td><td>Algumas palavras do vocabulário</td><td>Se o modelo lida com palavras que nunca viu</td></tr>
+  </table>
+  <p>Cada experimento foi repetido com <b>10 sementes</b> (10 inicializações aleatórias diferentes), e os resultados mostram a média e a variação entre elas.</p>
+
+  <h3>Os adversários</h3>
+  <ul>
+    <li><b>Sacola de palavras</b> e <b>n-gramas</b> (sequências de uma ou duas palavras): os modelos clássicos mais simples.</li>
+    <li><b>BiGRU</b>: uma rede neural recorrente pequena, que lê a frase nos dois sentidos e considera a ordem.</li>
+    <li><b>DisCoCat clássico</b>: a mesma gramática do modelo quântico, mas calculada com tensores comuns em vez de qubits. Serve para separar o efeito da gramática do efeito de ser quântico.</li>
+    <li><b>Ablações</b>: o próprio modelo quântico com a estrutura <b>embaralhada</b> ou com a <b>ordem ignorada</b>. Se a gramática importa, eles devem piorar.</li>
+  </ul>
+
+  <h3>Como medir</h3>
+  <p><b>Acurácia balanceada</b>: a média entre a taxa de acerto nas frases verdadeiras e nas falsas. Um palpite ao acaso dá 0,50; acertar tudo dá 1,00. <b>Acurácia por par</b>: o par só conta se o modelo acertar as duas frases — é a medida mais exigente de “entender quem fez o quê”.</p>
+</section>
+
+<!-- 6 -->
+<section class="capitulo">
+  <h2>6. Resultados na simulação</h2>
+  <p>A tabela mostra a acurácia balanceada média das 10 sementes, com a variação (desvio-padrão) entre elas. Lembre: <b>0,50 é o acaso</b>.</p>
+  <table>
+    <tr><th>Modelo</th><th class="n">Padrão</th><th class="n">Famílias inéditas</th><th class="n">Palavras inéditas</th></tr>
+    <tr><td><b>Quântico (simulação exata)</b></td><td class="n"><b>0,954 ± 0,043</b></td><td class="n">0,735 ± 0,109</td><td class="n">0,531 ± 0,046</td></tr>
+    <tr><td>Quântico (com amostragem)</td><td class="n">0,927 ± 0,045</td><td class="n">0,659 ± 0,112</td><td class="n">0,523 ± 0,059</td></tr>
+    <tr><td>DisCoCat clássico</td><td class="n">0,765 ± 0,160</td><td class="n"><b>0,794 ± 0,173</b></td><td class="n">0,492 ± 0,103</td></tr>
+    <tr><td>BiGRU</td><td class="n"><b>0,958 ± 0,044</b></td><td class="n">0,599 ± 0,117</td><td class="n">0,544 ± 0,061</td></tr>
+    <tr><td>n-gramas</td><td class="n">0,542</td><td class="n">0,200</td><td class="n">0,500</td></tr>
+    <tr><td>Sacola de palavras</td><td class="n">0,500</td><td class="n">0,500</td><td class="n">0,500</td></tr>
+    <tr><td>Quântico, estrutura embaralhada</td><td class="n">0,485 ± 0,058</td><td class="n">0,510 ± 0,038</td><td class="n">0,512 ± 0,049</td></tr>
+    <tr><td>Quântico, ordem ignorada</td><td class="n">0,500</td><td class="n">0,500</td><td class="n">0,500</td></tr>
+  </table>
+
+  <figure class="barras" role="img" aria-label="Barras da acurácia balanceada média de quatro modelos na prova padrão e na de famílias inéditas; a linha tracejada marca o acaso em 0,50">
+    <div class="grafico">
+      <div class="acaso"><span>acaso 0,50</span></div>
+      <div class="linha"><span class="rot">Quântico</span><div class="par"><div class="b pad" style="width:95.4%"><i>0,95</i></div><div class="b fam" style="width:73.5%"><i>0,74</i></div></div></div>
+      <div class="linha"><span class="rot">DisCoCat clássico</span><div class="par"><div class="b pad" style="width:76.5%"><i>0,77</i></div><div class="b fam" style="width:79.4%"><i>0,79</i></div></div></div>
+      <div class="linha"><span class="rot">BiGRU</span><div class="par"><div class="b pad" style="width:95.8%"><i>0,96</i></div><div class="b fam" style="width:59.9%"><i>0,60</i></div></div></div>
+      <div class="linha"><span class="rot">Quântico, estrutura embaralhada</span><div class="par"><div class="b pad" style="width:48.5%"><i>0,49</i></div><div class="b fam" style="width:51%"><i>0,51</i></div></div></div>
+      <div class="legenda"><span class="q pad"></span> prova padrão &nbsp;&nbsp; <span class="q fam"></span> famílias inéditas</div>
+    </div>
+    <figcaption><b>Figura 3.</b> Acurácia balanceada média (10 sementes) de quatro modelos. A barra vai de 0 a 1; a linha tracejada marca o acaso. Sem a estrutura, o modelo quântico não passa do acaso; com construções novas, os dois modelos com gramática ficam à frente da BiGRU.</figcaption>
+  </figure>
+</section>
+
+<section class="capitulo">
+  <h2>6. Resultados na simulação — como ler</h2>
+  <ol>
+    <li><b>A gramática é o ingrediente.</b> Com a estrutura, o modelo quântico chega a 0,95. Embaralhando a estrutura ou ignorando a ordem, ele vai para 0,49–0,50. As mesmas palavras e os mesmos ângulos treináveis não bastam: é a forma das ligações que carrega o sentido.</li>
+    <li><b>Empate na prova padrão.</b> Quântico (0,954) e BiGRU (0,958) diferem menos do que a variação entre sementes (cerca de 0,04). Na prática, empatam.</li>
+    <li><b>Construções novas favorecem a estrutura.</b> Com uma família inteira fora do treino, os dois modelos com gramática (0,79 e 0,74) ficam acima da BiGRU (0,60). A variação é alta, então a conclusão é de tendência, não de certeza.</li>
+    <li><b>O quântico não supera o clássico equivalente.</b> O DisCoCat clássico, com a mesma gramática, vai tão bem ou melhor. O que ajuda é a <b>estrutura</b>, não o fato de ser quântico.</li>
+    <li><b>Palavras novas: ninguém resolve.</b> Todos ficam perto de 0,50. Uma palavra nunca vista não tem ângulos treinados — o modelo não tem de onde tirar o significado dela.</li>
+    <li><b>O n-grama abaixo do acaso</b> (0,20) não é erro: o conjunto foi desenhado para que contar palavras e pares de palavras leve à resposta errada nas famílias novas.</li>
+  </ol>
+  <div class="caixa atencao"><b class="t">Leitura honesta</b>
+  Os resultados apoiam a ideia de que <b>a estrutura gramatical ajuda</b>, principalmente fora do que foi visto no treino. Eles <b>não</b> mostram vantagem do computador quântico sobre um computador comum.</div>
+</section>
+
+<!-- 7 -->
+<section class="capitulo">
+  <h2>7. No computador quântico de verdade</h2>
+  <p>Depois do treino em simulação, os ângulos aprendidos foram <b>congelados</b> — gravados e registrados no histórico do projeto <b>antes</b> de qualquer execução, para que ninguém pudesse ajustá-los depois de ver o resultado. Os circuitos foram então enviados a processadores reais da IBM, os <b>ibm_fez</b> e <b>ibm_kingston</b>, com 156 qubits cada.</p>
+
+  <table>
+    <tr><th>Rodada</th><th>Processador</th><th class="n">Circuitos</th><th>Frases</th><th class="n">Acurácia bal.</th><th class="n">Pós-seleção</th></tr>
+    <tr><td>v1</td><td>ibm_fez</td><td class="n">8</td><td>sujeito–verbo–objeto, parâmetros de uma versão anterior</td><td class="n">0,875</td><td class="n">21%</td></tr>
+    <tr><td>v2</td><td>ibm_kingston</td><td class="n">40</td><td>sujeito–verbo–objeto, modelo final</td><td class="n">1,000</td><td class="n">25%</td></tr>
+    <tr><td>v3</td><td>ibm_fez</td><td class="n">100</td><td>4 a 9 qubits</td><td class="n">0,980</td><td class="n">4,9%</td></tr>
+    <tr><td>v3</td><td>ibm_kingston</td><td class="n">100</td><td>4 a 9 qubits</td><td class="n">0,970</td><td class="n">4,8%</td></tr>
+  </table>
+  <p>Na v2, o modelo final acertou as 40 frases, inclusive as 8 que estavam reservadas para teste e nunca tinham sido usadas no treino.</p>
+
+  <figure>
+    <img src="../figures/hardware/hw-v2/histograma.svg" alt="Histograma de um par mínimo no hardware IBM e na simulação ideal">
+    <figcaption><b>Figura 4.</b> O par “professora ensina aluna” e “aluna ensina professora” no <b>ibm_kingston</b> (laranja) e na simulação ideal (azul). A frase verdadeira concentra a probabilidade em “Verdadeira”, a falsa em “Falsa”: o hardware real reproduz a inversão de papéis.</figcaption>
+  </figure>
+</section>
+
+<section class="capitulo">
+  <h2>7. Frases maiores: onde o hardware atual para</h2>
+  <p>A rodada v3 testou frases cada vez maiores, de 4 a 9 qubits. O resultado está na figura abaixo.</p>
+  <figure>
+    <img src="../figures/fig_hardware_qubits.svg" alt="Acurácia e taxa de pós-seleção por número de qubits">
+    <figcaption><b>Figura 5.</b> À esquerda, a acurácia por família; barras hachuradas indicam famílias inconclusivas. À direita, a fração de medições aproveitadas, em escala logarítmica: cada qubit a mais derruba a taxa.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Família</th><th class="n">Qubits</th><th class="n">Medições aproveitadas</th><th>Situação</th></tr>
+    <tr><td>Adjetivo</td><td class="n">4</td><td class="n">≈ 14%</td><td>funciona como na simulação</td></tr>
+    <tr><td>Lugar</td><td class="n">5</td><td class="n">≈ 7%</td><td>funciona como na simulação</td></tr>
+    <tr><td>Negação</td><td class="n">7</td><td class="n">≈ 1,5%</td><td>inconclusiva</td></tr>
+    <tr><td>Adjetivo + negação</td><td class="n">8</td><td class="n">≈ 0,8%</td><td>inconclusiva</td></tr>
+    <tr><td>Lugar + negação</td><td class="n">9</td><td class="n">≈ 0,5%</td><td>inconclusiva</td></tr>
+  </table>
+  <p>De 7 a 9 qubits, sobram em média só <b>21 a 65 medições válidas</b> por frase, das 4.096 executadas. O projeto definiu antes do experimento que abaixo de 100 o resultado é <b>inconclusivo</b>. As acurácias continuam altas, mas com tão poucas medições não seria honesto tratá-las como prova.</p>
+  <div class="caixa lembrar"><b class="t">O achado mais interessante do hardware</b>
+  O gargalo não é o ruído do processador: as duas máquinas deram resultados praticamente iguais e próximos da simulação. O gargalo é a <b>pós-seleção</b>, que descarta uma fração exponencialmente maior de execuções a cada palavra a mais. Frases longas exigiriam muito mais execuções — ou outra forma de codificar a gramática.</div>
+  <p class="peq">Custo: as quatro rodadas usaram juntas 4 min 38 s de processador quântico (4,60 unidades de recurso), dentro da cota gratuita da IBM.</p>
+</section>
+
+<!-- 8 -->
+<section class="capitulo">
+  <h2>8. O que aprendemos e os limites</h2>
+  <h3>Aprendizados</h3>
+  <ul>
+    <li>Transformar a gramática em circuito dá ao modelo a capacidade de distinguir papéis — e a prova é que, sem a estrutura, ele volta ao acaso.</li>
+    <li>A vantagem da estrutura aparece onde mais interessa: em construções que não estavam no treino.</li>
+    <li>O mesmo ganho aparece no equivalente clássico; o mérito é da gramática, não do hardware quântico.</li>
+    <li>Os computadores quânticos de hoje já executam essas frases curtas com fidelidade; o limite prático é a pós-seleção, não o ruído.</li>
+  </ul>
+  <h3>Limites</h3>
+  <ul>
+    <li><b>Dados controlados.</b> 240 frases, vocabulário pequeno e regras explícitas. O resultado não se estende automaticamente ao português do dia a dia.</li>
+    <li><b>Palavras novas.</b> Nenhum modelo generaliza para palavras fora do treino.</li>
+    <li><b>Variação alta</b> nas famílias inéditas: as conclusões ali são de tendência.</li>
+    <li><b>Hardware como demonstração.</b> Até 100 circuitos por rodada; famílias grandes ficaram inconclusivas.</li>
+  </ul>
+  <h3>Próximos passos possíveis</h3>
+  <ul>
+    <li>Construções mais ricas, como orações relativas (“Ana, que ajuda Bia, admira Caio”) e coordenação, em simulação.</li>
+    <li>Codificações com menos pós-seleção, para levar frases maiores ao hardware.</li>
+    <li>Palavras novas descritas por partes conhecidas, para atacar o limite do vocabulário.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="capitulo">
+  <h2>9. Como o projeto foi construído</h2>
+  <p>Além do resultado científico, o projeto foi feito para ser <b>verificável</b> por qualquer pessoa.</p>
+  <ul>
+    <li><b>Tudo é reproduzível por comando.</b> Tabelas e figuras são geradas por script a partir dos resultados gravados; um comando confere se o que está publicado bate com os dados.</li>
+    <li><b>Testes que precisam falhar.</b> Além de 84 testes automáticos, o projeto usa <b>testes sabotados</b>: corromper de propósito um número, uma regra gramatical ou uma figura deve fazer a verificação reprovar. Se a sabotagem passasse, o teste não estaria testando nada.</li>
+    <li><b>Procedência.</b> Cada resultado registra o código exato que o gerou e se havia alterações não gravadas. Os circuitos enviados à IBM foram registrados antes da execução, e as contagens brutas e os identificadores dos jobs estão no repositório.</li>
+    <li><b>Segurança.</b> A chave de acesso à IBM nunca entrou no código nem no histórico; foi digitada só no terminal, no momento do envio.</li>
+    <li><b>Especificação antes do código.</b> O trabalho seguiu especificação, plano e lista de tarefas escritos antes da implementação, com uma verificação final de cada critério de sucesso.</li>
+  </ul>
+  <table>
+    <tr><th>Peça</th><th>Ferramenta</th></tr>
+    <tr><td>Linguagem e ambiente</td><td>Python 3.12, uv</td></tr>
+    <tr><td>Gramática e circuitos</td><td>lambeq 0.5 (Quantinuum), análise de pregrupos própria</td></tr>
+    <tr><td>Simulação e hardware</td><td>Qiskit 2.6, Qiskit Aer, Qiskit IBM Runtime, pytket</td></tr>
+    <tr><td>Modelos clássicos</td><td>PyTorch</td></tr>
+    <tr><td>Figuras</td><td>Matplotlib, paleta acessível Okabe–Ito</td></tr>
+  </table>
+</section>
+
+<!-- 10 -->
+<section class="capitulo">
+  <h2>10. Glossário</h2>
+  <table>
+    <tr><th>Termo</th><th>Significado</th></tr>
+    <tr><td>Acurácia balanceada</td><td>Média da taxa de acerto nas frases verdadeiras e nas falsas; 0,50 é o acaso.</td></tr>
+    <tr><td>Ablação</td><td>Versão do modelo com uma parte removida, para medir a importância dessa parte.</td></tr>
+    <tr><td>BiGRU</td><td>Rede neural recorrente que lê a frase nos dois sentidos.</td></tr>
+    <tr><td>Circuito IQP</td><td>Família de circuitos quânticos usada pelo lambeq para representar palavras.</td></tr>
+    <tr><td>DisCoCat</td><td>Teoria que liga gramática e espaços vetoriais, permitindo traduzir frases em circuitos.</td></tr>
+    <tr><td>Par mínimo</td><td>Duas frases quase iguais que diferem num único ponto, como a troca de papéis.</td></tr>
+    <tr><td>Pós-seleção</td><td>Aceitar só as execuções em que certos qubits deram o resultado esperado.</td></tr>
+    <tr><td>Pregrupo</td><td>Gramática em que cada palavra tem um tipo com encaixes à esquerda e à direita.</td></tr>
+    <tr><td>Qubit</td><td>Unidade de informação quântica; ao ser medida, dá 0 ou 1 com certas probabilidades.</td></tr>
+    <tr><td>Semente</td><td>Número que fixa a parte aleatória do treino; repetir com várias mostra a variação.</td></tr>
+    <tr><td>Shot</td><td>Uma execução do circuito seguida de medição.</td></tr>
+    <tr><td>Transpilação</td><td>Reescrever o circuito com as operações e os qubits físicos que o chip realmente tem.</td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm">Perguntas para fixar</h2>
+  <ol>
+    <li>Por que contar palavras não basta para distinguir “Ana ajuda Bia” de “Bia ajuda Ana”?</li>
+    <li>O que acontece com o modelo quântico quando a estrutura gramatical é embaralhada? O que isso prova?</li>
+    <li>Em que situação os modelos com gramática se saíram melhor que a rede neural?</li>
+    <li>Por que frases com negação ficaram inconclusivas no hardware real, mesmo com acertos altos?</li>
+    <li>O projeto mostra vantagem quântica? Por quê?</li>
+  </ol>
+  <p class="peq">Respostas: (1) as duas têm as mesmas palavras; (2) cai ao acaso, logo o ganho vem da estrutura; (3) quando uma família inteira de construção ficou fora do treino; (4) a pós-seleção deixou menos de 100 medições válidas por frase; (5) não — o equivalente clássico com a mesma gramática vai tão bem quanto.</p>
+</section>
+
+</body>
+</html>
