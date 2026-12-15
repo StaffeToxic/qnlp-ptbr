@@ -1,0 +1,143 @@
+{
+  "backend": "aer_noisy:fake_manila",
+  "executed_at": "2026-12-15T09:02:14Z",
+  "extra_metadata": {
+    "sc005_hardware_status": "Real IBM QPU submission requires explicit maintainer approval and QISKIT_IBM_TOKEN (research.md D8 / analysis.md A1); offline noisy simulation published per SC-005.",
+    "simulated_device": "fake_manila"
+  },
+  "frozen_at": "2026-12-15T09:00:40Z",
+  "frozen_manifest_commit": "c02786a734e0d94937eaa06642c6e3c6d1c4d4d9",
+  "frozen_manifest_committed": true,
+  "frozen_manifest_sha256": "e99af7b1fb7c321f023175fca35a9d569f961efe8113c22c5759aec688263a8c",
+  "job_id": "local-noisy-2026-12-15-noisy",
+  "origem": "ruidoso",
+  "run_id": "2026-12-15-noisy",
+  "seed_simulator": 42,
+  "seed_transpiler": 42,
+  "shots": 4096,
+  "transpiled_circuits": [
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0073",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0073.qpy",
+      "qpy_sha256": "2ca0538b096679cacc762342e0d5757163a9fe35c40de9cad91156a8afa7acfe",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0074",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0074.qpy",
+      "qpy_sha256": "3f8ed88d31f728965d9647fe0928785a69d30143b777cf0c2f11b989775a0b43",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0121",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0121.qpy",
+      "qpy_sha256": "742dffe80b738ec27bdefaaa9ebb8a6ade635549743150cc37d7598e4ca634cb",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0122",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0122.qpy",
+      "qpy_sha256": "893fc6a4a2e316bd8c2ebf326372bdb0809f40d8b03a0a5328e1526d1edbe193",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0217",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0217.qpy",
+      "qpy_sha256": "9be9fe37c8075198d8ca7e5a51f573a8a932afd4a6c4ddede4da818e999b9816",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0218",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0218.qpy",
+      "qpy_sha256": "b222b6d7d9804327632bbaffa28ed4d388aa3dae62ee7e4764896f374e209597",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0229",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0229.qpy",
+      "qpy_sha256": "64db57502abce42599c770739fc89b620864f51bdd4877be03d06b1c1fb92136",
+      "size": 33
+    },
+    {
+      "count_ops": {
+        "cx": 4,
+        "measure": 5,
+        "rz": 16,
+        "sx": 8
+      },
+      "depth": 16,
+      "item_id": "item-0230",
+      "num_qubits": 5,
+      "qpy_path": "transpiled/item-0230.qpy",
+      "qpy_sha256": "3bd6fa6a20d08ebf801e0897a05c8979e240b32b06e8e53bf7d78d6e3cc09109",
+      "size": 33
+    }
+  ],
+  "transpiler_optimization_level": 1,
+  "versoes": {
+    "lambeq": "0.5.0",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qnlp_ptbr": "0.1.0",
+    "scikit_learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
