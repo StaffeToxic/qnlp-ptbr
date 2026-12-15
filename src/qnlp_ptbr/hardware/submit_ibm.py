@@ -21,7 +21,7 @@ from typing import Any
 
 from qiskit.transpiler import generate_preset_pass_manager
 from qiskit_ibm_runtime import SamplerV2
-from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+from qiskit_ibm_runtime.fake_provider import FakeGuadalupeV2, FakeManilaV2
 
 from qnlp_ptbr.hardware.freeze import HARDWARE_MAX_QUBITS, load_frozen_bundle
 from qnlp_ptbr.hardware.noisy import DEFAULT_MIN_VALID_SHOTS, save_hardware_run_artifacts
@@ -79,7 +79,12 @@ def submit_frozen_circuits(
     circuits = [qc for _, qc in loaded_pairs]
 
     if dry_run:
-        target_backend = backend if backend is not None else FakeManilaV2()
+        if backend is not None:
+            target_backend = backend
+        elif int(manifest.get("max_qubits", HARDWARE_MAX_QUBITS)) > 5:
+            target_backend = FakeGuadalupeV2()
+        else:
+            target_backend = FakeManilaV2()
         pass_manager = generate_preset_pass_manager(
             target=target_backend.target,
             optimization_level=optimization_level,
@@ -135,7 +140,7 @@ def submit_frozen_circuits(
         target_backend = service.least_busy(
             operational=True,
             simulator=False,
-            min_num_qubits=HARDWARE_MAX_QUBITS,
+            min_num_qubits=int(manifest.get("max_qubits", HARDWARE_MAX_QUBITS)),
         )
 
     pass_manager = generate_preset_pass_manager(
@@ -267,6 +272,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"job_id={res['job_id']}] bacc={res['metricas_globais']['balanced_accuracy']:.3f} "
         f"ps={res['taxa_pos_selecao']:.3f} -> {summary['run_dir']}"
     )
+    by_fam = res.get("metadata", {}).get("detalhes_por_familia")
+    if isinstance(by_fam, dict) and len(by_fam) > 1:
+        for fam_name, fdata in by_fam.items():
+            ci_b = fdata["ic"]["balanced_accuracy"]
+            print(
+                f"  [fam={fam_name} | q={fdata['n_qubits']} | n={fdata['n']}] "
+                f"bacc={fdata['balanced_accuracy']:.3f} "
+                f"[{ci_b['lower']:.3f}, {ci_b['upper']:.3f}] "
+                f"ps={fdata['taxa_pos_selecao']:.3f} "
+                f"inconc={fdata['inconclusive_count']}"
+            )
     by_part = res.get("metadata", {}).get("metricas_por_particao")
     if isinstance(by_part, dict):
         for part_name, pdata in by_part.items():
@@ -278,7 +294,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"[{ci_b['lower']:.3f}, {ci_b['upper']:.3f}] "
                 f"pair={pdata['pair_accuracy']:.3f} "
                 f"[{ci_p['lower']:.3f}, {ci_p['upper']:.3f}] "
-                f"ps={pdata['taxa_pos_selecao']:.3f}"
+                f"ps={pdata['taxa_pos_selecao']:.3f} "
+                f"inconc={pdata['inconclusive_count']}"
             )
     return 0
 

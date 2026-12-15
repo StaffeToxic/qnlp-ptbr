@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import random
 import subprocess
 from typing import TYPE_CHECKING, Any
 
@@ -30,9 +31,17 @@ if TYPE_CHECKING:
 
 FREEZE_SCHEMA_VERSION = 1
 HARDWARE_ALLOWED_FAMILIES = frozenset({"svo"})
+HARDWARE_V3_ALLOWED_FAMILIES = frozenset(
+    {"adjetivo", "locativo", "negacao", "adjetivo+negacao", "locativo+negacao"}
+)
+HARDWARE_EXTENDED_ALLOWED_FAMILIES = (
+    HARDWARE_ALLOWED_FAMILIES | HARDWARE_V3_ALLOWED_FAMILIES
+)
 HARDWARE_MAX_QUBITS = 3
+HARDWARE_EXTENDED_MAX_QUBITS = 9
 HARDWARE_MIN_CIRCUITS = 4
 HARDWARE_MAX_CIRCUITS = 8
+HARDWARE_V3_MAX_CIRCUITS = 100
 VALID_PARTITIONS = frozenset({"train", "val", "test"})
 
 
@@ -99,6 +108,90 @@ def select_hardware_items(
     return selected
 
 
+def select_hardware_v3_items(
+    items: Sequence[DatasetItem],
+    partition_by_item_id: Mapping[str, str],
+    *,
+    allowed_families: frozenset[str] = HARDWARE_V3_ALLOWED_FAMILIES,
+    max_circuits: int = HARDWARE_V3_MAX_CIRCUITS,
+    sampling_seed: int = 42,
+) -> list[DatasetItem]:
+    """Deterministically sample complete minimal pairs per family for Q009c.
+
+    Preserves complete minimal pairs and stratifies across partitions (preferring
+    all test pairs first, then balanced train/val pairs) using a fixed RNG seed.
+    """
+    if not allowed_families or not allowed_families.issubset(HARDWARE_EXTENDED_ALLOWED_FAMILIES):
+        raise HardwareFreezeError(
+            f"Unsupported hardware v3 families: {sorted(allowed_families)} "
+            f"(allowed: {sorted(HARDWARE_EXTENDED_ALLOWED_FAMILIES)})."
+        )
+    if type(max_circuits) is not int or max_circuits < HARDWARE_MIN_CIRCUITS:
+        raise HardwareFreezeError(f"max_circuits must be >= {HARDWARE_MIN_CIRCUITS}, got {max_circuits!r}")
+
+    fams = sorted(allowed_families)
+    max_pairs_total = max_circuits // 2
+    base_pairs_per_fam = max_pairs_total // len(fams)
+    remainder = max_pairs_total % len(fams)
+
+    rng = random.Random(sampling_seed)
+    selected: list[DatasetItem] = []
+
+    for fam_idx, fam in enumerate(fams):
+        target_pairs = base_pairs_per_fam + (1 if fam_idx < remainder else 0)
+        by_pair: dict[str, list[DatasetItem]] = defaultdict(list)
+        for item in items:
+            if item.familia == fam:
+                by_pair[item.par_id].append(item)
+
+        pairs_by_part: dict[str, list[str]] = defaultdict(list)
+        for pid in sorted(by_pair):
+            pair_items = sorted(by_pair[pid], key=lambda it: it.id)
+            if len(pair_items) != 2:
+                continue
+            parts = {partition_by_item_id.get(it.id) for it in pair_items}
+            if len(parts) != 1 or not parts.issubset(VALID_PARTITIONS):
+                raise HardwareFreezeError(
+                    f"Pair '{pid}' has invalid or mixed partitions: {parts}."
+                )
+            pairs_by_part[next(iter(parts))].append(pid)
+
+        # Deterministic shuffle within each partition using fixed seed.
+        for part in ("test", "train", "val"):
+            rng.shuffle(pairs_by_part[part])
+
+        chosen_pids: list[str] = []
+        # Take all test pairs first (up to target_pairs), then split remainder across train/val.
+        take_test = min(len(pairs_by_part["test"]), target_pairs)
+        chosen_pids.extend(pairs_by_part["test"][:take_test])
+        rem = target_pairs - len(chosen_pids)
+
+        if rem > 0:
+            # Aim for 2/3 train, 1/3 val of remaining budget (e.g., 4 train + 2 val when rem=6).
+            want_val = min(len(pairs_by_part["val"]), max(1, rem // 3))
+            want_train = min(len(pairs_by_part["train"]), rem - want_val)
+            chosen_pids.extend(pairs_by_part["train"][:want_train])
+            chosen_pids.extend(pairs_by_part["val"][:want_val])
+
+            leftover = target_pairs - len(chosen_pids)
+            if leftover > 0:
+                pool = (
+                    pairs_by_part["train"][want_train:]
+                    + pairs_by_part["val"][want_val:]
+                    + pairs_by_part["test"][take_test:]
+                )
+                chosen_pids.extend(pool[:leftover])
+
+        for pid in sorted(chosen_pids):
+            selected.extend(sorted(by_pair[pid], key=lambda it: it.id))
+
+    if len(selected) < HARDWARE_MIN_CIRCUITS:
+        raise HardwareFreezeError(
+            f"Only {len(selected)} eligible items found; at least {HARDWARE_MIN_CIRCUITS} required."
+        )
+    return selected
+
+
 def freeze_circuits(
     items: Sequence[DatasetItem],
     trained: TrainedQuantumModel,
@@ -114,17 +207,25 @@ def freeze_circuits(
     max_circuits: int = HARDWARE_MAX_CIRCUITS,
     frozen_at: str | None = None,
     partition_by_item_id: Mapping[str, str] | None = None,
+    allow_extended: bool = False,
+    note: str | None = None,
+    extra_manifest_fields: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Compile, bind, serialize (QPY), and manifest SVO circuits (<= 3 qubits)."""
+    """Compile, bind, serialize (QPY), and manifest hardware circuits."""
+    qubit_ceiling = HARDWARE_EXTENDED_MAX_QUBITS if allow_extended else HARDWARE_MAX_QUBITS
+    family_ceiling = (
+        HARDWARE_EXTENDED_ALLOWED_FAMILIES if allow_extended else HARDWARE_ALLOWED_FAMILIES
+    )
+
     if type(shots) is not int or shots <= 0:
         raise HardwareFreezeError(f"shots must be a positive integer, got {shots!r}")
-    if type(max_qubits) is not int or max_qubits < 1 or max_qubits > HARDWARE_MAX_QUBITS:
+    if type(max_qubits) is not int or max_qubits < 1 or max_qubits > qubit_ceiling:
         raise HardwareFreezeError(
-            f"max_qubits for hardware must be in [1, {HARDWARE_MAX_QUBITS}], got {max_qubits!r}"
+            f"max_qubits for hardware must be in [1, {qubit_ceiling}], got {max_qubits!r}"
         )
-    if not allowed_families or not allowed_families.issubset(HARDWARE_ALLOWED_FAMILIES):
+    if not allowed_families or not allowed_families.issubset(family_ceiling):
         raise HardwareFreezeError(
-            f"Hardware circuits are restricted to {sorted(HARDWARE_ALLOWED_FAMILIES)}, "
+            f"Hardware circuits are restricted to {sorted(family_ceiling)}, "
             f"got {sorted(allowed_families)}."
         )
     if not (min_circuits <= len(items) <= max_circuits):
@@ -274,7 +375,8 @@ def freeze_circuits(
         "versoes": collect_versions(),
         "git_commit": get_git_commit() or "unknown",
         "git_dirty": is_git_dirty(),
-        "note": (
+        "note": note
+        or (
             "Circuits frozen before any noisy or real hardware execution "
             "(plan.md Decision 5; research.md D3a & D8). Only SVO circuits (<= 3 qubits)."
         ),
@@ -283,6 +385,10 @@ def freeze_circuits(
         manifest["partition_counts"] = dict(
             sorted(Counter(str(partition_by_item_id[it.id]) for it in items).items())
         )
+    if extra_manifest_fields:
+        for k, v in extra_manifest_fields.items():
+            if k not in manifest:
+                manifest[k] = v
 
     manifest_path = out_path / "manifest.json"
     payload = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
@@ -340,9 +446,23 @@ def verify_frozen_bundle(
         raise ManifestIntegrityError(f"manifest.shots must be a positive integer, got {shots!r}")
 
     max_qubits = manifest["max_qubits"]
-    if isinstance(max_qubits, bool) or not isinstance(max_qubits, int) or max_qubits > HARDWARE_MAX_QUBITS:
+    if (
+        isinstance(max_qubits, bool)
+        or not isinstance(max_qubits, int)
+        or not (1 <= max_qubits <= HARDWARE_EXTENDED_MAX_QUBITS)
+    ):
         raise ManifestIntegrityError(
-            f"manifest.max_qubits must be <= {HARDWARE_MAX_QUBITS}, got {max_qubits!r}"
+            f"manifest.max_qubits must be in [1, {HARDWARE_EXTENDED_MAX_QUBITS}], got {max_qubits!r}"
+        )
+
+    raw_allowed = manifest["allowed_families"]
+    if not isinstance(raw_allowed, list) or not raw_allowed:
+        raise ManifestIntegrityError("manifest.allowed_families must be a non-empty list.")
+    allowed_families = set(raw_allowed)
+    if not allowed_families.issubset(HARDWARE_EXTENDED_ALLOWED_FAMILIES):
+        raise ManifestIntegrityError(
+            f"manifest.allowed_families contains unknown family: "
+            f"{sorted(allowed_families - HARDWARE_EXTENDED_ALLOWED_FAMILIES)}."
         )
 
     circuits = manifest["circuits"]
@@ -373,15 +493,15 @@ def verify_frozen_bundle(
                     f"(allowed: {sorted(VALID_PARTITIONS)})."
                 )
         familia = entry.get("familia")
-        if familia not in HARDWARE_ALLOWED_FAMILIES:
+        if familia not in allowed_families:
             raise ManifestIntegrityError(
                 f"Circuit '{item_id}' has disallowed family '{familia}' "
-                f"(allowed: {sorted(HARDWARE_ALLOWED_FAMILIES)})."
+                f"(allowed: {sorted(allowed_families)})."
             )
         n_qubits = entry.get("n_qubits")
-        if isinstance(n_qubits, bool) or not isinstance(n_qubits, int) or n_qubits > HARDWARE_MAX_QUBITS:
+        if isinstance(n_qubits, bool) or not isinstance(n_qubits, int) or n_qubits > max_qubits:
             raise ManifestIntegrityError(
-                f"Circuit '{item_id}' declares {n_qubits} qubits > {HARDWARE_MAX_QUBITS}."
+                f"Circuit '{item_id}' declares {n_qubits} qubits > {max_qubits}."
             )
 
         qpy_rel = entry.get("qpy_path")
@@ -411,10 +531,10 @@ def verify_frozen_bundle(
                 f"QPY file for '{item_id}' must contain exactly one QuantumCircuit."
             )
         qc = loaded[0]
-        if qc.num_qubits != n_qubits or qc.num_qubits > HARDWARE_MAX_QUBITS:
+        if qc.num_qubits != n_qubits or qc.num_qubits > max_qubits:
             raise ManifestIntegrityError(
                 f"Loaded QPY for '{item_id}' has {qc.num_qubits} qubits "
-                f"(manifest={n_qubits}, max={HARDWARE_MAX_QUBITS})."
+                f"(manifest={n_qubits}, max={max_qubits})."
             )
 
     return manifest
