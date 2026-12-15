@@ -25,7 +25,11 @@ Considere o par mínimo:
 - **"Ana ajuda Bia"** — sujeito: *Ana* · verbo: *ajuda* · objeto: *Bia*
 - **"Bia ajuda Ana"** — sujeito: *Bia* · verbo: *ajuda* · objeto: *Ana*
 
-As duas frases têm **exatamente as mesmas palavras**, mas papéis invertidos. Um classificador *bag-of-words* vê o mesmo vetor para ambas; no modelo composicional, os mesmos blocos de parâmetros são conectados em posições diferentes, gerando circuitos distintos. *(A figura ilustrada com papéis coloridos será gerada automaticamente por script em `docs/figures/` na etapa de relatórios.)*
+As duas frases têm **exatamente as mesmas palavras**, mas papéis invertidos. Um classificador *bag-of-words* vê o mesmo vetor para ambas; no modelo composicional, os mesmos blocos de parâmetros são conectados em posições diferentes, gerando circuitos distintos.
+
+![Par mínimo contrastivo "Ana ajuda Bia" versus "Bia ajuda Ana" com papéis gramaticais coloridos na paleta Okabe-Ito: sujeito em azul, verbo em laranja e objeto em verde.](docs/figures/fig1_par_exemplo.svg)
+
+*Par mínimo "Ana ajuda Bia" vs. "Bia ajuda Ana". Observe que as palavras são idênticas, mas os papéis de sujeito (azul) e objeto (verde) trocam de posição.*
 
 ## Como a frase vira circuito
 
@@ -38,7 +42,9 @@ flowchart LR
     C --> M["Medição do fio s<br/>Probabilidade de classe"]
 ```
 
-*(O painel lado a lado com o diagrama gramatical colorido e o circuito quântico equivalente será gerado por script em `docs/figures/` na etapa de relatórios.)*
+![Painel lado a lado mostrando o diagrama de pregroup de "Ana ajuda Bia" (sujeito em azul, verbo em laranja, objeto em verde) e o circuito quântico IQP compilado (3 qubits e 8 parâmetros) com pós-seleção.](docs/figures/fig2_diagrama_circuito.svg)
+
+*Conversão de "Ana ajuda Bia" em circuito IQP (3 qubits, 8 parâmetros). Observe que as cores dos papéis gramaticais (Okabe-Ito) correspondem aos blocos de portas nos fios do circuito.*
 
 ## Resultados
 
@@ -53,6 +59,7 @@ Pré-requisitos: **Python 3.12** e [`uv`](https://docs.astral.sh/uv/). Todos os 
 ```bash
 uv sync --python 3.12
 uv run pytest
+uv run qnlp report --check --allow-empty-results
 uv run qnlp --help
 ```
 
