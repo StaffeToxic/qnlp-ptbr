@@ -9,9 +9,6 @@ import io
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-import matplotlib
-from matplotlib.backends.backend_svg import FigureCanvasSVG
-from matplotlib.figure import Figure
 import numpy as np
 
 from qnlp_ptbr.circuits import CircuitConfig, CircuitRecord, sentence_to_circuit
@@ -387,6 +384,10 @@ def render_fig3_results_svg(results: Sequence[Mapping[str, Any]]) -> FigureSpec:
         "axes.edgecolor": "#cbd5e1",
         "axes.linewidth": 0.8,
     }
+
+    import matplotlib
+    from matplotlib.backends.backend_svg import FigureCanvasSVG
+    from matplotlib.figure import Figure
 
     with matplotlib.rc_context(rc_overrides):
         fig_w = max(8.2, 1.5 * n_cats + 2.0)
