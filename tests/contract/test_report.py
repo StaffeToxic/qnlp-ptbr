@@ -12,6 +12,7 @@ import pytest
 
 from qnlp_ptbr.cli import main as cli_main
 from qnlp_ptbr.report import (
+    MAX_README_TABLE_LINES,
     OKABE_ITO_ROLES,
     DirtyResultError,
     ReportError,
@@ -122,7 +123,12 @@ def test_generate_report_creates_all_three_figures_and_updates_readme(tmp_path: 
     block = _extract_results_block(updated_readme)
     for model_name in EXPECTED_MODELS:
         assert f"`{model_name}`" in block
-    assert "Taxa média de pós-seleção por família" in block
+    assert "[docs/resultados.md](docs/resultados.md)" in block
+
+    detailed_md = (tmp_path / "docs" / "resultados.md").read_text(encoding="utf-8")
+    assert "Taxa média de pós-seleção por família" in detailed_md
+    for model_name in EXPECTED_MODELS:
+        assert f"`{model_name}`" in detailed_md
 
     # SC-008 & Principle V: >= 3 SVG figures in README, each with alt text and caption
     fig_matches = re.findall(
@@ -249,3 +255,45 @@ def test_cli_report_and_check_roundtrip(tmp_path: Path) -> None:
     assert cli_main([*args, "--check"]) == 1
     assert cli_main(args) == 0
     assert cli_main([*args, "--check"]) == 0
+
+
+def test_readme_results_block_has_at_most_40_table_lines_and_links_detailed_md(tmp_path: Path) -> None:
+    """Principle V: README results block must stay readable (<= 40 table lines); per-seed goes to docs/resultados.md."""
+    # Check committed README.md directly
+    committed_block = _extract_results_block(REPO_README.read_text(encoding="utf-8"))
+    committed_table_lines = [ln for ln in committed_block.splitlines() if ln.strip().startswith("|")]
+    assert len(committed_table_lines) <= MAX_README_TABLE_LINES, (
+        f"README results block has {len(committed_table_lines)} table lines "
+        f"(max {MAX_README_TABLE_LINES})"
+    )
+
+    # Also verify full generation against repo results/ and hardware/runs/
+    figures_dir = tmp_path / "docs" / "figures"
+    readme_md = tmp_path / "README.md"
+    detailed_md_path = tmp_path / "docs" / "resultados.md"
+    shutil.copyfile(REPO_README, readme_md)
+
+    summary = generate_report(
+        results_dir=REPO_ROOT / "results",
+        figures_dir=figures_dir,
+        readme_path=readme_md,
+        lexicon_path=REPO_LEXICON,
+        detailed_results_path=detailed_md_path,
+        hardware_runs_dir=REPO_ROOT / "hardware" / "runs",
+        check=False,
+    )
+    block = _extract_results_block(readme_md.read_text(encoding="utf-8"))
+    table_lines = [ln for ln in block.splitlines() if ln.strip().startswith("|")]
+    assert len(table_lines) <= MAX_README_TABLE_LINES, (
+        f"Generated README results block has {len(table_lines)} table lines "
+        f"(max {MAX_README_TABLE_LINES})"
+    )
+    assert "docs/figures/fig3_resultados.svg" in block
+    assert "[docs/resultados.md](docs/resultados.md)" in block
+    assert "±" in block
+    if summary.n_hardware_runs > 0:
+        assert "Backend | Job ID | n | Acurácia bal. | Pós-seleção" in block
+
+    detailed_text = detailed_md_path.read_text(encoding="utf-8")
+    detailed_table_lines = [ln for ln in detailed_text.splitlines() if ln.strip().startswith("|")]
+    assert len(detailed_table_lines) > MAX_README_TABLE_LINES
