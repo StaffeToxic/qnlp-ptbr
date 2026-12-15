@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft — aguarda pesquisa da Fase 0 (`research/R5*`)
+**Status**: Clarified — decisões em `research.md` (D1–D10)
 
 **Input**: User description: "Projeto de computação quântica inédito para o currículo: transformar a
 gramática de frases em português em circuitos quânticos (modelo composicional DisCoCat, biblioteca
@@ -20,6 +20,15 @@ usam as mesmas palavras, mas geram circuitos diferentes, porque a gramática lig
 diferentes. Há trabalhos em inglês e árabe; a pesquisa (R4, conferida em 15/12/2026) não encontrou nada
 em português. Não existe parser de português pronto para essa biblioteca: a gramática é escrita à mão e é
 parte da contribuição.
+
+## Clarifications
+
+### Session 2026-12-15
+
+- Q: Quais construções? → A: SVO, SV, negação pré-verbal, adjetivo pós-nominal, locativo pós-verbal; relativa "que" fora do MVP (D3).
+- Q: Concordância? → A: validada na camada lexical com rejeição e motivo; circuitos só com `n` e `s` (D3).
+- Q: Qual tarefa? → A: frase única verdadeira/falsa num micromundo, em pares mínimos com regras anti-atalho (D4).
+- Q: Envio à IBM? → A: só com liberação do mantenedor; sem cota, publica-se o simulador ruidoso (D8).
 
 ## User Scenarios & Testing *(mandatory)*
 
