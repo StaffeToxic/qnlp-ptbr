@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "qnlp-ptbr: Compositional Quantum NLP for Brazilian Portuguese"
+abstract: "Compositional quantum NLP in Brazilian Portuguese: a pregroup microgrammar, IQP circuits with lambeq, and comparisons with classical models."
+type: software
+version: 0.1.0
+authors:
+  - family-names: "Fernandes Oliveira"
+    given-names: "Anthony Emanuel"
+    affiliation: "Universidade Federal do Paraná (UFPR)"
+repository-code: "https://github.com/StaffeToxic/qnlp-ptbr"
+license: MIT
+keywords:
+  - quantum natural language processing
+  - DisCoCat
+  - lambeq
+  - Brazilian Portuguese
