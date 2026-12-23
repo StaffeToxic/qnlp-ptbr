@@ -18,7 +18,7 @@ uv run --no-sync qnlp report --check
 git status --porcelain
 ```
 
-O clone ficou em `C:\Users\User\AppData\Local\Temp\qnlp-q012-943cf7f7652146c0a9c6765ef91d4e73`. O lock resolveu 136 pacotes e instalou 116. A suíte terminou com `84 passed in 119.55s (0:01:59)`, código 0. O relatório retornou `Relatório atualizado (3 figura(s), 246 resultado(s)).`, código 0. As duas consultas de estado tiveram saída vazia.
+O clone ficou em `~\AppData\Local\Temp\qnlp-q012-943cf7f7652146c0a9c6765ef91d4e73`. O lock resolveu 136 pacotes e instalou 116. A suíte terminou com `84 passed in 119.55s (0:01:59)`, código 0. O relatório retornou `Relatório atualizado (3 figura(s), 246 resultado(s)).`, código 0. As duas consultas de estado tiveram saída vazia.
 
 Ambiente observado em Windows com uv 0.11.12, CPython 3.12.13, PyTorch 2.15.0, lambeq 0.5.0, Qiskit 2.6.3, Runtime 0.52.1, Matplotlib 3.11.2 e pytest 9.2.0. O PyTorch informou `torch.version.cuda = None` e `torch.cuda.is_available() = False`.
 
@@ -304,7 +304,7 @@ print("identities", dict(identities))
 print("IBM exact comparison:", "performed" if len(token) >= 12 else "environment absent")
 print("findings (object, rule only):", findings)
 raise SystemExit(bool(findings))
-'@ | python - 'C:/Users/User/Documents/GitHub/qnlp-ptbr-wt-Q012'
+'@ | python - '~/Documents/GitHub/qnlp-ptbr-wt-Q012'
 ```
 
 ### Auditoria dos links
@@ -396,5 +396,5 @@ for failure in broken:
     print("BROKEN", *failure)
 print("broken:", len(broken))
 raise SystemExit(bool(broken))
-'@ | .venv/Scripts/python.exe - 'C:/Users/User/Documents/GitHub/qnlp-ptbr-wt-Q012'
+'@ | .venv/Scripts/python.exe - '~/Documents/GitHub/qnlp-ptbr-wt-Q012'
 ```

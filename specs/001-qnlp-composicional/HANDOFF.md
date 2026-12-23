@@ -1,7 +1,7 @@
 # Handoff — 001 PLN quântico composicional em português
 
 ## Repositório
-`C:\Users\User\Documents\GitHub\qnlp-ptbr` (git local, sem remoto). Branch base `001-qnlp-composicional`;
+`~\Documents\GitHub\qnlp-ptbr` (git local, sem remoto). Branch base `001-qnlp-composicional`;
 cada tarefa em `t/<ID>` criada da base atualizada.
 
 ## Leia antes de codar

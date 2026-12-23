@@ -3,7 +3,7 @@
 Você é pesquisador. NÃO escreva código de produção, NÃO faça commit nem push. Grave cada relatório em
 UTF-8 via Python (`open(path, 'w', encoding='utf-8')`). Português do Brasil. Toda afirmação com link de
 fonte primária (documentação, GitHub, arXiv). O que não confirmar: `UNVERIFIED`. Pasta de saída:
-`C:/Users/User/Documents/GitHub/qnlp-ptbr/specs/001-qnlp-composicional/research/`
+`~/Documents/GitHub/qnlp-ptbr/specs/001-qnlp-composicional/research/`
 
 Leia antes `spec.md` (uma pasta acima) e `research/R4-origem.md` (seção 1).
 
