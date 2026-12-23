@@ -1,5 +1,11 @@
 # qnlp-ptbr — PLN quântico composicional em português brasileiro
 
+[![Tests](https://github.com/StaffeToxic/qnlp-ptbr/actions/workflows/tests.yml/badge.svg)](https://github.com/StaffeToxic/qnlp-ptbr/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
+[Resumo](#resumo) · [English summary](#english-summary) · [Resultados](#resultados) · [Como reproduzir](#como-reproduzir) · [Guia didático (PDF)](docs/explicacao/qnlp-ptbr-guia-didatico.pdf)
+
 ## Resumo
 
 O projeto transforma frases curtas em português em circuitos quânticos para testar se a gramática ajuda um modelo a identificar **quem fez o quê**. Cada frase recebe um rótulo de verdadeiro ou falso pelas regras de um mundo fictício.
@@ -57,9 +63,14 @@ Os modelos foram comparados nas mesmas divisões de dados. A **acurácia balance
 
 Em 15 de dezembro de 2026, o projeto executou quatro rodadas em processadores quânticos reais da IBM (`ibm_fez` e `ibm_kingston`, 4.096 repetições por circuito):
 
-- **v1 — `ibm_fez`, job `dcgn180o52fc73849gf0`.** Foram 8 frases SVO (3 qubits) com parâmetros congelados antes do treino final. Acurácia balanceada `0,875` e pós-seleção `21,2%`. [Resultado da v1](hardware/runs/2026-12-15-hardware/result.json).
-- **v2 — `ibm_kingston`, job `dcgngmoo52fc7384a5n0`.** Foram 40 frases SVO (3 qubits) com o modelo final, semente 0 (24 treino, 8 validação, 8 teste). Acertou todas as frases em cada partição (`1,000`), com `25,0%` das repetições aproveitadas (~1.024 medições válidas/frase). [Resultado da v2](hardware/runs/hw-v2/result.json).
-- **v3 — `ibm_fez` (`dcgnreo51mas73dhs4bg`) e `ibm_kingston` (`dcgo2jg51mas73dhscgg`).** Foram 100 circuitos maiores (20 por família; 40 treino, 20 validação, 40 teste) cobrindo 4, 5, 7, 8 e 9 qubits. Nos dois processadores, **4 qubits (`adjetivo`, `1,000`, ~583 medições válidas/frase) e 5 qubits (`locativo`, `0,950`, ~285–295 medições válidas/frase) funcionaram no hardware real exatamente igual à simulação ruidosa**. Já de **7 a 9 qubits** (`negacao`, `adjetivo+negacao` e `locativo+negacao`), a pós-seleção descartou quase todas as repetições — restaram apenas ~61–65 (7q), ~33–35 (8q) e ~21–22 (9q) medições válidas por frase —, deixando `58/100` frases no `ibm_fez` e `60/100` no `ibm_kingston` abaixo do mínimo de 100 medições válidas e, portanto, **inconclusivas apesar dos acertos altos** (`0,900` a `1,000`). Esse descarte cresce exponencialmente com o tamanho da frase (a fração útil cai aproximadamente pela metade a cada qubit extra). [Resultado v3 `ibm_fez`](hardware/runs/hw-v3-ibm_fez/result.json), [resultado v3 `ibm_kingston`](hardware/runs/hw-v3-ibm_kingston/result.json) e [relatório completo por família e partição](docs/hardware_v3_report.md).
+| Rodada | Processador | Frases | Qubits | Resultado |
+|---|---|---:|---:|---|
+| [v1](hardware/runs/2026-12-15-hardware/result.json) | `ibm_fez` | 8 | 3 | acurácia balanceada 0,875; pós-seleção 21,2% |
+| [v2](hardware/runs/hw-v2/result.json) | `ibm_kingston` | 40 | 3 | acurácia balanceada 1,000; pós-seleção 25,0% |
+| [v3](hardware/runs/hw-v3-ibm_fez/result.json) | `ibm_fez` | 100 | 4 a 9 | 58 frases inconclusivas |
+| [v3](hardware/runs/hw-v3-ibm_kingston/result.json) | `ibm_kingston` | 100 | 4 a 9 | 60 frases inconclusivas |
+
+Uma frase é **inconclusiva** quando sobram menos de 100 medições válidas. Na v3, os circuitos de 4 e 5 qubits funcionaram como na simulação ruidosa. De 7 a 9 qubits, restaram em média de 21 a 65 medições por frase, e os acertos altos dessas famílias não permitem conclusão. O [relatório da v3](docs/hardware_v3_report.md) traz os números por família e partição.
 
 ![Gráfico em dois painéis comparando acurácia balanceada (barras hachuradas para famílias majoritariamente inconclusivas, com média de medições válidas por frase) e taxa de pós-seleção em escala logarítmica de 3 a 9 qubits nos pacotes v2 e v3.](docs/figures/fig_hardware_qubits.svg)
 
