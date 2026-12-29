@@ -143,6 +143,8 @@ uv run qnlp report
 
 O último comando recria o gráfico e a tabela a partir dos resultados versionados. Ele roda em CPU, sem reservar tempo no computador quântico. Para rodar os experimentos em simulador, veja o [guia de avaliação](docs/avaliacao.md).
 
+Para analisar uma frase, rode `uv run qnlp parse "Ana ajuda Bia"`. O comando mostra a construção (`svo`) e o tipo de cada palavra. Se a gramática rejeitar a frase, ele informa o código e o motivo da rejeição na saída de erro e termina com status 1.
+
 ## Limites
 
 - **Dados controlados.** O vocabulário é pequeno e os rótulos seguem regras explícitas de um mundo fictício. Com palavras reservadas para o teste, nenhum modelo se afasta claramente do acaso.

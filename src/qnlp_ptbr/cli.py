@@ -202,7 +202,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers = parser.add_subparsers(dest="command")
-    subparsers.add_parser("parse", help="Parse a Portuguese sentence into a pregroup diagram.")
+    parse_sub = subparsers.add_parser(
+        "parse", help="Show the construction and pregroup type of each word."
+    )
+    parse_sub.add_argument("sentence", help='Portuguese sentence, e.g. "Ana ajuda Bia".')
     subparsers.add_parser("generate", help="Generate the contrastive dataset and splits.")
 
     for cmd_name, help_text in (
@@ -305,6 +308,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
+        return 0
+
+    if args.command == "parse":
+        from qnlp_ptbr.grammar import ParseRejection, load_lexicon, parse_sentence
+
+        result = parse_sentence(args.sentence, load_lexicon())
+        if isinstance(result, ParseRejection):
+            print(f"{result.code}: {result.reason}", file=sys.stderr)
+            return 1
+
+        print(f"Construção: {result.construction}")
+        for token in result.tokens:
+            print(f"{token.surface}: {token.pregroup_type}")
         return 0
 
     if args.command in ("train", "evaluate"):
